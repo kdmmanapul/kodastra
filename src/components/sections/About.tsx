@@ -95,7 +95,7 @@ const About: React.FC = () => {
     { value: 150, label: 'Projects Completed' },
     { value: 50, label: 'Happy Clients' },
     { value: 15, label: 'Team Members' },
-    { value: 5, label: 'Years Experience' },
+    { value: 4, label: 'Years Experience' },
   ];
 
   // Function to set refs properly
@@ -160,7 +160,7 @@ const About: React.FC = () => {
             <h3 className="text-2xl font-semibold mb-6 bg-gradient-to-r from-[#c0c0c0] via-white to-[#a0a0c0] bg-clip-text text-transparent">Our Story</h3>
             <div className="space-y-4 text-[#d0d0d0]">
               <p>
-                Founded in 2019, Kodastra began with a simple mission: to help businesses leverage cutting-edge technology to solve real-world problems. What started as a small team of four passionate developers has grown into a full-service software agency with expertise across multiple domains.
+                Founded in 2022, Kodastra began with a simple mission: to help businesses leverage cutting-edge technology to solve real-world problems. What started as a small team of four passionate developers has grown into a full-service software agency with expertise across multiple domains.
               </p>
               <p>
                 We believe that technology should be accessible, intuitive, and impactful. Our approach combines technical excellence with creative thinking, allowing us to deliver solutions that not only meet but exceed our clients&apos; expectations.
