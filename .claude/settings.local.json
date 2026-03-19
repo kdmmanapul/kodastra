@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -L \"https://www.figma.com/design/gnSTHZW4t70fOXyOHJWab4/Kodastra?node-id=3-3&t=R65Npk2BYQlSDPEU-0\" -o /tmp/figma_page.html)",
+      "Read(//tmp/**)",
+      "Bash(curl -s -L \"https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/design/gnSTHZW4t70fOXyOHJWab4/Kodastra?node-id=3-3\" -o /tmp/figma_embed.html)",
+      "Bash(curl -s -L \"https://www.figma.com/file/gnSTHZW4t70fOXyOHJWab4/Kodastra\" -o /tmp/figma_file.html)",
+      "WebFetch(domain:www.figma.com)"
+    ]
+  }
+}

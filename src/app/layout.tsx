@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Kodastra | AI & Web3 Software Agency",
-  description: "Specialized in AI, Web3, Web Applications and Software Development. Creating innovative digital solutions with cutting-edge technology.",
-  keywords: ["AI", "Web3", "Software Development", "Web Applications", "Software Agency"],
+  title: "Kodastra | AI-Powered Software Agency",
+  description: "We build cutting-edge software solutions with AI integration, modern web applications, and scalable platforms for startups and enterprises.",
+  keywords: ["AI", "Software Development", "Web Applications", "Mobile Development", "Software Agency", "AI Integration"],
   authors: [{ name: "Kodastra" }],
   creator: "Kodastra",
   icons: {
