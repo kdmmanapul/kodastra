@@ -1,38 +1,38 @@
 import { Variants } from "framer-motion";
 
 export const fadeInUp: Variants = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 34 },
   visible: (delay = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, delay, ease: [0.25, 0.46, 0.45, 0.94] },
+    transition: { duration: 0.82, delay, ease: [0.25, 0.46, 0.45, 0.94] },
   }),
 };
 
 export const fadeInDown: Variants = {
-  hidden: { opacity: 0, y: -40 },
+  hidden: { opacity: 0, y: -26 },
   visible: (delay = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, delay, ease: [0.25, 0.46, 0.45, 0.94] },
+    transition: { duration: 0.82, delay, ease: [0.25, 0.46, 0.45, 0.94] },
   }),
 };
 
 export const fadeInLeft: Variants = {
-  hidden: { opacity: 0, x: -40 },
+  hidden: { opacity: 0, x: -34 },
   visible: (delay = 0) => ({
     opacity: 1,
     x: 0,
-    transition: { duration: 0.6, delay, ease: [0.25, 0.46, 0.45, 0.94] },
+    transition: { duration: 0.82, delay, ease: [0.25, 0.46, 0.45, 0.94] },
   }),
 };
 
 export const fadeInRight: Variants = {
-  hidden: { opacity: 0, x: 40 },
+  hidden: { opacity: 0, x: 34 },
   visible: (delay = 0) => ({
     opacity: 1,
     x: 0,
-    transition: { duration: 0.6, delay, ease: [0.25, 0.46, 0.45, 0.94] },
+    transition: { duration: 0.82, delay, ease: [0.25, 0.46, 0.45, 0.94] },
   }),
 };
 
@@ -61,7 +61,7 @@ export const staggerItem: Variants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] },
+    transition: { duration: 0.72, ease: [0.25, 0.46, 0.45, 0.94] },
   },
 };
 
@@ -81,11 +81,11 @@ export const slideInFromLeft: Variants = {
 
 export const navbarVariants: Variants = {
   top: {
-    backgroundColor: "rgba(10, 10, 10, 0)",
+    backgroundColor: "rgba(23, 23, 23, 0)",
     backdropFilter: "blur(0px)",
   },
   scrolled: {
-    backgroundColor: "rgba(10, 10, 10, 0.8)",
+    backgroundColor: "rgba(7, 20, 25, 0.76)",
     backdropFilter: "blur(20px)",
   },
 };

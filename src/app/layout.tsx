@@ -1,23 +1,19 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
   display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Kodastra | AI-Powered Software Agency",
-  description: "We build cutting-edge software solutions with AI integration, modern web applications, and scalable platforms for startups and enterprises.",
-  keywords: ["AI", "Software Development", "Web Applications", "Mobile Development", "Software Agency", "AI Integration"],
+  title: "Kodastra | Intelligent Systems Studio",
+  description:
+    "Kodastra designs and engineers premium AI, software, and Web3 systems for teams building serious next-generation products.",
+  keywords: ["AI Engineering", "Software Studio", "Web Applications", "System Architecture", "Web3 Development", "Enterprise Technology"],
   authors: [{ name: "Kodastra" }],
   creator: "Kodastra",
   icons: {
@@ -31,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#171717",
 };
 
 export default function RootLayout({
@@ -41,9 +37,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0a0a0a] text-white`}
-      >
+      <body className={`${spaceGrotesk.variable} antialiased bg-[#171717] text-[#F4F4F4]`}>
         {children}
       </body>
     </html>

@@ -1,126 +1,115 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { fadeInUp, fadeInDown } from "@/lib/animations/variants";
 import dynamic from "next/dynamic";
+import { motion, useReducedMotion } from "framer-motion";
+import { fadeInUp, fadeInDown } from "@/lib/animations/variants";
 
-const ParticleField = dynamic(
-  () => import("@/components/three/ParticleField"),
-  { ssr: false }
-);
+const OceanScene = dynamic(() => import("@/components/three/ParticleField"), {
+  ssr: false,
+});
 
 export default function Hero() {
+  const reducedMotion = useReducedMotion();
+
   const scrollTo = (id: string) => {
-    document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
+    document.querySelector(id)?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
   };
 
   return (
-    <section
-      id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-    >
-      {/* 3D Background */}
-      <ParticleField />
+    <section id="home" className="relative min-h-[100svh] overflow-hidden bg-[#071419]">
+      <OceanScene />
 
-      {/* Gradient overlays */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-transparent to-[#0a0a0a] z-[1]" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/50 via-transparent to-[#0a0a0a]/50 z-[1]" />
+      <div className="absolute inset-0 z-[1] bg-[radial-gradient(circle_at_74%_34%,rgba(0,102,143,0.22),transparent_28rem),linear-gradient(90deg,rgba(23,23,23,0.92)_0%,rgba(23,23,23,0.72)_38%,rgba(23,23,23,0.18)_100%)]" />
+      <div className="absolute inset-x-0 bottom-0 z-[2] h-56 bg-gradient-to-t from-[#171717] to-transparent" />
+      <div className="noise-overlay z-[2]" />
 
-      {/* Content */}
-      <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
-        {/* Badge */}
-        <motion.div
-          variants={fadeInDown}
-          initial="hidden"
-          animate="visible"
-          custom={0.2}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-8"
-        >
-          <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-          <span className="text-sm text-silver/80 tracking-wide">
-            AI-Powered Software Agency
-          </span>
-        </motion.div>
-
-        {/* Heading */}
-        <motion.h1
-          variants={fadeInUp}
-          initial="hidden"
-          animate="visible"
-          custom={0.3}
-          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-[0.95] tracking-tight mb-6"
-        >
-          <span className="block bg-gradient-to-r from-white via-white to-silver/60 bg-clip-text text-transparent">
-            Transforming Ideas
-          </span>
-          <span className="block mt-2 bg-gradient-to-r from-[#7c4dff] via-[#4776e6] to-[#6c63ff] bg-clip-text text-transparent">
-            Into Digital Reality
-          </span>
-        </motion.h1>
-
-        {/* Subtitle */}
-        <motion.p
-          variants={fadeInUp}
-          initial="hidden"
-          animate="visible"
-          custom={0.5}
-          className="max-w-2xl mx-auto text-lg md:text-xl text-silver/60 leading-relaxed mb-10"
-        >
-          We build cutting-edge software solutions with AI integration,
-          modern web applications, and scalable platforms for startups and enterprises.
-        </motion.p>
-
-        {/* CTA Buttons */}
-        <motion.div
-          variants={fadeInUp}
-          initial="hidden"
-          animate="visible"
-          custom={0.7}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
-          <motion.button
-            onClick={() => scrollTo("#contact")}
-            className="px-8 py-4 rounded-full bg-gradient-to-r from-[#3a1c71] to-[#4776e6] text-white font-medium text-lg hover:shadow-xl hover:shadow-purple-500/20 transition-shadow"
-            whileHover={{ scale: 1.05, y: -2 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            Start Your Project
-          </motion.button>
-          <motion.button
-            onClick={() => scrollTo("#work")}
-            className="px-8 py-4 rounded-full border border-white/15 text-silver hover:bg-white/5 transition-colors font-medium text-lg"
-            whileHover={{ scale: 1.05, y: -2 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            View Our Work
-          </motion.button>
-        </motion.div>
-      </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
-      >
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          className="flex flex-col items-center gap-2"
-        >
-          <span className="text-xs text-silver/40 uppercase tracking-widest">
-            Scroll
-          </span>
-          <div className="w-5 h-8 rounded-full border border-silver/20 flex items-start justify-center p-1.5">
+      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-center px-6 pb-20 pt-28 md:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.88fr)_minmax(320px,0.5fr)]">
+          <div>
             <motion.div
-              animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              className="w-1 h-1 rounded-full bg-silver/50"
-            />
+              variants={fadeInDown}
+              initial="hidden"
+              animate="visible"
+              custom={0.1}
+              className="mb-6 flex items-center gap-4 text-sm text-foam/70"
+            >
+              <span className="h-px w-14 bg-foam/35" />
+              <span>Intelligent systems for ambitious operators</span>
+            </motion.div>
+
+            <motion.h1
+              variants={fadeInUp}
+              initial="hidden"
+              animate="visible"
+              custom={0.2}
+              className="max-w-5xl text-[clamp(3.25rem,8vw,7.55rem)] font-semibold leading-[0.9] text-foam"
+            >
+              Build the systems that move next.
+            </motion.h1>
+
+            <motion.p
+              variants={fadeInUp}
+              initial="hidden"
+              animate="visible"
+              custom={0.38}
+              className="mt-6 max-w-2xl text-base leading-7 text-foam/68 md:text-xl md:leading-8"
+            >
+              Kodastra engineers premium AI, software, and Web3 platforms with the precision of a command system and the calm of open water.
+            </motion.p>
+
+            <motion.div
+              variants={fadeInUp}
+              initial="hidden"
+              animate="visible"
+              custom={0.54}
+              className="mt-6 flex flex-col gap-3 sm:flex-row"
+            >
+              <button
+                onClick={() => scrollTo("#contact")}
+                className="group inline-flex min-h-12 items-center justify-center rounded-full border border-foam/20 bg-foam px-6 text-sm font-semibold text-[#171717] transition hover:bg-white"
+              >
+                Start a Build
+                <span className="ml-3 transition-transform group-hover:translate-x-1">-&gt;</span>
+              </button>
+              <button
+                onClick={() => scrollTo("#work")}
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-foam/18 px-6 text-sm font-semibold text-foam/82 transition hover:border-foam/36 hover:bg-foam/6"
+              >
+                View Systems
+              </button>
+            </motion.div>
           </div>
-        </motion.div>
-      </motion.div>
+
+          <motion.aside
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7, duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
+            className="liquid-panel relative hidden overflow-hidden rounded-[8px] p-5 lg:block"
+          >
+            <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full border border-foam/10" />
+            <div className="absolute -bottom-20 left-12 h-56 w-56 rounded-full border border-ocean/30" />
+            <div className="relative grid gap-8">
+              <div className="flex items-center justify-between text-xs text-foam/54">
+                <span>KODASTRA COMMAND</span>
+                <span>SEA-01</span>
+              </div>
+              <div>
+                <p className="text-5xl font-medium leading-none text-gradient">00668F</p>
+                <p className="mt-3 max-w-xs text-sm leading-6 text-foam/58">
+                  Deep sea intelligence, metallic interfaces, and delivery discipline for serious product teams.
+                </p>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                {["AI", "Web", "Systems"].map((item) => (
+                  <div key={item} className="rounded-[6px] border border-foam/10 bg-black/16 px-3 py-4 text-center text-sm text-foam/70">
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.aside>
+        </div>
+      </div>
     </section>
   );
 }

@@ -1,167 +1,87 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView, useMotionValue, useTransform, animate } from "framer-motion";
-import { fadeInUp, fadeInLeft, fadeInRight } from "@/lib/animations/variants";
-import { useEffect } from "react";
+import { motion } from "framer-motion";
+import Image from "next/image";
+import { fadeInLeft, fadeInRight, fadeInUp } from "@/lib/animations/variants";
 
-function AnimatedCounter({ value, suffix = "" }: { value: number; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const motionValue = useMotionValue(0);
-  const rounded = useTransform(motionValue, (v) => Math.round(v));
-  const isInView = useInView(ref, { once: true });
-
-  useEffect(() => {
-    if (isInView) {
-      animate(motionValue, value, { duration: 2, ease: "easeOut" });
-    }
-  }, [isInView, motionValue, value]);
-
-  useEffect(() => {
-    const unsubscribe = rounded.on("change", (v) => {
-      if (ref.current) {
-        ref.current.textContent = v + suffix;
-      }
-    });
-    return unsubscribe;
-  }, [rounded, suffix]);
-
-  return <span ref={ref}>0{suffix}</span>;
-}
-
-const stats = [
-  { value: 50, suffix: "+", label: "Projects Delivered" },
-  { value: 30, suffix: "+", label: "Happy Clients" },
-  { value: 3, suffix: "+", label: "Years Experience" },
-  { value: 99, suffix: "%", label: "Client Satisfaction" },
-];
-
-const values = [
-  {
-    title: "Innovation First",
-    description: "We leverage the latest technologies including AI and machine learning to deliver cutting-edge solutions.",
-  },
-  {
-    title: "Client Partnership",
-    description: "We work as an extension of your team, deeply understanding your goals and challenges.",
-  },
-  {
-    title: "Quality Driven",
-    description: "Every line of code is crafted with care, ensuring performance, scalability, and maintainability.",
-  },
-  {
-    title: "Agile Delivery",
-    description: "Iterative development with transparent communication, delivering value at every sprint.",
-  },
+const principles = [
+  ["01", "Precision", "Every build is mapped around outcomes, maintainability, and operational clarity."],
+  ["02", "Intelligence", "We use AI where it improves decisions, automates work, or compounds product value."],
+  ["03", "Calm Execution", "Small senior teams, clear communication, and measured delivery from first brief to launch."],
 ];
 
 export default function About() {
   return (
-    <section id="about" className="section-padding relative overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-purple/5 rounded-full blur-[120px] pointer-events-none" />
+    <section id="about" className="section-padding relative overflow-hidden bg-[#171717]">
+      <div className="absolute left-1/2 top-16 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-ocean/12 blur-[120px]" />
+      <div className="noise-overlay" />
 
-      <div className="relative max-w-7xl mx-auto px-6">
-        {/* Section Header */}
+      <div className="relative mx-auto max-w-7xl px-6 md:px-8">
         <motion.div
           variants={fadeInUp}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="text-center mb-20"
+          viewport={{ once: true, margin: "-120px" }}
+          className="grid gap-12 lg:grid-cols-[0.68fr_1fr]"
         >
-          <span className="text-sm uppercase tracking-widest text-blue/80 font-medium">
-            Who We Are
-          </span>
-          <h2 className="mt-4 text-4xl md:text-5xl lg:text-6xl font-bold text-gradient">
-            About Kodastra
-          </h2>
+          <div>
+            <span className="section-kicker">About Kodastra</span>
+            <h2 className="mt-5 text-[clamp(2.7rem,7vw,7.2rem)] font-semibold leading-[0.92] text-foam">
+              Serious systems, precisely directed.
+            </h2>
+          </div>
+          <div className="max-w-2xl justify-self-end pt-2 text-lg leading-8 text-foam/66">
+            <p>
+              Kodastra is an AI and software engineering studio for founders and operators who need products that feel inevitable: useful, beautiful, resilient, and built with technical discipline.
+            </p>
+            <p className="mt-6">
+              We work where strategy meets execution: architecture, interface design, cloud systems, automation, and applied AI. The result is not noise. It is a precise digital vessel for your next move.
+            </p>
+          </div>
         </motion.div>
 
-        {/* Story + Values */}
-        <div className="grid lg:grid-cols-2 gap-16 mb-24">
-          {/* Story */}
+        <div className="mt-20 grid gap-6 lg:grid-cols-[1fr_0.72fr]">
           <motion.div
             variants={fadeInLeft}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
+            viewport={{ once: true, margin: "-100px" }}
+            className="relative min-h-[26rem] overflow-hidden rounded-[8px] border border-foam/10 bg-[#071419]"
           >
-            <h3 className="text-3xl font-bold text-white mb-6">Our Story</h3>
-            <p className="text-silver/60 leading-relaxed mb-4">
-              Founded in 2022 in the Philippines, Kodastra was born from a passion for building
-              exceptional software. We started as a small team of developers who believed that
-              every business deserves access to world-class technology.
-            </p>
-            <p className="text-silver/60 leading-relaxed mb-4">
-              Today, we help startups and enterprises transform their ideas into digital
-              reality. Our expertise spans AI integration, web applications, mobile development,
-              and custom software solutions.
-            </p>
-            <p className="text-silver/60 leading-relaxed">
-              We don&apos;t just write code &mdash; we craft digital experiences that drive growth
-              and empower businesses to thrive in the modern landscape.
-            </p>
+            <Image
+              src="/images/brand/title-page.jpg"
+              alt="Kodastra oceanic brand atmosphere"
+              fill
+              sizes="(min-width: 1024px) 58vw, 100vw"
+              className="object-cover opacity-76"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#071419]/88 via-[#071419]/42 to-transparent" />
+            <div className="absolute bottom-0 left-0 max-w-lg p-7 md:p-10">
+              <p className="text-sm text-foam/58">Operating philosophy</p>
+              <p className="mt-3 text-3xl font-medium leading-tight text-foam md:text-5xl">
+                Build with restraint. Launch with force.
+              </p>
+            </div>
           </motion.div>
 
-          {/* Values */}
           <motion.div
             variants={fadeInRight}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-            className="space-y-6"
+            viewport={{ once: true, margin: "-100px" }}
+            className="grid content-between gap-4 rounded-[8px] border border-foam/10 bg-foam p-6 text-[#171717] md:p-8"
           >
-            {values.map((item, i) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="glass-card rounded-xl p-6 group"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple/30 to-blue/30 flex items-center justify-center shrink-0 mt-0.5">
-                    <span className="text-white font-bold text-sm">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <div>
-                    <h4 className="text-white font-semibold mb-1">{item.title}</h4>
-                    <p className="text-silver/50 text-sm leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
+            {principles.map(([number, title, description]) => (
+              <div key={title} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-[#171717]/12 pb-6 last:border-b-0 last:pb-0">
+                <span className="text-sm text-ocean">{number}</span>
+                <div>
+                  <h3 className="text-xl font-semibold">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-[#171717]/66">{description}</p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </motion.div>
         </div>
-
-        {/* Stats */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-8"
-        >
-          {stats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.15, duration: 0.5 }}
-              className="text-center"
-            >
-              <div className="text-4xl md:text-5xl font-bold text-gradient-purple mb-2">
-                <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-              </div>
-              <p className="text-silver/50 text-sm">{stat.label}</p>
-            </motion.div>
-          ))}
-        </motion.div>
       </div>
     </section>
   );
