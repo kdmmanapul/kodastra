@@ -1,0 +1,274 @@
+/**
+ * The Kodastra index — single source of truth for the 12 concept projects.
+ * Swap CONCEPT_BASE / APP_URLS for live domains when the portfolio deploys.
+ */
+
+export const CONCEPT_BASE = "http://localhost:5173";
+
+export const APP_URLS: Record<string, string> = {
+  flowstate: "http://localhost:3000",
+  "nova-ai": "http://localhost:3001",
+  sentra: "http://localhost:5174",
+  ledgerline: "http://localhost:3002",
+  "maison-noir": "http://localhost:3003",
+  "neon-drift": "http://localhost:5175",
+  orbital: "http://localhost:5176",
+  vantage: "http://localhost:3004",
+};
+
+export interface Project {
+  slug: string;
+  name: string;
+  full: string;
+  tagline: string;
+  tags: string[];
+  year: string;
+  role: string;
+  stack: string[];
+  art: string;
+  fg: string;
+  summary: string;
+  built: string[];
+}
+
+export function conceptUrl(p: Project): string {
+  return `${CONCEPT_BASE}/${p.slug}/index.html`;
+}
+
+export function appUrl(p: Project): string | null {
+  return APP_URLS[p.slug] ?? null;
+}
+
+export const PROJECTS: Project[] = [
+  {
+    slug: "nova-ai",
+    name: "NOVA",
+    full: "Nova — AI Analytics Platform",
+    tagline: "Ask your data anything.",
+    tags: ["AI", "SaaS", "Dashboard"],
+    year: "2026",
+    role: "Product · Engineering",
+    stack: ["Next.js", "TypeScript", "Canvas charts"],
+    art: "radial-gradient(ellipse 70% 60% at 30% 30%,rgba(124,92,255,.75),transparent 60%),radial-gradient(ellipse 50% 50% at 75% 70%,rgba(77,227,255,.5),transparent 55%),#050508",
+    fg: "#fff",
+    summary:
+      "A dark analytics platform where the interesting part isn't the charts — it's the anomalies. Nova runs a rolling z-score detector over a seeded metrics engine, surfaces incidents in a live feed, and answers natural-language questions about the data with a swappable LLM seam.",
+    built: [
+      "Seeded simulation engine with injected incidents, so every demo tells the same story",
+      "Rolling z-score anomaly detection (window 14, threshold 2.2) with an incident feed",
+      "“Ask Nova” — computed natural-language answers with a documented askLLM() swap point",
+      "Validated colorblind-safe chart palette, crosshair tooltips, table view",
+    ],
+  },
+  {
+    slug: "sentra",
+    name: "Sentra.",
+    full: "Sentra — AI Voice Agent",
+    tagline: "A voice agent you can actually talk to.",
+    tags: ["AI", "Voice", "Editorial"],
+    year: "2026",
+    role: "Product · Engineering",
+    stack: ["Vite", "React", "Web Speech API"],
+    art: "radial-gradient(ellipse 80% 80% at 70% 20%,#fff 0%,#f7f4ef 55%),linear-gradient(160deg,#f7f4ef,#efe9df)",
+    fg: "#161412",
+    summary:
+      "An editorial-styled voice agent that takes coffee orders end-to-end in the browser: speech-to-text, intent + slot-filling dialogue, spoken replies, and a live waveform mic orb — no backend, no API keys.",
+    built: [
+      "STT/TTS wrappers over the Web Speech API with graceful fallbacks",
+      "Intent engine with slot-filling context (drink, size, milk) and an order store",
+      "AnalyserNode waveform visualization on the mic orb",
+      "Typed React architecture converted from vanilla, strict TS",
+    ],
+  },
+  {
+    slug: "ledgerline",
+    name: "Ledgerline",
+    full: "Ledgerline — Finance Autopilot",
+    tagline: "Invoices, cashflow, ledger — on rails.",
+    tags: ["Fintech", "B2B", "Dashboard"],
+    year: "2026",
+    role: "Product · Engineering",
+    stack: ["Next.js", "TypeScript", "Canvas charts"],
+    art: "radial-gradient(ellipse 60% 70% at 70% 30%,rgba(198,245,106,.8),transparent 60%),linear-gradient(150deg,#fbfbf9,#e3f2eb)",
+    fg: "#101613",
+    summary:
+      "A light-mode finance suite for small firms: invoices with real lifecycle math, a running-balance ledger, and a cashflow chart with a palette engineered to survive protanopia — expenses are amber, not red, on purpose.",
+    built: [
+      "Invoice lifecycle where marking paid writes a revenue transaction into the ledger",
+      "Running-balance ledger and cashflow chart with validated CVD-safe palette (ΔE 33)",
+      "Full CRUD with hydration-safe localStorage persistence and JSON backup",
+    ],
+  },
+  {
+    slug: "maison-noir",
+    name: "MAISON NOIR",
+    full: "Maison Noir — Luxury E-commerce",
+    tagline: "Quiet luxury, loud engineering.",
+    tags: ["E-commerce", "Luxury", "Editorial"],
+    year: "2026",
+    role: "Design · Engineering",
+    stack: ["Next.js", "SSG", "TypeScript"],
+    art: "radial-gradient(ellipse 60% 50% at 35% 60%,rgba(179,147,98,.5),transparent 62%),linear-gradient(160deg,#181512,#0d0c0b)",
+    fg: "#efe9df",
+    summary:
+      "A dark, editorial fashion house storefront: nine pieces, statically generated product pages, a cart drawer, and a three-step validated checkout with test-card autofill — the full purchase path, not a lookbook.",
+    built: [
+      "Statically generated product pages via generateStaticParams",
+      "Cart context with drawer, quantity math, and order placement",
+      "Three-step checkout with field validation and a demo card autofill",
+    ],
+  },
+  {
+    slug: "orbital",
+    name: "ORBITAL One",
+    full: "Orbital — 3D Product Configurator",
+    tagline: "Spin it, engrave it, share it.",
+    tags: ["3D", "Three.js", "WebGL"],
+    year: "2026",
+    role: "3D · Engineering",
+    stack: ["Vite", "Three.js", "TypeScript"],
+    art: "radial-gradient(ellipse 65% 60% at 60% 45%,rgba(255,92,26,.65),transparent 60%),radial-gradient(ellipse 40% 40% at 25% 70%,rgba(106,140,255,.4),transparent 55%),#08090b",
+    fg: "#fff",
+    summary:
+      "A real-time 3D headphone configurator: finishes, pads and rings with tweened color transitions, live CanvasTexture engraving, computed pricing, and a URL-hash build codec so any configuration is a shareable link.",
+    built: [
+      "Three.js stage with OrbitControls and autorotate-on-idle",
+      "CanvasTexture engraving rendered live onto the model",
+      "encodeBuild/decodeBuild URL codec — every build is a link",
+    ],
+  },
+  {
+    slug: "neon-drift",
+    name: "NEON DRIFT",
+    full: "Neon Drift — Browser Game",
+    tagline: "6 kB of synthwave violence.",
+    tags: ["Game", "Canvas", "Playable"],
+    year: "2026",
+    role: "Game design · Engineering",
+    stack: ["Vite", "Canvas 2D", "WebAudio"],
+    art: "linear-gradient(180deg,#2a0a4a 0 55%,#ff2d95 55% 57%,#070010 57%),radial-gradient(circle at 50% 48%,rgba(255,180,45,.85),transparent 26%)",
+    fg: "#fff",
+    summary:
+      "A pseudo-3D lane racer that ships at ~6 kB gzipped with zero assets: five palette-shifted levels, shield/magnet/slow power-ups, near-miss combos, particles, synthesized sound effects, and a local top-10 leaderboard with arcade initials.",
+    built: [
+      "Pseudo-3D lane projection engine on Canvas 2D",
+      "WebAudio-synthesized SFX — the entire game has no asset files",
+      "Power-ups, near-miss combo scoring, per-level palettes, particle system",
+      "Top-10 leaderboard with 3-letter initials entry",
+    ],
+  },
+  {
+    slug: "flowstate",
+    name: "Flowstate",
+    full: "Flowstate — Project Management SaaS",
+    tagline: "Kanban that writes your standup.",
+    tags: ["SaaS", "Product", "Light UI"],
+    year: "2026",
+    role: "Product · Engineering",
+    stack: ["Next.js", "TypeScript", "HTML5 DnD"],
+    art: "radial-gradient(ellipse 70% 70% at 30% 30%,#cabdff,transparent 62%),radial-gradient(ellipse 60% 60% at 75% 75%,#ffd6ef,transparent 60%),#f6f5ff",
+    fg: "#1c1633",
+    summary:
+      "A pastel project-management app with drag-and-drop kanban, filters, a focus timer, and an auto-generated standup summary — the whole board persists locally and survives refresh without a backend.",
+    built: [
+      "HTML5 drag-and-drop board with columns, labels and filters",
+      "Auto-standup: yesterday/today/blockers generated from board activity",
+      "Focus timer, task modal, hydration-safe localStorage store",
+    ],
+  },
+  {
+    slug: "atelier-form",
+    name: "ATELIER FORM",
+    full: "Atelier Form — Architecture Studio",
+    tagline: "Concrete, set in type.",
+    tags: ["Editorial", "Brutalist", "Portfolio"],
+    year: "2026",
+    role: "Design",
+    stack: ["Vite", "Vanilla JS"],
+    art: "linear-gradient(165deg,#d8d6d0 0 40%,#8b8a86 40% 41%,#3a3937 41% 75%,#111 75%)",
+    fg: "#f4f3f0",
+    summary:
+      "A brutalist architecture studio site: monolithic type, hard grid, scroll-driven reveals. A pure design piece — the concept site is the deliverable.",
+    built: [
+      "Brutalist editorial layout with oversized typography",
+      "Scroll-driven section reveals and project index",
+    ],
+  },
+  {
+    slug: "ember-oak",
+    name: "Ember & Oak",
+    full: "Ember & Oak — Fine Dining",
+    tagline: "Fire-first cooking, ember-lit web.",
+    tags: ["Hospitality", "Brand", "Immersive"],
+    year: "2026",
+    role: "Design",
+    stack: ["Vite", "Vanilla JS"],
+    art: "radial-gradient(ellipse 55% 40% at 50% 80%,rgba(255,122,47,.7),transparent 62%),linear-gradient(180deg,#171310,#241a12)",
+    fg: "#efe6da",
+    summary:
+      "A warm, ember-toned restaurant site built around atmosphere: tasting menu, story, and a reservations flow concept. Next on the roadmap to become a working booking app.",
+    built: [
+      "Immersive scroll narrative with ember particle ambience",
+      "Tasting menu and reservation concept flow",
+    ],
+  },
+  {
+    slug: "pulse",
+    name: "Pulse",
+    full: "Pulse — Health-tech Platform",
+    tagline: "Every bed, every heartbeat, one screen.",
+    tags: ["MedTech", "Enterprise", "Realtime"],
+    year: "2026",
+    role: "Product · Engineering",
+    stack: ["Next.js", "TypeScript"],
+    art: "radial-gradient(ellipse 65% 60% at 70% 30%,rgba(11,191,168,.5),transparent 58%),linear-gradient(150deg,#f8fafc,#e8effc)",
+    fg: "#0c1b2a",
+    summary:
+      "A hospital ward monitor concept: streaming vitals, computed early-warning scores, and an acknowledge-alert workflow. The working simulation app is next in the build queue.",
+    built: [
+      "Ward overview with per-bed vitals concept",
+      "Early-warning score visual language and alert states",
+    ],
+  },
+  {
+    slug: "vantage",
+    name: "VANTAGE",
+    full: "Vantage — Global Logistics",
+    tagline: "A control tower for everything moving.",
+    tags: ["Enterprise", "Logistics", "Data"],
+    year: "2026",
+    role: "Product · Engineering",
+    stack: ["Next.js", "TypeScript", "Canvas map"],
+    art: "radial-gradient(ellipse 55% 55% at 65% 45%,rgba(255,176,32,.45),transparent 58%),radial-gradient(ellipse 40% 40% at 25% 70%,rgba(45,216,143,.3),transparent 55%),#0a0f1a",
+    fg: "#e9edf4",
+    summary:
+      "A live freight control tower: a canvas world map with curved routes and moving shipments, KPI bar, live event feed, fleet table, and an exception workflow where you execute recovery plans on stuck shipments.",
+    built: [
+      "Tick-based freight simulation with exceptions and recovery actions",
+      "Canvas map with quadratic-curve routes and click-to-select shipments",
+      "KPI computation, live feed, filterable fleet table",
+    ],
+  },
+  {
+    slug: "haus-of-sound",
+    name: "HAUS OF SOUND",
+    full: "Haus of Sound — Music Festival",
+    tagline: "Three days. Zero chill.",
+    tags: ["Creative", "Event", "Loud"],
+    year: "2026",
+    role: "Design",
+    stack: ["Vite", "Vanilla JS"],
+    art: "linear-gradient(120deg,#0a0a0a 0 55%,#c8ff00 55% 58%,#0a0a0a 58% 78%,#ff3d00 78% 80%,#0a0a0a 80%)",
+    fg: "#c8ff00",
+    summary:
+      "A maximalist festival site — acid colors, oversized lineup typography, and motion everywhere. Ticketing flow is on the roadmap to become a working app.",
+    built: [
+      "High-contrast acid design system with kinetic type",
+      "Lineup, stages and ticket-tier concept",
+    ],
+  },
+];
+
+export function getProject(slug: string): Project | undefined {
+  return PROJECTS.find((p) => p.slug === slug);
+}
