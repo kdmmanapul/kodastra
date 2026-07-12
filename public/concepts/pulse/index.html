@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulse — The patient, in real time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8fafc;
+  --ink:#0c1b2a;
+  --dim:#5b6b7c;
+  --blue:#1156f0;
+  --teal:#0bbfa8;
+  --soft:#e8effc;
+  --line:#e2e8f0;
+  --white:#fff;
+  --red:#ef4444;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+::selection{background:var(--blue);color:#fff}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Sora',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'IBM Plex Mono',monospace}
+
+/* nav */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 5vw;background:rgba(248,250,252,.85);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+nav .logo{font-weight:700;font-size:1.15rem;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+nav .logo svg{width:26px;height:26px}
+nav .links{display:flex;gap:30px;font-size:.86rem;font-weight:500;color:var(--dim)}
+nav .links a:hover{color:var(--blue)}
+nav .cta{
+  background:var(--blue);color:#fff;border-radius:10px;padding:11px 22px;font-size:.86rem;font-weight:600;
+  transition:transform .3s,box-shadow .3s;
+}
+nav .cta:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(17,86,240,.3)}
+@media(max-width:760px){nav .links{display:none}}
+
+/* hero */
+.hero{padding:150px 5vw 60px;max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+@media(max-width:960px){.hero{grid-template-columns:1fr;padding-top:130px}}
+.hero .pill{
+  display:inline-flex;align-items:center;gap:8px;background:var(--soft);color:var(--blue);
+  border-radius:100px;padding:8px 16px;font-size:.78rem;font-weight:600;margin-bottom:26px;
+  opacity:0;animation:up .8s cubic-bezier(.22,1,.36,1) .1s forwards;
+}
+.hero h1{
+  font-size:clamp(2.6rem,5.6vw,4.6rem);font-weight:700;letter-spacing:-.04em;line-height:1.04;
+  opacity:0;animation:up .9s cubic-bezier(.22,1,.36,1) .2s forwards;
+}
+.hero h1 .tl{color:var(--teal)}
+.hero p{color:var(--dim);font-size:1.08rem;line-height:1.75;max-width:480px;margin-top:24px;
+  opacity:0;animation:up .9s cubic-bezier(.22,1,.36,1) .34s forwards}
+.hero .actions{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:up .9s cubic-bezier(.22,1,.36,1) .46s forwards}
+.btn-b{background:var(--blue);color:#fff;border-radius:12px;padding:17px 32px;font-weight:600;font-size:.95rem;transition:transform .3s,box-shadow .3s}
+.btn-b:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(17,86,240,.3)}
+.btn-o{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:17px 32px;font-weight:600;font-size:.95rem;transition:border-color .3s,transform .3s}
+.btn-o:hover{border-color:var(--blue);transform:translateY(-3px)}
+.hero .trust{margin-top:34px;font-size:.76rem;color:var(--dim);display:flex;gap:22px;flex-wrap:wrap;
+  opacity:0;animation:up .9s ease .58s forwards}
+.hero .trust span{display:flex;align-items:center;gap:7px}
+.hero .trust b{color:var(--teal)}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* monitor card */
+.monitor{
+  background:var(--white);border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 40px 90px rgba(12,27,42,.12);overflow:hidden;
+  opacity:0;animation:up 1.1s cubic-bezier(.22,1,.36,1) .4s forwards;
+}
+.monitor .m-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.monitor .m-head .pt{display:flex;align-items:center;gap:12px}
+.monitor .m-head .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--teal))}
+.monitor .m-head b{font-size:.92rem;display:block}
+.monitor .m-head small{color:var(--dim);font-size:.74rem}
+.monitor .m-head .st{font-size:.72rem;font-weight:600;color:var(--teal);background:#e3faf6;border-radius:8px;padding:6px 12px;display:flex;align-items:center;gap:6px}
+.monitor .m-head .st::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulseDot 1.6s infinite}
+@keyframes pulseDot{50%{opacity:.3}}
+#ecg{width:100%;height:130px;display:block;background:#0c1b2a}
+.vitals{display:grid;grid-template-columns:repeat(3,1fr)}
+.vital{padding:18px 20px;border-right:1px solid var(--line)}
+.vital:last-child{border-right:0}
+.vital .vl{font-size:.68rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.vital .vv{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.vital .vv small{font-size:.72rem;font-weight:500;color:var(--dim);margin-left:4px}
+.vital .vv.warn{color:var(--red)}
+.monitor .alert{
+  margin:0 20px 20px;background:#fef2f2;border:1px solid #fecaca;border-radius:12px;
+  padding:13px 16px;font-size:.8rem;display:flex;gap:10px;align-items:center;color:#991b1b;
+  transform:translateY(8px);opacity:0;animation:up .6s ease 2.6s forwards;
+}
+.monitor .alert b{font-weight:600}
+.monitor .alert .tag{margin-left:auto;background:var(--red);color:#fff;font-size:.68rem;border-radius:6px;padding:4px 10px;font-weight:600;white-space:nowrap}
+
+/* logos */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;padding:26px 0;overflow:hidden}
+.strip .tk{display:flex;gap:70px;width:max-content;animation:mv 26s linear infinite;font-weight:600;color:#b6c1cc;font-size:1rem;align-items:center}
+@keyframes mv{to{transform:translateX(-50%)}}
+
+/* features */
+.feat{max-width:1300px;margin:0 auto;padding:120px 5vw}
+.feat .head{max-width:620px;margin-bottom:64px}
+.kick{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:16px}
+.feat h2{font-size:clamp(2rem,4.4vw,3.4rem);font-weight:700;letter-spacing:-.035em;line-height:1.08}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:920px){.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.fgrid{grid-template-columns:1fr}}
+.fc{
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;
+}
+.fc:hover{transform:translateY(-5px);box-shadow:0 22px 54px rgba(12,27,42,.1)}
+.fc .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.fc h3{font-size:1.05rem;font-weight:600;margin-bottom:10px}
+.fc p{color:var(--dim);font-size:.9rem;line-height:1.7}
+
+/* workflow dark band */
+.flow{background:var(--ink);color:#fff;padding:130px 5vw}
+.flow .inner{max-width:1300px;margin:0 auto}
+.flow .kick{color:var(--teal)}
+.flow h2{font-size:clamp(2rem,4.4vw,3.4rem);font-weight:700;letter-spacing:-.035em;line-height:1.08;max-width:640px;margin-bottom:70px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+@media(max-width:880px){.timeline{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.timeline{grid-template-columns:1fr}}
+.tstep{position:relative;padding-top:30px}
+.tstep::before{
+  content:'';position:absolute;top:0;left:0;width:14px;height:14px;border-radius:50%;
+  background:var(--teal);box-shadow:0 0 0 5px rgba(11,191,168,.18);
+}
+.tstep::after{
+  content:'';position:absolute;top:6px;left:24px;right:-14px;height:2px;
+  background:linear-gradient(90deg,rgba(11,191,168,.5),rgba(11,191,168,.08));
+}
+.tstep:last-child::after{display:none}
+.tstep .tt{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--teal);margin-bottom:10px}
+.tstep h4{font-size:1.05rem;font-weight:600;margin-bottom:10px}
+.tstep p{color:#8fa0b3;font-size:.88rem;line-height:1.75}
+
+/* compliance */
+.comp{max-width:1300px;margin:0 auto;padding:120px 5vw;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+@media(max-width:880px){.comp{grid-template-columns:1fr}}
+.comp h2{font-size:clamp(2rem,4.2vw,3.2rem);font-weight:700;letter-spacing:-.035em;line-height:1.1;margin-bottom:22px}
+.comp p{color:var(--dim);line-height:1.8;max-width:46ch}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.badge{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;text-align:center;
+  transition:transform .35s,border-color .35s;
+}
+.badge:hover{transform:translateY(-4px);border-color:var(--teal)}
+.badge .bt{font-weight:700;font-size:1.05rem;margin-bottom:6px}
+.badge .bs{font-size:.76rem;color:var(--dim)}
+.badge .ck{color:var(--teal);font-size:1.3rem;margin-bottom:10px;display:block}
+
+/* cta */
+.ctaF{padding:60px 5vw 150px;text-align:center}
+.ctaF .card{
+  max-width:980px;margin:0 auto;background:linear-gradient(120deg,var(--blue),#0a3bb0 55%,#083391);
+  border-radius:28px;padding:90px 8vw;color:#fff;position:relative;overflow:hidden;
+}
+.ctaF .card::before{
+  content:'';position:absolute;top:-40%;right:-10%;width:60%;height:180%;
+  background:radial-gradient(circle,rgba(11,191,168,.35),transparent 60%);
+}
+.ctaF h2{font-size:clamp(2rem,5vw,3.6rem);font-weight:700;letter-spacing:-.035em;line-height:1.08;position:relative}
+.ctaF p{color:#bcd0f7;margin:20px auto 40px;max-width:440px;line-height:1.7;position:relative}
+.ctaF .btn-w{background:#fff;color:var(--blue);border-radius:12px;padding:18px 38px;font-weight:700;display:inline-block;position:relative;transition:transform .3s,box-shadow .3s}
+.ctaF .btn-w:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(0,0,0,.25)}
+
+footer{border-top:1px solid var(--line);padding:36px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--dim)}
+footer a{color:var(--blue);font-weight:600}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">
+    <svg viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="8" fill="#1156f0"/><path d="M4 13h4l2.5-5 4 10 2.5-5h5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Pulse
+  </a>
+  <div class="links">
+    <a href="#feat">Platform</a>
+    <a href="#flow">Workflow</a>
+    <a href="#comp">Security</a>
+  </div>
+  <a class="cta" href="#demo">Book a demo</a>
+</nav>
+
+<header class="hero">
+  <div>
+    <div class="pill">⚕ Trusted in 340+ care units</div>
+    <h1>The patient,<br>in <span class="tl">real time.</span></h1>
+    <p>Pulse unifies vitals, labs, notes and alerts into one live view — so care teams see deterioration hours earlier, not one shift too late.</p>
+    <div class="actions">
+      <a class="btn-b" href="#demo">Book a clinical demo</a>
+      <a class="btn-o" href="#feat">Explore the platform</a>
+    </div>
+    <div class="trust">
+      <span><b>✓</b> HIPAA &amp; GDPR</span>
+      <span><b>✓</b> HL7 / FHIR native</span>
+      <span><b>✓</b> 99.99% uptime SLA</span>
+    </div>
+  </div>
+  <div class="monitor">
+    <div class="m-head">
+      <div class="pt"><div class="av"></div><div><b>Bed 12 — J. Andersen</b><small>Post-op day 2 · Ward B</small></div></div>
+      <div class="st">Monitoring</div>
+    </div>
+    <canvas id="ecg"></canvas>
+    <div class="vitals">
+      <div class="vital"><div class="vl">Heart rate</div><div class="vv" id="hr">96<small>bpm</small></div></div>
+      <div class="vital"><div class="vl">SpO₂</div><div class="vv warn" id="spo">91<small>%</small></div></div>
+      <div class="vital"><div class="vl">Blood pressure</div><div class="vv">118/76<small>mmHg</small></div></div>
+    </div>
+    <div class="alert">⚠ <span><b>Early warning:</b> SpO₂ trending down 4h</span><span class="tag">EWS 5 → Notify Dr. Riva</span></div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="tk" id="tk">
+    <span>St. Maria General</span><span>Nordholm University Hospital</span><span>ClaraCare Group</span><span>Riverside Health</span><span>Helix Clinics</span><span>Aster Medical</span>
+  </div>
+</div>
+
+<section class="feat" id="feat">
+  <div class="head reveal">
+    <div class="kick">The Platform</div>
+    <h2>Everything clinical, one pane of glass.</h2>
+  </div>
+  <div class="fgrid">
+    <div class="fc reveal"><div class="ic" style="background:#e8effc"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2 10h4l2-4 3 8 2-4h5" stroke="#1156f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Live vitals streaming</h3><p>Bedside devices stream straight into the chart — sub-second, device-agnostic, no middleware project.</p></div>
+    <div class="fc reveal"><div class="ic" style="background:#e3faf6"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="#0bbfa8" stroke-width="2"/><path d="M10 6v4l3 2" stroke="#0bbfa8" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Early warning scores</h3><p>Continuous NEWS2/MEWS computed on every reading, with trends — not snapshots — driving escalation.</p></div>
+    <div class="fc reveal"><div class="ic" style="background:#fdf0e6"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l2.4 5 5.6.7-4 3.8 1 5.5-5-2.7-5 2.7 1-5.5-4-3.8L7.6 7z" stroke="#e8842c" stroke-width="1.6" stroke-linejoin="round"/></svg></div><h3>Smart alerting</h3><p>Alerts routed by role, acuity and fatigue budget. 71% fewer nuisance alarms in deployed wards.</p></div>
+    <div class="fc reveal"><div class="ic" style="background:#f0e9fc"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="3" stroke="#7a4df0" stroke-width="2"/><path d="M7 10l2 2 4-4" stroke="#7a4df0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Task orchestration</h3><p>Observations, med rounds, escalation protocols — assigned, tracked and audited automatically.</p></div>
+    <div class="fc reveal"><div class="ic" style="background:#e8effc"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17V8m7 9V3m7 14v-6" stroke="#1156f0" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Ward analytics</h3><p>Occupancy, acuity mix and staffing pressure in real time — for charge nurses, not just administrators.</p></div>
+    <div class="fc reveal"><div class="ic" style="background:#e3faf6"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l7 3v5c0 4.4-3 7.5-7 8-4-.5-7-3.6-7-8V5l7-3z" stroke="#0bbfa8" stroke-width="1.8" stroke-linejoin="round"/></svg></div><h3>Zero-trust security</h3><p>End-to-end encryption, SSO/SCIM, break-glass access with full audit — security your DPO will sign off.</p></div>
+  </div>
+</section>
+
+<section class="flow" id="flow">
+  <div class="inner">
+    <div class="kick reveal">One patient's story</div>
+    <h2 class="reveal">From first reading to intervention — 14 minutes.</h2>
+    <div class="timeline">
+      <div class="tstep reveal"><div class="tt">14:02</div><h4>Signal detected</h4><p>SpO₂ drifts below the patient's personal baseline. No single reading breaches a threshold — the trend does.</p></div>
+      <div class="tstep reveal"><div class="tt">14:03</div><h4>Score escalates</h4><p>Pulse recomputes the early-warning score and pages the responsible nurse — silently, on her handheld.</p></div>
+      <div class="tstep reveal"><div class="tt">14:09</div><h4>Team assembled</h4><p>One tap loops in the on-call registrar with the full trend chart, latest labs and current meds attached.</p></div>
+      <div class="tstep reveal"><div class="tt">14:16</div><h4>Intervention logged</h4><p>Oxygen titrated, review scheduled, everything documented automatically. The deterioration never became a crisis.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="comp" id="comp">
+  <div class="reveal">
+    <div class="kick">Security &amp; Compliance</div>
+    <h2>Built for the strictest room in the hospital: legal.</h2>
+    <p>Pulse is engineered for clinical governance from day one — data residency options in the EU and US, complete audit trails, and interoperability through open standards rather than lock-in.</p>
+  </div>
+  <div class="badges">
+    <div class="badge reveal"><span class="ck">✓</span><div class="bt">HIPAA</div><div class="bs">BAA available</div></div>
+    <div class="badge reveal"><span class="ck">✓</span><div class="bt">GDPR</div><div class="bs">EU data residency</div></div>
+    <div class="badge reveal"><span class="ck">✓</span><div class="bt">ISO 27001</div><div class="bs">Certified ISMS</div></div>
+    <div class="badge reveal"><span class="ck">✓</span><div class="bt">HL7 · FHIR</div><div class="bs">Native interoperability</div></div>
+  </div>
+</section>
+
+<section class="ctaF" id="demo">
+  <div class="card reveal">
+    <h2>See your ward in real time.</h2>
+    <p>A 30-minute demo with our clinical team — using scenarios from your specialty, not canned slides.</p>
+    <a class="btn-w" href="#">Book a clinical demo →</a>
+  </div>
+</section>
+
+<footer>
+  <span>Pulse Health © 2026 — The patient, in real time</span>
+  <span>A concept by <a href="https://kodastra.com">Kodastra</a></span>
+</footer>
+
+<script>
+/* ECG trace */
+const cv=document.getElementById('ecg'),ctx=cv.getContext('2d');
+function size(){cv.width=cv.offsetWidth*devicePixelRatio;cv.height=cv.offsetHeight*devicePixelRatio}
+size();addEventListener('resize',size);
+let x=0;
+let lastY=null;
+function ecgY(t){
+  // one heartbeat cycle ~ 110px
+  const c=t%110;
+  const H=cv.height,mid=H*.58;
+  if(c<8)return mid-Math.sin(c/8*Math.PI)*H*.06;            // P wave
+  if(c<14)return mid;
+  if(c<18)return mid+ (c-14)/4*H*.09;                        // Q dip
+  if(c<24)return mid+H*.09-((c-18)/6)*H*.5;                  // R spike up
+  if(c<30)return mid-H*.41+((c-24)/6)*H*.52;                 // S down
+  if(c<36)return mid+H*.11-((c-30)/6)*H*.11;
+  if(c<58)return mid;
+  if(c<72)return mid-Math.sin((c-58)/14*Math.PI)*H*.1;       // T wave
+  return mid;
+}
+function frame(){
+  const W=cv.width,H=cv.height;
+  const speed=2.4*devicePixelRatio;
+  // fade trail
+  ctx.fillStyle='rgba(12,27,42,.08)';
+  ctx.fillRect(0,0,W,H);
+  // grid dots occasionally refreshed
+  const y=ecgY(x/devicePixelRatio/1.2);
+  if(lastY!==null){
+    ctx.strokeStyle='#0bbfa8';
+    ctx.lineWidth=2*devicePixelRatio;
+    ctx.shadowColor='#0bbfa8';ctx.shadowBlur=10*devicePixelRatio;
+    ctx.beginPath();
+    ctx.moveTo(x-speed,lastY);
+    ctx.lineTo(x,y);
+    ctx.stroke();
+    ctx.shadowBlur=0;
+  }
+  lastY=y;
+  x+=speed;
+  if(x>W){x=0;lastY=null;ctx.fillStyle='#0c1b2a';ctx.fillRect(0,0,W,H)}
+  requestAnimationFrame(frame);
+}
+ctx.fillStyle='#0c1b2a';ctx.fillRect(0,0,cv.width,cv.height);
+frame();
+
+/* jitter vitals */
+const hr=document.getElementById('hr'),spo=document.getElementById('spo');
+setInterval(()=>{
+  const h=94+Math.floor(Math.random()*6);
+  hr.innerHTML=h+'<small>bpm</small>';
+  const s=90+Math.floor(Math.random()*3);
+  spo.innerHTML=s+'<small>%</small>';
+},2200);
+
+/* strip duplicate */
+const tk=document.getElementById('tk');tk.innerHTML+=tk.innerHTML;
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+}),{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

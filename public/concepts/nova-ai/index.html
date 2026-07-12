@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA — Intelligence, Amplified</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050508;
+  --bg2:#0a0a12;
+  --ink:#f2f2f7;
+  --dim:#8a8a9a;
+  --violet:#7c5cff;
+  --violet-glow:rgba(124,92,255,.35);
+  --cyan:#4de3ff;
+  --line:rgba(255,255,255,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+::selection{background:var(--violet);color:#fff}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Space Grotesk',sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'IBM Plex Mono',monospace}
+
+/* ---------- custom cursor ---------- */
+.cursor{
+  position:fixed;width:12px;height:12px;border-radius:50%;
+  background:var(--violet);pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .25s,height .25s,background .25s;
+  mix-blend-mode:screen;
+}
+.cursor.hover{width:56px;height:56px;background:rgba(124,92,255,.25);backdrop-filter:blur(2px)}
+@media(hover:none){.cursor{display:none}body{cursor:auto}}
+
+/* ---------- preloader ---------- */
+.preloader{
+  position:fixed;inset:0;background:var(--bg);z-index:1000;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;
+  transition:opacity .8s cubic-bezier(.76,0,.24,1),visibility .8s;
+}
+.preloader.done{opacity:0;visibility:hidden}
+.preloader .word{font-size:clamp(2rem,6vw,4rem);font-weight:600;letter-spacing:.4em;overflow:hidden}
+.preloader .word span{display:inline-block;animation:riseIn .9s cubic-bezier(.22,1,.36,1) both}
+.preloader .word span:nth-child(1){animation-delay:.05s}
+.preloader .word span:nth-child(2){animation-delay:.12s}
+.preloader .word span:nth-child(3){animation-delay:.19s}
+.preloader .word span:nth-child(4){animation-delay:.26s}
+@keyframes riseIn{from{transform:translateY(110%)}to{transform:translateY(0)}}
+.preloader .bar{width:180px;height:1px;background:var(--line);overflow:hidden}
+.preloader .bar i{display:block;height:100%;width:0;background:var(--violet);animation:load 1.6s cubic-bezier(.76,0,.24,1) forwards}
+@keyframes load{to{width:100%}}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:28px 48px;
+  mix-blend-mode:difference;
+}
+nav .logo{font-weight:700;font-size:1.15rem;letter-spacing:.25em}
+nav .links{display:flex;gap:36px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+nav .links a{opacity:.7;transition:opacity .3s}
+nav .links a:hover{opacity:1}
+@media(max-width:720px){nav .links{display:none}nav{padding:22px 24px}}
+
+/* ---------- hero ---------- */
+.hero{
+  min-height:100vh;position:relative;display:flex;flex-direction:column;
+  justify-content:center;padding:0 48px;overflow:hidden;
+}
+#neural{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero-content{position:relative;z-index:2;max-width:1400px;margin:0 auto;width:100%}
+.hero .tag{
+  display:inline-flex;align-items:center;gap:10px;font-size:.75rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--dim);margin-bottom:32px;
+  border:1px solid var(--line);padding:10px 18px;border-radius:100px;
+  backdrop-filter:blur(8px);
+}
+.hero .tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(77,227,255,.5)}50%{opacity:.5;box-shadow:0 0 0 8px rgba(77,227,255,0)}}
+.hero h1{
+  font-size:clamp(3.2rem,10vw,9.5rem);line-height:.95;font-weight:600;letter-spacing:-.03em;
+}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:inline-block;transform:translateY(115%);animation:heroRise 1.1s cubic-bezier(.22,1,.36,1) forwards}
+.hero h1 .line:nth-child(2) span{animation-delay:.1s}
+.hero h1 .line:nth-child(3) span{animation-delay:.2s}
+@keyframes heroRise{to{transform:translateY(0)}}
+.hero h1 .grad{
+  background:linear-gradient(100deg,var(--violet) 0%,var(--cyan) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .sub{margin-top:40px;max-width:460px;color:var(--dim);font-size:1.05rem;line-height:1.7;font-weight:300}
+.hero .cta-row{margin-top:48px;display:flex;gap:20px;flex-wrap:wrap}
+.btn{
+  position:relative;display:inline-flex;align-items:center;gap:12px;
+  padding:18px 36px;border-radius:100px;font-size:.85rem;letter-spacing:.1em;
+  text-transform:uppercase;font-weight:500;overflow:hidden;
+  transition:transform .35s cubic-bezier(.22,1,.36,1);
+}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{background:var(--violet);color:#fff;box-shadow:0 0 40px var(--violet-glow)}
+.btn-primary:hover{box-shadow:0 0 70px var(--violet-glow)}
+.btn-ghost{border:1px solid var(--line);backdrop-filter:blur(8px)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.3)}
+.hero .scroll-hint{
+  position:absolute;bottom:36px;left:48px;font-size:.7rem;letter-spacing:.25em;
+  text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:14px;
+}
+.hero .scroll-hint::after{content:'';width:48px;height:1px;background:var(--dim);animation:stretch 2s ease-in-out infinite}
+@keyframes stretch{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.4)}}
+
+/* ---------- marquee ---------- */
+.marquee{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:22px 0;overflow:hidden;white-space:nowrap;background:var(--bg2);
+}
+.marquee .track{display:inline-block;animation:scroll 28s linear infinite}
+.marquee span{
+  font-size:1rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);
+  margin:0 40px;
+}
+.marquee span b{color:var(--violet);font-weight:400}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:140px 48px;position:relative}
+@media(max-width:720px){section{padding:90px 24px}}
+.container{max-width:1400px;margin:0 auto}
+.section-head{margin-bottom:80px}
+.section-head .kicker{
+  font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--violet);
+  margin-bottom:20px;display:flex;align-items:center;gap:14px;
+}
+.section-head .kicker::before{content:'';width:32px;height:1px;background:var(--violet)}
+.section-head h2{font-size:clamp(2.2rem,5.5vw,4.5rem);font-weight:600;letter-spacing:-.02em;line-height:1.05;max-width:800px}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(48px);transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- bento grid ---------- */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:960px){.bento{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.bento{grid-template-columns:1fr}}
+.card{
+  background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+  border:1px solid var(--line);border-radius:24px;padding:40px;
+  position:relative;overflow:hidden;min-height:300px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  transition:border-color .4s,transform .4s cubic-bezier(.22,1,.36,1);
+}
+.card:hover{border-color:rgba(124,92,255,.4);transform:translateY(-6px)}
+.card::before{
+  content:'';position:absolute;top:-60%;right:-30%;width:70%;height:120%;
+  background:radial-gradient(circle,var(--violet-glow),transparent 65%);
+  opacity:0;transition:opacity .6s;pointer-events:none;
+}
+.card:hover::before{opacity:1}
+.card.wide{grid-column:span 2}
+@media(max-width:640px){.card.wide{grid-column:span 1}}
+.card .num{font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--violet);position:absolute;top:36px;left:40px}
+.card h3{font-size:1.5rem;font-weight:600;margin-bottom:14px}
+.card p{color:var(--dim);font-size:.95rem;line-height:1.7;font-weight:300}
+.card .glyph{position:absolute;top:32px;right:36px;width:44px;height:44px;opacity:.85}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-top:1px solid var(--line);padding-top:64px}
+@media(max-width:840px){.stats{grid-template-columns:1fr 1fr;gap:48px 20px}}
+.stat .value{font-size:clamp(2.6rem,5vw,4.2rem);font-weight:600;letter-spacing:-.02em;
+  background:linear-gradient(100deg,#fff,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .label{color:var(--dim);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;margin-top:10px}
+
+/* ---------- terminal demo ---------- */
+.demo{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.demo-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:center}
+@media(max-width:960px){.demo-grid{grid-template-columns:1fr;gap:48px}}
+.demo-copy h2{font-size:clamp(2rem,4.5vw,3.6rem);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-bottom:28px}
+.demo-copy p{color:var(--dim);line-height:1.8;font-weight:300;margin-bottom:20px}
+.demo-copy ul{list-style:none;margin-top:32px}
+.demo-copy li{
+  padding:16px 0;border-top:1px solid var(--line);display:flex;gap:16px;align-items:baseline;
+  font-size:.95rem;color:#c8c8d4;
+}
+.demo-copy li i{font-family:'IBM Plex Mono',monospace;font-style:normal;color:var(--cyan);font-size:.8rem}
+.terminal{
+  background:#08080e;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 80px rgba(124,92,255,.08);
+}
+.terminal .bar-t{display:flex;gap:8px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.terminal .bar-t i{width:11px;height:11px;border-radius:50%;background:#2a2a35}
+.terminal .bar-t i:first-child{background:#ff5f57}.terminal .bar-t i:nth-child(2){background:#febc2e}.terminal .bar-t i:nth-child(3){background:#28c840}
+.terminal pre{
+  padding:28px;font-family:'IBM Plex Mono',monospace;font-size:.82rem;line-height:1.9;
+  color:#a8a8bc;white-space:pre-wrap;min-height:340px;
+}
+.terminal .p{color:var(--violet)}.terminal .g{color:#3ddc84}.terminal .c{color:var(--cyan)}.terminal .d{color:#555568}
+.terminal .cursor-blink{display:inline-block;width:8px;height:15px;background:var(--cyan);vertical-align:middle;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- CTA ---------- */
+.cta-final{text-align:center;padding:180px 48px}
+.cta-final h2{font-size:clamp(2.6rem,8vw,7rem);font-weight:600;letter-spacing:-.03em;line-height:1;margin-bottom:40px}
+.cta-final h2 .grad{background:linear-gradient(100deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta-final p{color:var(--dim);max-width:440px;margin:0 auto 48px;line-height:1.8;font-weight:300}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+footer .small{font-size:.75rem;color:var(--dim);letter-spacing:.08em}
+footer .small a{color:var(--violet)}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<div class="preloader" id="preloader">
+  <div class="word"><span>N</span><span>O</span><span>V</span><span>A</span></div>
+  <div class="bar"><i></i></div>
+</div>
+
+<nav>
+  <a class="logo" href="#">NOVA</a>
+  <div class="links">
+    <a href="#platform" data-hover>Platform</a>
+    <a href="#engine" data-hover>Engine</a>
+    <a href="#metrics" data-hover>Metrics</a>
+    <a href="#start" data-hover>Get Access</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <canvas id="neural"></canvas>
+  <div class="hero-content">
+    <div class="tag mono">Nova Intelligence Engine v3.0 — Live</div>
+    <h1>
+      <span class="line"><span>Intelligence,</span></span>
+      <span class="line"><span class="grad">amplified</span></span>
+      <span class="line"><span>for business.</span></span>
+    </h1>
+    <p class="sub">Nova turns your raw operational data into decisions. Real-time anomaly detection, predictive forecasting, and natural-language analytics — one platform.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#start" data-hover>Request Access →</a>
+      <a class="btn btn-ghost" href="#platform" data-hover>Explore Platform</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</header>
+
+<div class="marquee">
+  <div class="track" id="marqueeTrack">
+    <span>Anomaly Detection <b>◆</b></span><span>Predictive Forecasting <b>◆</b></span><span>Natural Language Queries <b>◆</b></span><span>Realtime Pipelines <b>◆</b></span><span>Auto Reporting <b>◆</b></span><span>99.99% Uptime <b>◆</b></span>
+  </div>
+</div>
+
+<section id="platform">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="kicker">The Platform</div>
+      <h2>Every signal in your business, understood in real time.</h2>
+    </div>
+    <div class="bento">
+      <div class="card wide reveal">
+        <div class="num">01</div>
+        <svg class="glyph" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" stroke="#7c5cff" stroke-width="1.5" opacity=".4"/><circle cx="22" cy="22" r="12" stroke="#4de3ff" stroke-width="1.5" opacity=".7"/><circle cx="22" cy="22" r="4" fill="#7c5cff"/></svg>
+        <h3>Anomaly Radar</h3>
+        <p>Nova watches millions of events per second and surfaces what matters before it becomes a problem. Revenue dips, fraud spikes, pipeline stalls — flagged in seconds, not weekly reports.</p>
+      </div>
+      <div class="card reveal">
+        <div class="num">02</div>
+        <svg class="glyph" viewBox="0 0 44 44" fill="none"><path d="M4 36 L16 20 L26 28 L40 8" stroke="#4de3ff" stroke-width="2" stroke-linecap="round"/><circle cx="40" cy="8" r="3" fill="#7c5cff"/></svg>
+        <h3>Forecast Engine</h3>
+        <p>Demand, churn, cash-flow — forecast any metric with confidence intervals you can actually defend to the board.</p>
+      </div>
+      <div class="card reveal">
+        <div class="num">03</div>
+        <svg class="glyph" viewBox="0 0 44 44" fill="none"><rect x="6" y="8" width="32" height="24" rx="4" stroke="#7c5cff" stroke-width="1.5"/><path d="M13 18 h12 M13 24 h18" stroke="#4de3ff" stroke-width="2" stroke-linecap="round"/></svg>
+        <h3>Ask Nova</h3>
+        <p>“Why did EU revenue drop last Tuesday?” Ask in plain language, get an answer with the evidence attached.</p>
+      </div>
+      <div class="card reveal">
+        <div class="num">04</div>
+        <svg class="glyph" viewBox="0 0 44 44" fill="none"><path d="M22 4 v36 M4 22 h36" stroke="#4de3ff" stroke-width="1.5" opacity=".5"/><circle cx="22" cy="22" r="8" stroke="#7c5cff" stroke-width="2"/></svg>
+        <h3>Pipelines</h3>
+        <p>Connect 200+ sources in minutes. Streams, warehouses, spreadsheets — Nova normalizes everything.</p>
+      </div>
+      <div class="card wide reveal">
+        <div class="num">05</div>
+        <svg class="glyph" viewBox="0 0 44 44" fill="none"><path d="M8 34 c0-10 6-16 14-16 s14 6 14 16" stroke="#7c5cff" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="10" r="4" fill="#4de3ff"/></svg>
+        <h3>Autonomous Reports</h3>
+        <p>Monday-morning briefings written by the engine itself: what changed, why it changed, and what to do about it. Delivered to Slack, email, or your dashboard before your coffee is ready.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="engine">
+  <div class="container demo-grid">
+    <div class="demo-copy reveal">
+      <div class="section-head" style="margin-bottom:0">
+        <div class="kicker">The Engine</div>
+      </div>
+      <h2>Ask anything. Get evidence, not vibes.</h2>
+      <p>Nova's query engine reasons across your entire data estate and shows its work — every answer links back to the rows, events, and models behind it.</p>
+      <ul>
+        <li><i>001</i> Sub-second responses across billions of rows</li>
+        <li><i>002</i> Every answer fully auditable &amp; sourced</li>
+        <li><i>003</i> SOC 2 Type II · GDPR · Data never leaves your cloud</li>
+      </ul>
+    </div>
+    <div class="terminal reveal">
+      <div class="bar-t"><i></i><i></i><i></i></div>
+      <pre id="term"></pre>
+    </div>
+  </div>
+</section>
+
+<section id="metrics">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="kicker">Metrics</div>
+      <h2>Numbers that hold up in the boardroom.</h2>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="value" data-count="4.2" data-suffix="B">0</div><div class="label">Events / day analyzed</div></div>
+      <div class="stat"><div class="value" data-count="97" data-suffix="%">0</div><div class="label">Anomaly precision</div></div>
+      <div class="stat"><div class="value" data-count="140" data-suffix="ms">0</div><div class="label">Median query time</div></div>
+      <div class="stat"><div class="value" data-count="200" data-suffix="+">0</div><div class="label">Native integrations</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final" id="start">
+  <div class="reveal">
+    <h2>See your business<br><span class="grad">think.</span></h2>
+    <p>Early access is rolling out now. Connect a data source and watch Nova find something you didn't know within the hour.</p>
+    <a class="btn btn-primary" href="#" data-hover>Request Early Access →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="small">NOVA © 2026 — Intelligence, Amplified</div>
+  <div class="small">A concept by <a href="https://kodastra.com" data-hover>Kodastra</a></div>
+</footer>
+
+<script>
+/* ---------- preloader ---------- */
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('preloader').classList.add('done'),1700);
+});
+
+/* ---------- custom cursor ---------- */
+const cursor=document.getElementById('cursor');
+let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
+addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY});
+(function moveCursor(){
+  cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;
+  cursor.style.left=cx+'px';cursor.style.top=cy+'px';
+  requestAnimationFrame(moveCursor);
+})();
+document.querySelectorAll('a,[data-hover],button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cursor.classList.add('hover'));
+  el.addEventListener('mouseleave',()=>cursor.classList.remove('hover'));
+});
+
+/* ---------- neural canvas ---------- */
+const cv=document.getElementById('neural'),ctx=cv.getContext('2d');
+let W,H,nodes=[];
+function resize(){
+  W=cv.width=cv.offsetWidth*devicePixelRatio;
+  H=cv.height=cv.offsetHeight*devicePixelRatio;
+}
+resize();addEventListener('resize',()=>{resize();initNodes()});
+function initNodes(){
+  const count=Math.min(90,Math.floor(W*H/28000/devicePixelRatio));
+  nodes=Array.from({length:count},()=>({
+    x:Math.random()*W,y:Math.random()*H,
+    vx:(Math.random()-.5)*.35*devicePixelRatio,
+    vy:(Math.random()-.5)*.35*devicePixelRatio,
+    r:(Math.random()*1.6+.6)*devicePixelRatio
+  }));
+}
+initNodes();
+let mouseX=-9999,mouseY=-9999;
+addEventListener('mousemove',e=>{
+  const r=cv.getBoundingClientRect();
+  mouseX=(e.clientX-r.left)*devicePixelRatio;
+  mouseY=(e.clientY-r.top)*devicePixelRatio;
+});
+function drawNet(){
+  ctx.clearRect(0,0,W,H);
+  const linkDist=150*devicePixelRatio;
+  for(const n of nodes){
+    n.x+=n.vx;n.y+=n.vy;
+    if(n.x<0||n.x>W)n.vx*=-1;
+    if(n.y<0||n.y>H)n.vy*=-1;
+    const dmx=n.x-mouseX,dmy=n.y-mouseY,dm=Math.hypot(dmx,dmy);
+    if(dm<160*devicePixelRatio&&dm>0){
+      n.x+=dmx/dm*.6;n.y+=dmy/dm*.6;
+    }
+  }
+  for(let i=0;i<nodes.length;i++){
+    for(let j=i+1;j<nodes.length;j++){
+      const a=nodes[i],b=nodes[j];
+      const d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<linkDist){
+        const alpha=(1-d/linkDist)*.25;
+        ctx.strokeStyle=`rgba(124,92,255,${alpha})`;
+        ctx.lineWidth=devicePixelRatio*.6;
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+      }
+    }
+  }
+  for(const n of nodes){
+    ctx.fillStyle='rgba(77,227,255,.8)';
+    ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,7);ctx.fill();
+  }
+  requestAnimationFrame(drawNet);
+}
+drawNet();
+
+/* ---------- marquee duplicate ---------- */
+const track=document.getElementById('marqueeTrack');
+track.innerHTML+=track.innerHTML;
+
+/* ---------- reveal on scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- counters ---------- */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target,target=parseFloat(el.dataset.count),suffix=el.dataset.suffix||'';
+  const dur=1600,t0=performance.now();
+  (function tick(t){
+    const p=Math.min((t-t0)/dur,1),ease=1-Math.pow(1-p,4);
+    const v=target*ease;
+    el.textContent=(target%1?v.toFixed(1):Math.round(v))+suffix;
+    if(p<1)requestAnimationFrame(tick);
+  })(t0);
+  cio.unobserve(el);
+}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+/* ---------- typing terminal ---------- */
+const lines=[
+  {html:'<span class="p">nova ›</span> why did EU revenue drop last tuesday?',delay:40},
+  {html:'<span class="d">analyzing 41.2M events across 6 sources…</span>',delay:14},
+  {html:'',delay:0},
+  {html:'<span class="g">✓</span> Found root cause <span class="d">(confidence 94%)</span>',delay:16},
+  {html:'  Payment provider <span class="c">stripe-eu-2</span> returned elevated',delay:12},
+  {html:'  <span class="c">card_declined</span> rates from 09:14–11:02 UTC.',delay:12},
+  {html:'',delay:0},
+  {html:'  Impact:   <span class="c">€48,300</span> in failed checkouts',delay:12},
+  {html:'  Affected: <span class="c">1,240</span> customers · 3 markets',delay:12},
+  {html:'  Action:   retry campaign drafted → <span class="g">recovered 71%</span>',delay:12},
+  {html:'',delay:0},
+  {html:'<span class="p">nova ›</span> <span class="cursor-blink"></span>',delay:0},
+];
+const term=document.getElementById('term');
+let started=false;
+const tio=new IntersectionObserver(es=>{
+  if(es[0].isIntersecting&&!started){started=true;typeLines(0)}
+},{threshold:.4});
+tio.observe(term);
+function typeLines(i){
+  if(i>=lines.length)return;
+  const l=lines[i];
+  if(!l.delay){term.innerHTML+=l.html+'\n';typeLines(i+1);return}
+  // type by revealing characters of a temp span
+  const tmp=document.createElement('div');tmp.innerHTML=l.html;
+  const text=tmp.textContent;
+  let shown=0;
+  const iv=setInterval(()=>{
+    shown++;
+    // rebuild: show full html once fully typed, else plain slice
+    if(shown>=text.length){
+      clearInterval(iv);
+      term.innerHTML=term.innerHTML.replace(/<span class="typing">.*<\/span>\n?$/s,'');
+      term.innerHTML+=l.html+'\n';
+      setTimeout(()=>typeLines(i+1),120);
+    }else{
+      term.innerHTML=term.innerHTML.replace(/<span class="typing">.*<\/span>\n?$/s,'');
+      term.innerHTML+='<span class="typing">'+text.slice(0,shown)+'</span>\n';
+    }
+  },l.delay);
+}
+</script>
+</body>
+</html>

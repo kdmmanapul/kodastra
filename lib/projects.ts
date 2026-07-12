@@ -3,7 +3,12 @@
  * Swap CONCEPT_BASE / APP_URLS for live domains when the portfolio deploys.
  */
 
-export const CONCEPT_BASE = "http://localhost:5173";
+/**
+ * Concept sites are embedded in this app: the Vite portfolio's built output
+ * lives in public/concepts/ (rebuild: `npm run build` in portfolio/, copy
+ * dist → public/concepts). One deploy ships all 12 sites — no separate hosting.
+ */
+export const CONCEPT_BASE = "/concepts";
 
 export const APP_URLS: Record<string, string> = {
   flowstate: "http://localhost:3000",
@@ -14,6 +19,10 @@ export const APP_URLS: Record<string, string> = {
   "neon-drift": "http://localhost:5175",
   orbital: "http://localhost:5176",
   vantage: "http://localhost:3004",
+  pulse: "http://localhost:3007",
+  "ember-oak": "http://localhost:5177",
+  "haus-of-sound": "http://localhost:5178",
+  "atelier-form": "http://localhost:3008",
 };
 
 export interface Project {
@@ -188,10 +197,12 @@ export const PROJECTS: Project[] = [
     art: "linear-gradient(165deg,#d8d6d0 0 40%,#8b8a86 40% 41%,#3a3937 41% 75%,#111 75%)",
     fg: "#f4f3f0",
     summary:
-      "A brutalist architecture studio site: monolithic type, hard grid, scroll-driven reveals. A pure design piece — the concept site is the deliverable.",
+      "A brutalist architecture studio with a working archive and commission desk: ten fictional works you can filter by typology and status, statically generated case pages, and a four-step brief builder that files real commission briefs with reference codes.",
     built: [
-      "Brutalist editorial layout with oversized typography",
-      "Scroll-driven section reveals and project index",
+      "Filterable, sortable project archive — typology, status, year",
+      "Ten SSG case pages with fact tables and 'the argument' essays",
+      "Commission brief builder: four steps, validation, AF-XXX reference codes",
+      "Filed briefs persist locally with withdraw workflow",
     ],
   },
   {
@@ -206,10 +217,12 @@ export const PROJECTS: Project[] = [
     art: "radial-gradient(ellipse 55% 40% at 50% 80%,rgba(255,122,47,.7),transparent 62%),linear-gradient(180deg,#171310,#241a12)",
     fg: "#efe6da",
     summary:
-      "A warm, ember-toned restaurant site built around atmosphere: tasting menu, story, and a reservations flow concept. Next on the roadmap to become a working booking app.",
+      "A warm, ember-toned restaurant brand with a fully working reservation engine: pick an evening and party size, watch real slot availability, choose your exact table on the floor map — hearth counter, garden trellis, private room — and walk away with a confirmation code.",
     built: [
-      "Immersive scroll narrative with ember particle ambience",
-      "Tasting menu and reservation concept flow",
+      "Deterministic availability engine — weekends and the 19:00 peak actually run hotter",
+      "Interactive SVG floor map with per-table availability and zone storytelling",
+      "Three-step booking flow with validation and confirmation codes",
+      "My-reservations list with cancellation, persisted locally",
     ],
   },
   {
@@ -224,10 +237,12 @@ export const PROJECTS: Project[] = [
     art: "radial-gradient(ellipse 65% 60% at 70% 30%,rgba(11,191,168,.5),transparent 58%),linear-gradient(150deg,#f8fafc,#e8effc)",
     fg: "#0c1b2a",
     summary:
-      "A hospital ward monitor concept: streaming vitals, computed early-warning scores, and an acknowledge-alert workflow. The working simulation app is next in the build queue.",
+      "A live hospital ward monitor: twelve beds streaming vitals in real time, NEWS2-style early-warning scores computed on every tick, scripted deterioration arcs (sepsis, hypoxia), and an acknowledge-alert workflow where interventions actually turn the patient around.",
     built: [
-      "Ward overview with per-bed vitals concept",
-      "Early-warning score visual language and alert states",
+      "Seeded vitals engine — random-walk telemetry with scripted deterioration arcs",
+      "NEWS2-style early-warning scoring with Stable / Watch / Critical states",
+      "Alert feed with acknowledge-and-intervene workflow that feeds back into the sim",
+      "Per-bed sparklines and a trend drawer with four live canvas charts",
     ],
   },
   {
@@ -261,10 +276,12 @@ export const PROJECTS: Project[] = [
     art: "linear-gradient(120deg,#0a0a0a 0 55%,#c8ff00 55% 58%,#0a0a0a 58% 78%,#ff3d00 78% 80%,#0a0a0a 80%)",
     fg: "#c8ff00",
     summary:
-      "A maximalist festival site — acid colors, oversized lineup typography, and motion everywhere. Ticketing flow is on the roadmap to become a working app.",
+      "A maximalist festival brand with a functional box office: twelve ticket products across three days and three tiers, live stock that actually sells out, a validated checkout, and barcode tickets issued to your name — all in ~4 kB of vanilla TypeScript.",
     built: [
-      "High-contrast acid design system with kinetic type",
-      "Lineup, stages and ticket-tier concept",
+      "Ticketing engine with persistent stock — sold out means sold out",
+      "GA / VIP / Backstage tiers, day and weekend passes, low-stock badges",
+      "Checkout with validation, test-card autofill, and per-unit ticket codes",
+      "Barcode ticket wall rendered deterministically from each code",
     ],
   },
 ];

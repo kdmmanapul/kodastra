@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VANTAGE — Every shipment. Everywhere. Now.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a0f1a;
+  --navy2:#0f1626;
+  --ink:#e9edf4;
+  --dim:#7c8797;
+  --amber:#ffb020;
+  --amber-dim:rgba(255,176,32,.14);
+  --green:#2dd88f;
+  --line:rgba(233,237,244,.09);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+::selection{background:var(--amber);color:var(--navy)}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--ink);font-family:'Albert Sans',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* nav */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;
+  background:linear-gradient(rgba(10,15,26,.95),rgba(10,15,26,.6) 70%,transparent);
+}
+nav .logo{font-weight:800;font-size:1.1rem;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+nav .logo i{width:10px;height:10px;background:var(--amber);transform:rotate(45deg);display:inline-block}
+nav .links{display:flex;gap:30px;font-size:.82rem;font-weight:500;color:var(--dim)}
+nav .links a:hover{color:var(--ink)}
+nav .cta{
+  background:var(--amber);color:var(--navy);font-weight:700;font-size:.82rem;
+  padding:12px 24px;border-radius:8px;transition:transform .3s,box-shadow .3s;
+}
+nav .cta:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,176,32,.3)}
+@media(max-width:760px){nav .links{display:none}}
+
+/* hero */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+#globe{position:absolute;inset:0;width:100%;height:100%}
+.hero .grad{position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 22%,rgba(10,15,26,.55) 55%,rgba(10,15,26,.15));pointer-events:none}
+.hero .content{position:relative;z-index:2;padding:0 4vw;max-width:760px}
+.hero .tag{
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--amber);
+  letter-spacing:.18em;margin-bottom:26px;display:flex;align-items:center;gap:10px;
+  opacity:0;animation:up .8s ease .1s forwards;
+}
+.hero .tag::before{content:'';width:7px;height:7px;background:var(--green);border-radius:50%;animation:blip 1.8s infinite}
+@keyframes blip{50%{opacity:.3}}
+.hero h1{
+  font-size:clamp(2.9rem,7.2vw,6.2rem);font-weight:800;letter-spacing:-.04em;line-height:.98;
+  opacity:0;animation:up 1s cubic-bezier(.22,1,.36,1) .2s forwards;
+}
+.hero h1 .am{color:var(--amber)}
+.hero p{
+  margin-top:28px;color:var(--dim);font-size:1.1rem;line-height:1.75;max-width:480px;font-weight:400;
+  opacity:0;animation:up 1s cubic-bezier(.22,1,.36,1) .36s forwards;
+}
+.hero .actions{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:up 1s ease .5s forwards}
+.btn-a{background:var(--amber);color:var(--navy);font-weight:700;border-radius:10px;padding:17px 34px;transition:transform .3s,box-shadow .3s}
+.btn-a:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(255,176,32,.35)}
+.btn-g{border:1px solid var(--line);border-radius:10px;padding:17px 34px;font-weight:600;color:var(--ink);backdrop-filter:blur(6px);transition:border-color .3s,transform .3s}
+.btn-g:hover{border-color:var(--amber);transform:translateY(-3px)}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+/* live feed */
+.feed{
+  position:absolute;right:4vw;bottom:6vh;z-index:2;width:330px;
+  background:rgba(15,22,38,.8);backdrop-filter:blur(14px);
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  opacity:0;animation:up 1s ease .7s forwards;
+}
+@media(max-width:900px){.feed{display:none}}
+.feed .fh{padding:13px 18px;border-bottom:1px solid var(--line);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between}
+.feed .fh b{color:var(--green)}
+.feed ul{list-style:none;max-height:190px;overflow:hidden}
+.feed li{
+  padding:12px 18px;border-bottom:1px solid var(--line);font-size:.78rem;
+  display:flex;justify-content:space-between;gap:10px;align-items:center;
+  animation:slideIn .5s ease;
+}
+@keyframes slideIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.feed li .id{font-family:'JetBrains Mono',monospace;color:var(--amber);font-size:.7rem}
+.feed li .st{font-size:.68rem;padding:3px 9px;border-radius:6px;font-weight:600;white-space:nowrap}
+.st.ok{background:rgba(45,216,143,.12);color:var(--green)}
+.st.mv{background:var(--amber-dim);color:var(--amber)}
+
+/* metrics */
+.metrics{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);background:var(--navy2)}
+@media(max-width:840px){.metrics{grid-template-columns:1fr 1fr}}
+.metric{padding:52px 3vw;border-right:1px solid var(--line);text-align:center}
+.metric:last-child{border-right:0}
+@media(max-width:840px){.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.metric .v{font-size:clamp(2rem,4.4vw,3.4rem);font-weight:800;letter-spacing:-.03em;color:var(--amber)}
+.metric .l{color:var(--dim);font-size:.8rem;margin-top:8px;letter-spacing:.06em}
+
+/* capabilities */
+.caps{max-width:1340px;margin:0 auto;padding:130px 4vw}
+.caps .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:70px;flex-wrap:wrap;gap:20px}
+.kick{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.2em;color:var(--amber);margin-bottom:16px}
+.caps h2{font-size:clamp(2rem,4.6vw,3.7rem);font-weight:800;letter-spacing:-.035em;line-height:1.04;max-width:600px}
+.caps .head p{color:var(--dim);max-width:340px;line-height:1.7;font-size:.95rem}
+.cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:820px){.cgrid{grid-template-columns:1fr}}
+.cc{
+  border:1px solid var(--line);border-radius:16px;padding:42px;position:relative;overflow:hidden;
+  background:linear-gradient(150deg,rgba(233,237,244,.03),transparent 55%);
+  transition:border-color .4s,transform .4s cubic-bezier(.22,1,.36,1);
+}
+.cc:hover{border-color:rgba(255,176,32,.5);transform:translateY(-5px)}
+.cc .num{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--amber);margin-bottom:26px}
+.cc h3{font-size:1.35rem;font-weight:700;margin-bottom:14px;letter-spacing:-.01em}
+.cc p{color:var(--dim);line-height:1.8;font-size:.94rem;max-width:52ch}
+.cc .arrow{position:absolute;top:38px;right:38px;color:var(--dim);transition:transform .4s,color .4s}
+.cc:hover .arrow{transform:translate(4px,-4px);color:var(--amber)}
+
+/* control tower band */
+.tower{background:var(--navy2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:130px 4vw}
+.tower .inner{max-width:1340px;margin:0 auto;display:grid;grid-template-columns:1fr 1.25fr;gap:70px;align-items:center}
+@media(max-width:920px){.tower .inner{grid-template-columns:1fr}}
+.tower h2{font-size:clamp(2rem,4.4vw,3.4rem);font-weight:800;letter-spacing:-.035em;line-height:1.06;margin-bottom:24px}
+.tower p{color:var(--dim);line-height:1.85;margin-bottom:16px}
+.tower ul{list-style:none;margin-top:28px}
+.tower li{padding:14px 0;border-top:1px solid var(--line);color:var(--ink);font-size:.92rem;display:flex;gap:14px;align-items:baseline}
+.tower li b{font-family:'JetBrains Mono',monospace;color:var(--amber);font-weight:400;font-size:.76rem}
+.console{
+  background:#070b13;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,.55);
+}
+.console .ch{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center}
+.console .ch i{width:10px;height:10px;border-radius:50%;background:#1d2637}
+.console .ch span{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--dim);margin-left:8px}
+.console pre{padding:24px;font-family:'JetBrains Mono',monospace;font-size:.78rem;line-height:2;color:#a9b4c4;white-space:pre-wrap;min-height:300px}
+.console .a{color:var(--amber)}.console .g{color:var(--green)}.console .d{color:#525e70}.console .r{color:#ff6b6b}
+
+/* cta */
+.ctaF{padding:150px 4vw;text-align:center}
+.ctaF h2{font-size:clamp(2.4rem,6.4vw,5.4rem);font-weight:800;letter-spacing:-.04em;line-height:1}
+.ctaF h2 .am{color:var(--amber)}
+.ctaF p{color:var(--dim);margin:24px auto 44px;max-width:440px;line-height:1.7}
+
+footer{border-top:1px solid var(--line);padding:36px 4vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:.78rem;color:var(--dim)}
+footer a{color:var(--amber);font-weight:600}
+
+.reveal{opacity:0;transform:translateY(42px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#"><i></i>VANTAGE</a>
+  <div class="links">
+    <a href="#caps">Platform</a>
+    <a href="#tower">Control Tower</a>
+    <a href="#api">API</a>
+  </div>
+  <a class="cta" href="#demo">Get a demo</a>
+</nav>
+
+<header class="hero">
+  <canvas id="globe"></canvas>
+  <div class="grad"></div>
+  <div class="content">
+    <div class="tag">TRACKING 2,412,880 UNITS IN MOTION</div>
+    <h1>Every shipment.<br>Everywhere. <span class="am">Now.</span></h1>
+    <p>Vantage is the control tower for global freight — live position, predictive ETAs and exception handling for every container, pallet and parcel you own.</p>
+    <div class="actions">
+      <a class="btn-a" href="#demo">See your network live</a>
+      <a class="btn-g" href="#caps">Platform overview</a>
+    </div>
+  </div>
+  <div class="feed">
+    <div class="fh"><span>Live events</span><b>● STREAMING</b></div>
+    <ul id="feedList"></ul>
+  </div>
+</header>
+
+<div class="metrics">
+  <div class="metric reveal"><div class="v" data-n="2.4" data-s="M">0</div><div class="l">Shipments tracked daily</div></div>
+  <div class="metric reveal"><div class="v" data-n="96" data-s="%">0</div><div class="l">ETA accuracy at 48h out</div></div>
+  <div class="metric reveal"><div class="v" data-n="118" data-s="">0</div><div class="l">Countries covered</div></div>
+  <div class="metric reveal"><div class="v" data-n="34" data-s="%">0</div><div class="l">Fewer detention fees</div></div>
+</div>
+
+<section class="caps" id="caps">
+  <div class="head">
+    <div class="reveal">
+      <div class="kick">// PLATFORM</div>
+      <h2>Your supply chain has a nervous system now.</h2>
+    </div>
+    <p class="reveal">Ocean, air, rail, road and last-mile — normalized into one event stream and one source of truth.</p>
+  </div>
+  <div class="cgrid">
+    <div class="cc reveal">
+      <div class="num">01</div><span class="arrow">↗</span>
+      <h3>Unified tracking</h3>
+      <p>900+ carrier integrations, AIS satellite feeds and IoT sensors fused into a single timeline per shipment. No more twelve tabs and a spreadsheet.</p>
+    </div>
+    <div class="cc reveal">
+      <div class="num">02</div><span class="arrow">↗</span>
+      <h3>Predictive ETAs</h3>
+      <p>Machine-learned arrival predictions that account for port congestion, weather, customs dwell and carrier behavior — 96% accurate two days out.</p>
+    </div>
+    <div class="cc reveal">
+      <div class="num">03</div><span class="arrow">↗</span>
+      <h3>Exception autopilot</h3>
+      <p>Rolled booking? Missed transshipment? Vantage detects it, quantifies the impact, and drafts the recovery plan before your customer notices.</p>
+    </div>
+    <div class="cc reveal">
+      <div class="num">04</div><span class="arrow">↗</span>
+      <h3>Emissions ledger</h3>
+      <p>GLEC-accredited CO₂e accounting on every leg, automatically — audit-ready scope 3 reporting without the consultants.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tower" id="tower">
+  <div class="inner">
+    <div class="reveal" id="api">
+      <div class="kick">// CONTROL TOWER</div>
+      <h2>One API. Your whole network.</h2>
+      <p>Everything in Vantage is API-first. Query any shipment, subscribe to any event, push exceptions into the tools your team already lives in.</p>
+      <ul>
+        <li><b>WS</b> Sub-second event webhooks &amp; streams</li>
+        <li><b>REST</b> Full network state, one endpoint away</li>
+        <li><b>SDK</b> TypeScript, Python, Go — typed &amp; versioned</li>
+      </ul>
+    </div>
+    <div class="console reveal">
+      <div class="ch"><i></i><i></i><i></i><span>vantage · events — live</span></div>
+      <pre id="console"></pre>
+    </div>
+  </div>
+</section>
+
+<section class="ctaF" id="demo">
+  <div class="reveal">
+    <h2>Stop tracking.<br>Start <span class="am">seeing.</span></h2>
+    <p>Connect a carrier account and watch your live network render in under ten minutes.</p>
+    <a class="btn-a" href="#">Get a live demo</a>
+  </div>
+</section>
+
+<footer>
+  <span>Vantage Systems © 2026 — Every shipment. Everywhere. Now.</span>
+  <span>A concept by <a href="https://kodastra.com">Kodastra</a></span>
+</footer>
+
+<script>
+/* ---------- animated route network ---------- */
+const cv=document.getElementById('globe'),ctx=cv.getContext('2d');
+let W,H;
+function size(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio}
+size();addEventListener('resize',()=>{size();initNet()});
+let hubs=[],routes=[],packets=[];
+function initNet(){
+  hubs=[];routes=[];packets=[];
+  const names=['ROT','SIN','SHA','LAX','HAM','DXB','NYC','SAN','TOK','MUM'];
+  const cx=W*.62,cy=H*.5;
+  for(let i=0;i<10;i++){
+    // scatter hubs on right 2/3 of screen in loose ellipse
+    const a=Math.random()*Math.PI*2,r=Math.random()*.75+.2;
+    hubs.push({
+      x:cx+Math.cos(a)*W*.3*r,
+      y:cy+Math.sin(a)*H*.36*r,
+      n:names[i],pulse:Math.random()*7
+    });
+  }
+  for(let i=0;i<hubs.length;i++){
+    const links=1+Math.floor(Math.random()*2);
+    for(let k=0;k<links;k++){
+      const j=Math.floor(Math.random()*hubs.length);
+      if(j!==i)routes.push({a:i,b:j});
+    }
+  }
+  routes.forEach((r,i)=>{
+    packets.push({route:i,t:Math.random(),speed:.0016+Math.random()*.0025});
+  });
+}
+initNet();
+function ctrl(a,b){
+  // control point for curved route (arc upward-ish)
+  const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+  const dx=b.x-a.x,dy=b.y-a.y;
+  const d=Math.hypot(dx,dy);
+  return {x:mx-dy/d*d*.18,y:my+dx/d*d*.18};
+}
+function qpoint(a,c,b,t){
+  const u=1-t;
+  return {x:u*u*a.x+2*u*t*c.x+t*t*b.x, y:u*u*a.y+2*u*t*c.y+t*t*b.y};
+}
+function drawNet(){
+  ctx.clearRect(0,0,W,H);
+  // dotted background grid
+  ctx.fillStyle='rgba(233,237,244,.05)';
+  const step=34*devicePixelRatio;
+  for(let gx=0;gx<W;gx+=step)for(let gy=0;gy<H;gy+=step){
+    ctx.fillRect(gx,gy,devicePixelRatio,devicePixelRatio);
+  }
+  // routes
+  for(const r of routes){
+    const a=hubs[r.a],b=hubs[r.b],c=ctrl(a,b);
+    ctx.strokeStyle='rgba(255,176,32,.13)';
+    ctx.lineWidth=devicePixelRatio;
+    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo(c.x,c.y,b.x,b.y);ctx.stroke();
+  }
+  // packets
+  for(const p of packets){
+    const r=routes[p.route],a=hubs[r.a],b=hubs[r.b],c=ctrl(a,b);
+    p.t+=p.speed;if(p.t>1)p.t=0;
+    const pos=qpoint(a,c,b,p.t);
+    // trail
+    for(let k=0;k<6;k++){
+      const tt=Math.max(p.t-k*.012,0);
+      const tp=qpoint(a,c,b,tt);
+      ctx.fillStyle=`rgba(255,176,32,${.5-k*.08})`;
+      ctx.beginPath();ctx.arc(tp.x,tp.y,(2.4-k*.3)*devicePixelRatio,0,7);ctx.fill();
+    }
+  }
+  // hubs
+  ctx.font=`${10*devicePixelRatio}px JetBrains Mono,monospace`;
+  for(const h of hubs){
+    h.pulse+=.03;
+    const pr=(Math.sin(h.pulse)*.5+.5);
+    ctx.strokeStyle=`rgba(45,216,143,${.35*(1-pr)})`;
+    ctx.lineWidth=devicePixelRatio;
+    ctx.beginPath();ctx.arc(h.x,h.y,(6+pr*14)*devicePixelRatio,0,7);ctx.stroke();
+    ctx.fillStyle='#2dd88f';
+    ctx.beginPath();ctx.arc(h.x,h.y,3*devicePixelRatio,0,7);ctx.fill();
+    ctx.fillStyle='rgba(124,135,151,.85)';
+    ctx.fillText(h.n,h.x+9*devicePixelRatio,h.y-8*devicePixelRatio);
+  }
+  requestAnimationFrame(drawNet);
+}
+drawNet();
+
+/* ---------- live feed ---------- */
+const feedData=[
+  ['VNT-88214','Rotterdam → Hamburg','mv','IN TRANSIT'],
+  ['VNT-90031','Cleared customs · SIN','ok','CLEARED'],
+  ['VNT-77452','Gate-in · Shanghai T4','ok','GATE IN'],
+  ['VNT-81990','ETA updated −6h · LAX','mv','ETA −6H'],
+  ['VNT-95127','Delivered · Munich DC','ok','DELIVERED'],
+  ['VNT-73308','Transshipment · Dubai','mv','TRANSSHIP'],
+  ['VNT-99814','Booked · NYC → Antwerp','ok','BOOKED'],
+];
+const list=document.getElementById('feedList');
+let fi=0;
+function pushFeed(){
+  const [id,txt,cls,st]=feedData[fi%feedData.length];fi++;
+  const li=document.createElement('li');
+  li.innerHTML=`<div><div class="id">${id}</div><div style="color:var(--dim);margin-top:2px">${txt}</div></div><span class="st ${cls}">${st}</span>`;
+  list.prepend(li);
+  while(list.children.length>4)list.removeChild(list.lastChild);
+}
+pushFeed();pushFeed();pushFeed();
+setInterval(pushFeed,2600);
+
+/* ---------- console typing ---------- */
+const consoleLines=[
+'<span class="d">$</span> vantage events --follow --network=acme',
+'<span class="d">──────────────────────────────────────</span>',
+'<span class="g">▸ connected</span> <span class="d">wss://api.vantage.io/v3/events</span>',
+'',
+'<span class="a">shipment.eta_changed</span>   <span class="d">VNT-81990</span>',
+'  { <span class="d">"delta_hours":</span> <span class="g">-6.2</span>, <span class="d">"confidence":</span> 0.94 }',
+'',
+'<span class="a">container.gate_in</span>      <span class="d">VNT-77452</span>',
+'  { <span class="d">"terminal":</span> "SHA-T4", <span class="d">"dwell_pred":</span> "31h" }',
+'',
+'<span class="r">exception.roll_risk</span>    <span class="d">VNT-88214</span>',
+'  { <span class="d">"vessel":</span> "MSC AURORA", <span class="d">"risk":</span> <span class="r">0.81</span> }',
+'  <span class="g">→ recovery plan drafted · 2 alternatives</span>',
+];
+const consoleEl=document.getElementById('console');
+new IntersectionObserver((es,o)=>{
+  if(!es[0].isIntersecting)return;o.disconnect();
+  let i=0;
+  (function next(){
+    if(i>=consoleLines.length)return;
+    consoleEl.innerHTML+=consoleLines[i]+'\n';i++;
+    setTimeout(next,i<3?300:420);
+  })();
+},{threshold:.4}).observe(consoleEl);
+
+/* counters */
+document.querySelectorAll('[data-n]').forEach(el=>{
+  new IntersectionObserver((es,o)=>{
+    if(!es[0].isIntersecting)return;o.disconnect();
+    const n=+el.dataset.n,s=el.dataset.s,t0=performance.now();
+    (function f(t){
+      const p=Math.min((t-t0)/1500,1),e=1-Math.pow(1-p,4),v=n*e;
+      el.textContent=(n%1?v.toFixed(1):Math.round(v))+s;
+      if(p<1)requestAnimationFrame(f);
+    })(t0);
+  },{threshold:.5}).observe(el);
+});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+}),{threshold:.13});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

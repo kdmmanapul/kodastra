@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAUS OF SOUND '26 — Three nights. No sleep.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blk:#0a0a0a;
+  --acid:#c8ff00;
+  --hot:#ff3d00;
+  --vio:#b03dff;
+  --wht:#f2f2ee;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+::selection{background:var(--acid);color:var(--blk)}
+html{scroll-behavior:smooth}
+body{
+  background:var(--blk);color:var(--wht);
+  font-family:'Space Mono',monospace;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+.anton{font-family:'Anton',sans-serif}
+
+/* noise overlay */
+body::before{
+  content:'';position:fixed;inset:0;z-index:95;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* nav */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 3vw;border-bottom:2px solid var(--wht);background:var(--blk);
+}
+nav .logo{font-family:'Anton',sans-serif;font-size:1.3rem;letter-spacing:.04em}
+nav .logo span{color:var(--acid)}
+nav .links{display:flex;gap:26px;font-size:.74rem;text-transform:uppercase;font-weight:700}
+nav .links a{transition:color .2s}
+nav .links a:hover{color:var(--acid)}
+nav .tix{
+  background:var(--acid);color:var(--blk);font-weight:700;font-size:.74rem;text-transform:uppercase;
+  padding:12px 22px;border:2px solid var(--acid);
+  transition:background .2s,color .2s;
+}
+nav .tix:hover{background:transparent;color:var(--acid)}
+@media(max-width:720px){nav .links{display:none}}
+
+/* hero */
+.hero{min-height:100vh;position:relative;display:flex;flex-direction:column;justify-content:center;padding:110px 3vw 0;overflow:hidden}
+.hero h1{
+  font-family:'Anton',sans-serif;text-transform:uppercase;
+  font-size:clamp(4rem,17vw,17rem);line-height:.85;letter-spacing:-.01em;
+}
+.hero h1 .l1{display:block;color:var(--wht)}
+.hero h1 .l2{display:block;color:var(--acid);margin-left:8vw;-webkit-text-stroke:0}
+.hero h1 .l3{display:block;color:transparent;-webkit-text-stroke:2px var(--wht)}
+.hero h1 .l1,.hero h1 .l2,.hero h1 .l3{overflow:hidden}
+.hero h1 span span{display:block;transform:translateY(105%);animation:slam .8s cubic-bezier(.87,0,.13,1) forwards}
+.hero h1 .l2 span{animation-delay:.1s}
+.hero h1 .l3 span{animation-delay:.2s}
+@keyframes slam{to{transform:none}}
+.hero .info{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+  border-top:2px solid var(--wht);margin-top:7vh;padding:22px 0;
+  font-size:.8rem;text-transform:uppercase;font-weight:700;
+}
+.hero .info .d{color:var(--acid)}
+/* stickers */
+.sticker{
+  position:absolute;font-family:'Anton',sans-serif;text-transform:uppercase;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  border-radius:50%;z-index:5;pointer-events:none;
+  animation:spin 14s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.st1{width:150px;height:150px;background:var(--hot);color:var(--blk);font-size:1rem;top:16%;right:9%;padding:20px}
+.st2{width:120px;height:120px;background:var(--vio);color:var(--blk);font-size:.85rem;bottom:24%;right:24%;animation-direction:reverse;padding:16px}
+@media(max-width:820px){.st2{display:none}.st1{width:110px;height:110px;font-size:.75rem;top:14%}}
+
+/* eq bars */
+#eq{position:absolute;bottom:0;left:0;right:0;height:16vh;width:100%;opacity:.9;pointer-events:none}
+
+/* marquee tapes */
+.tape{border-top:2px solid var(--wht);border-bottom:2px solid var(--wht);padding:14px 0;overflow:hidden;white-space:nowrap;background:var(--blk)}
+.tape.flip{transform:rotate(-1.6deg) scale(1.03);background:var(--acid);color:var(--blk);border-color:var(--blk);position:relative;z-index:4}
+.tape .tk{display:inline-block;animation:tp 16s linear infinite;font-family:'Anton',sans-serif;font-size:1.4rem;text-transform:uppercase;letter-spacing:.06em}
+.tape.rev .tk{animation-direction:reverse}
+.tape .tk em{font-style:normal;margin:0 22px}
+.tape .tk em.o{color:transparent;-webkit-text-stroke:1px currentColor}
+@keyframes tp{to{transform:translateX(-50%)}}
+
+/* lineup */
+.lineup{padding:16vh 3vw}
+.lineup .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8vh;flex-wrap:wrap;gap:12px}
+.lineup .head h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(2.4rem,8vw,6.5rem);line-height:1}
+.lineup .head h2 i{font-style:normal;color:var(--hot)}
+.lineup .head span{font-size:.78rem;text-transform:uppercase;font-weight:700;color:#777}
+.act{
+  border-top:2px solid var(--wht);padding:26px 0;
+  display:grid;grid-template-columns:auto 1fr auto;gap:3vw;align-items:center;
+  cursor:pointer;position:relative;transition:padding-left .3s;
+}
+.act:last-child{border-bottom:2px solid var(--wht)}
+.act:hover{padding-left:22px}
+.act .day{font-size:.72rem;font-weight:700;color:#777;text-transform:uppercase}
+.act .name{
+  font-family:'Anton',sans-serif;text-transform:uppercase;
+  font-size:clamp(1.7rem,6vw,4.8rem);line-height:.95;transition:color .2s,-webkit-text-stroke .2s;
+}
+.act:hover .name{color:transparent;-webkit-text-stroke:2px var(--acid)}
+.act .stage{font-size:.72rem;font-weight:700;text-transform:uppercase;text-align:right}
+.act .stage b{display:block;color:var(--acid)}
+.act[data-c="hot"]:hover .name{-webkit-text-stroke-color:var(--hot)}
+.act[data-c="hot"] .stage b{color:var(--hot)}
+.act[data-c="vio"]:hover .name{-webkit-text-stroke-color:var(--vio)}
+.act[data-c="vio"] .stage b{color:var(--vio)}
+
+/* schedule blocks */
+.days{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--wht)}
+@media(max-width:820px){.days{grid-template-columns:1fr}}
+.day-b{
+  padding:8vh 3vw;border-right:2px solid var(--wht);position:relative;overflow:hidden;
+  transition:background .3s,color .3s;min-height:44vh;display:flex;flex-direction:column;
+}
+.day-b:last-child{border-right:0}
+@media(max-width:820px){.day-b{border-right:0;border-bottom:2px solid var(--wht)}.day-b:last-child{border-bottom:0}}
+.day-b:hover{background:var(--acid);color:var(--blk)}
+.day-b:nth-child(2):hover{background:var(--hot)}
+.day-b:nth-child(3):hover{background:var(--vio)}
+.day-b .dn{font-family:'Anton',sans-serif;font-size:clamp(3rem,7vw,5.6rem);text-transform:uppercase;line-height:1}
+.day-b .dd{font-size:.78rem;font-weight:700;text-transform:uppercase;margin-top:8px;color:#777}
+.day-b:hover .dd{color:inherit}
+.day-b ul{list-style:none;margin-top:auto;padding-top:5vh;font-size:.85rem;line-height:2.2;text-transform:uppercase;font-weight:700}
+.day-b ul li::before{content:'▸ ';color:var(--acid)}
+.day-b:hover ul li::before{color:var(--blk)}
+
+/* tickets */
+.tix-sec{padding:18vh 3vw;text-align:center;position:relative;overflow:hidden}
+.tix-sec h2{
+  font-family:'Anton',sans-serif;text-transform:uppercase;
+  font-size:clamp(3rem,12vw,11rem);line-height:.9;
+}
+.tix-sec h2 .a{color:var(--acid)}
+.tix-sec h2 .o{color:transparent;-webkit-text-stroke:2px var(--wht)}
+.tix-sec .opts{display:flex;justify-content:center;gap:18px;margin-top:8vh;flex-wrap:wrap}
+.tik{
+  border:2px solid var(--wht);padding:34px 40px;text-align:left;min-width:240px;
+  transition:transform .25s,background .25s,color .25s;position:relative;
+}
+.tik:hover{transform:translateY(-6px) rotate(-1deg);background:var(--wht);color:var(--blk)}
+.tik .tn{font-family:'Anton',sans-serif;font-size:1.5rem;text-transform:uppercase}
+.tik .tp{font-family:'Anton',sans-serif;font-size:2.4rem;margin:14px 0;color:var(--acid)}
+.tik:hover .tp{color:var(--hot)}
+.tik .td{font-size:.72rem;text-transform:uppercase;font-weight:700;line-height:1.9}
+.tik .badge{
+  position:absolute;top:-14px;right:-10px;background:var(--hot);color:var(--blk);
+  font-size:.62rem;font-weight:700;text-transform:uppercase;padding:6px 12px;transform:rotate(6deg);
+}
+
+footer{
+  border-top:2px solid var(--wht);padding:30px 3vw;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  font-size:.7rem;text-transform:uppercase;font-weight:700;color:#777;
+}
+footer a{color:var(--acid)}
+
+.reveal{opacity:0;transform:translateY(46px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo anton" href="#">HAUS<span>OF</span>SOUND</a>
+  <div class="links">
+    <a href="#lineup">Lineup</a>
+    <a href="#days">Days</a>
+    <a href="#tix">Tickets</a>
+  </div>
+  <a class="tix" href="#tix">Get Tickets</a>
+</nav>
+
+<header class="hero">
+  <h1 class="anton">
+    <span class="l1"><span>THREE</span></span>
+    <span class="l2"><span>NIGHTS.</span></span>
+    <span class="l3"><span>NO SLEEP.</span></span>
+  </h1>
+  <div class="sticker st1 anton">100%<br>LIVE<br>AUDIO</div>
+  <div class="sticker st2 anton">BERLIN<br>JUL 24—26</div>
+  <div class="info">
+    <span>Flughafen Tempelhof — Berlin</span>
+    <span class="d">24 — 26 July 2026</span>
+    <span>48 artists / 4 stages</span>
+  </div>
+  <canvas id="eq"></canvas>
+</header>
+
+<div class="tape flip"><div class="tk" id="t1"><em>HAUS OF SOUND</em><em class="o">2026</em><em>●</em><em>TEMPELHOF</em><em class="o">BERLIN</em><em>●</em></div></div>
+<div class="tape rev"><div class="tk" id="t2"><em class="o">TECHNO</em><em>BASS</em><em class="o">LIVE</em><em>AMBIENT</em><em class="o">HYPERPOP</em><em>●</em></div></div>
+
+<section class="lineup" id="lineup">
+  <div class="head">
+    <h2 class="anton">LINE<i>UP</i></h2>
+    <span>A—Z / All stages</span>
+  </div>
+  <div id="acts"></div>
+</section>
+
+<section class="days" id="days">
+  <div class="day-b">
+    <div><div class="dn anton">FRI</div><div class="dd">24 July — Opening rites</div></div>
+    <ul><li>Gates 16:00</li><li>Main stage ignition 20:00</li><li>Hangar till 06:00</li></ul>
+  </div>
+  <div class="day-b">
+    <div><div class="dn anton">SAT</div><div class="dd">25 July — Peak frequency</div></div>
+    <ul><li>Runway raves 14:00</li><li>Live orchestra x modular 21:00</li><li>Sunrise set 04:30</li></ul>
+  </div>
+  <div class="day-b">
+    <div><div class="dn anton">SUN</div><div class="dd">26 July — The descent</div></div>
+    <ul><li>Ambient lawn 12:00</li><li>Closing ceremony 22:00</li><li>Silent haus till late</li></ul>
+  </div>
+</section>
+
+<section class="tix-sec" id="tix">
+  <h2 class="anton reveal"><span class="o">GET</span> <span class="a">IN.</span></h2>
+  <div class="opts">
+    <div class="tik reveal">
+      <div class="tn anton">Day Pass</div>
+      <div class="tp anton">€89</div>
+      <div class="td">One day / all stages<br>Re-entry allowed</div>
+    </div>
+    <div class="tik reveal">
+      <span class="badge">Selling fast</span>
+      <div class="tn anton">Full Haus</div>
+      <div class="tp anton">€199</div>
+      <div class="td">Three days / all stages<br>Campsite included</div>
+    </div>
+    <div class="tik reveal">
+      <div class="tn anton">Über Haus</div>
+      <div class="tp anton">€420</div>
+      <div class="td">All access + backstage<br>Artist bar / hot showers</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Haus of Sound 2026 — Berlin. Loud since 2019.</span>
+  <span>A concept by <a href="https://kodastra.com">Kodastra</a></span>
+</footer>
+
+<script>
+/* EQ bars */
+const eq=document.getElementById('eq'),ex=eq.getContext('2d');
+function esz(){eq.width=eq.offsetWidth*devicePixelRatio;eq.height=eq.offsetHeight*devicePixelRatio}
+esz();addEventListener('resize',esz);
+let et=0;
+function eqf(){
+  const W=eq.width,H=eq.height;
+  ex.clearRect(0,0,W,H);
+  const n=Math.floor(W/(16*devicePixelRatio));
+  const bw=10*devicePixelRatio,gap=W/n;
+  for(let i=0;i<n;i++){
+    const v=(Math.sin(i*.35+et*.11)*.5+.5)*(Math.sin(i*.11-et*.07)*.5+.5);
+    const h=v*H*.92+4;
+    const c=i%7===0?'#ff3d00':i%5===0?'#b03dff':'#c8ff00';
+    ex.fillStyle=c;
+    ex.fillRect(i*gap,H-h,bw,h);
+  }
+  et++;
+  requestAnimationFrame(eqf);
+}
+eqf();
+
+/* tapes duplicate */
+['t1','t2'].forEach(id=>{const el=document.getElementById(id);el.innerHTML+=el.innerHTML});
+
+/* lineup */
+const acts=[
+  ['FRI','KØLD','Main Stage','23:00','acid'],
+  ['FRI','Velvet Static','Hangar','01:00','hot'],
+  ['SAT','MØRK IVY','Main Stage','22:00','vio'],
+  ['SAT','Prism Council','Runway','18:30','acid'],
+  ['SAT','DJ TANTRUM','Hangar','02:00','hot'],
+  ['SUN','Aurora Skit','Ambient Lawn','14:00','vio'],
+  ['SUN','Bass Cathedral','Main Stage','21:00','acid'],
+  ['SUN','l o w t i d e','Hangar','23:30','hot'],
+];
+const wrap=document.getElementById('acts');
+acts.forEach(a=>{
+  const el=document.createElement('div');
+  el.className='act reveal';el.dataset.c=a[4];
+  el.innerHTML=`<span class="day">${a[0]}</span><span class="name anton">${a[1]}</span><span class="stage"><b>${a[2]}</b>${a[3]}</span>`;
+  wrap.appendChild(el);
+});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

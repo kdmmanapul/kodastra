@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMBER & OAK — Cooking with fire since fire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --char:#171310;
+  --char2:#211b16;
+  --smoke:#efe6da;
+  --ash:#95897b;
+  --ember:#ff7a2f;
+  --amber:#ffb45e;
+  --line:rgba(239,230,218,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+::selection{background:var(--ember);color:var(--char)}
+html{scroll-behavior:smooth}
+body{
+  background:var(--char);color:var(--smoke);
+  font-family:'Karla',sans-serif;font-weight:300;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+.pf{font-family:'Playfair Display',serif}
+
+/* intro flame */
+.intro{
+  position:fixed;inset:0;z-index:1000;background:#0c0a08;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity 1s ease .4s,visibility 1s .4s;
+}
+.intro.done{opacity:0;visibility:hidden}
+.intro .flame{
+  width:14px;height:14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+  background:var(--ember);box-shadow:0 0 40px var(--ember),0 0 90px rgba(255,122,47,.5);
+  animation:flick .4s ease-in-out infinite alternate;
+}
+@keyframes flick{from{transform:rotate(-45deg) scale(1)}to{transform:rotate(-45deg) scale(1.25)}}
+.intro .name{
+  position:absolute;bottom:16vh;font-family:'Playfair Display',serif;
+  letter-spacing:.5em;text-indent:.5em;font-size:.9rem;color:var(--ash);text-transform:uppercase;
+}
+
+/* nav */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;padding:28px 4vw;
+  background:linear-gradient(rgba(23,19,16,.92),transparent);
+}
+nav .logo{font-family:'Playfair Display',serif;font-size:1.2rem;letter-spacing:.22em;text-transform:uppercase}
+nav .logo i{color:var(--ember);font-style:normal}
+nav .links{display:flex;gap:32px;font-size:.74rem;letter-spacing:.26em;text-transform:uppercase}
+nav .links a{opacity:.65;transition:opacity .3s,color .3s}
+nav .links a:hover{opacity:1;color:var(--amber)}
+nav .res{
+  border:1px solid rgba(255,122,47,.55);color:var(--amber);border-radius:2px;
+  padding:12px 26px;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;
+  transition:background .35s,color .35s;
+}
+nav .res:hover{background:var(--ember);color:var(--char)}
+@media(max-width:820px){nav .links{display:none}}
+
+/* hero */
+.hero{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+#embers{position:absolute;inset:0}
+.hero .inner{position:relative;z-index:2;padding:0 4vw}
+.hero .over{font-size:.72rem;letter-spacing:.5em;text-transform:uppercase;color:var(--ash);margin-bottom:30px;opacity:0;animation:fadeIn 1.4s ease 1.3s forwards}
+.hero h1{
+  font-family:'Playfair Display',serif;font-weight:400;
+  font-size:clamp(3rem,10.5vw,9rem);line-height:1.02;letter-spacing:.01em;
+}
+.hero h1 .row{display:block;overflow:hidden}
+.hero h1 .row span{display:block;transform:translateY(112%);animation:rise 1.5s cubic-bezier(.19,1,.22,1) forwards}
+.hero h1 .row:nth-child(2) span{animation-delay:.14s}
+.hero h1 em{font-style:italic;color:var(--amber)}
+@keyframes rise{to{transform:none}}
+@keyframes fadeIn{to{opacity:1}}
+.hero .sub{margin-top:34px;color:var(--ash);letter-spacing:.16em;font-size:.9rem;opacity:0;animation:fadeIn 1.4s ease 1.6s forwards}
+.hero .fade{position:absolute;bottom:0;left:0;right:0;height:26vh;background:linear-gradient(transparent,var(--char));z-index:1}
+
+/* story */
+.story{padding:22vh 4vw;display:grid;grid-template-columns:1fr 1fr;gap:7vw;max-width:1500px;margin:0 auto;align-items:center}
+@media(max-width:880px){.story{grid-template-columns:1fr;gap:8vh}}
+.story .fire-visual{
+  position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:2px;
+  background:
+    radial-gradient(ellipse 60% 42% at 50% 82%,rgba(255,122,47,.5),transparent 65%),
+    radial-gradient(ellipse 40% 26% at 50% 88%,rgba(255,180,94,.65),transparent 60%),
+    linear-gradient(180deg,#0d0b09 30%,#241a12 70%,#38220f);
+}
+.story .fire-visual::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 30% 18% at 50% 90%,rgba(255,220,160,.5),transparent 55%);
+  animation:breathe 3.2s ease-in-out infinite alternate;
+}
+@keyframes breathe{from{opacity:.5;transform:scale(1)}to{opacity:1;transform:scale(1.08)}}
+.story .fire-visual .cap{
+  position:absolute;bottom:22px;left:24px;font-size:.68rem;letter-spacing:.34em;
+  text-transform:uppercase;color:rgba(239,230,218,.6);
+}
+.story .txt .k{font-size:.72rem;letter-spacing:.44em;text-transform:uppercase;color:var(--ember);margin-bottom:32px}
+.story h2{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.2;margin-bottom:28px}
+.story h2 em{font-style:italic;color:var(--amber)}
+.story p{color:var(--ash);line-height:2.1;max-width:46ch;margin-bottom:18px}
+.story .sig{margin-top:36px;font-family:'Playfair Display',serif;font-style:italic;font-size:1.5rem}
+.story .sig small{display:block;font-family:'Karla',sans-serif;font-style:normal;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ash);margin-top:10px}
+
+/* menu */
+.menu{padding:16vh 4vw;background:var(--char2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.menu .head{text-align:center;margin-bottom:10vh}
+.menu .head .k{font-size:.72rem;letter-spacing:.44em;text-transform:uppercase;color:var(--ember);margin-bottom:24px}
+.menu .head h2{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(2.2rem,6vw,4.6rem)}
+.menu .head h2 em{font-style:italic;color:var(--amber)}
+.menu .courses{max-width:860px;margin:0 auto}
+.course{
+  display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:baseline;
+  padding:38px 10px;border-bottom:1px solid var(--line);
+  transition:background .4s,padding-left .4s;
+}
+.course:hover{background:rgba(255,122,47,.04);padding-left:26px}
+.course .no{font-family:'Playfair Display',serif;font-style:italic;color:var(--ember);font-size:1rem}
+.course h3{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(1.2rem,2.6vw,1.7rem);margin-bottom:8px}
+.course p{color:var(--ash);font-size:.9rem;line-height:1.8;letter-spacing:.02em;max-width:52ch}
+.course .dots{align-self:center;color:var(--ash);font-size:.8rem;letter-spacing:.3em;white-space:nowrap}
+.menu .note{text-align:center;margin-top:8vh;color:var(--ash);font-size:.85rem;letter-spacing:.1em}
+.menu .note b{color:var(--amber);font-weight:500}
+
+/* experience strip */
+.exp{display:grid;grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.exp{grid-template-columns:1fr}}
+.exp .e{
+  padding:12vh 4vw;text-align:center;border-right:1px solid var(--line);
+  transition:background .5s;
+}
+.exp .e:last-child{border-right:0}
+@media(max-width:760px){.exp .e{border-right:0;border-bottom:1px solid var(--line)}}
+.exp .e:hover{background:rgba(255,122,47,.05)}
+.exp .glyph{font-size:1.6rem;color:var(--ember);margin-bottom:26px;display:block}
+.exp h4{font-family:'Playfair Display',serif;font-weight:500;font-size:1.3rem;margin-bottom:14px;letter-spacing:.04em}
+.exp p{color:var(--ash);font-size:.86rem;line-height:1.9;max-width:32ch;margin:0 auto}
+
+/* reservation */
+.reserve{padding:24vh 4vw;text-align:center;position:relative;overflow:hidden}
+.reserve .glow{
+  position:absolute;left:50%;bottom:-30%;transform:translateX(-50%);
+  width:80vw;height:60vh;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 100%,rgba(255,122,47,.16),transparent 65%);
+}
+.reserve .k{font-size:.72rem;letter-spacing:.44em;text-transform:uppercase;color:var(--ember);margin-bottom:30px}
+.reserve h2{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(2.4rem,7.4vw,6.4rem);line-height:1.05}
+.reserve h2 em{font-style:italic;color:var(--amber)}
+.reserve p{color:var(--ash);margin:30px 0 50px;letter-spacing:.08em}
+.reserve .btn{
+  display:inline-block;background:var(--ember);color:var(--char);
+  padding:20px 54px;font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;font-weight:600;
+  border-radius:2px;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,background .35s;
+}
+.reserve .btn:hover{background:var(--amber);transform:translateY(-4px);box-shadow:0 24px 60px rgba(255,122,47,.3)}
+.reserve .hours{margin-top:7vh;display:flex;justify-content:center;gap:5vw;flex-wrap:wrap;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ash)}
+.reserve .hours b{display:block;color:var(--smoke);font-weight:500;margin-bottom:6px}
+
+footer{
+  border-top:1px solid var(--line);padding:40px 4vw;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;
+  font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ash);
+}
+footer a{color:var(--amber)}
+
+.reveal{opacity:0;transform:translateY(50px);transition:opacity 1.2s cubic-bezier(.19,1,.22,1),transform 1.2s cubic-bezier(.19,1,.22,1)}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro">
+  <div class="flame"></div>
+  <div class="name">Ember &amp; Oak</div>
+</div>
+
+<nav>
+  <a class="logo" href="#">Ember <i>&amp;</i> Oak</a>
+  <div class="links">
+    <a href="#story">The Fire</a>
+    <a href="#menu">Menu</a>
+    <a href="#exp">Experience</a>
+  </div>
+  <a class="res" href="#reserve">Reserve</a>
+</nav>
+
+<header class="hero">
+  <canvas id="embers"></canvas>
+  <div class="inner">
+    <div class="over">Copenhagen · One Michelin Star</div>
+    <h1>
+      <span class="row"><span>Cooking with fire,</span></span>
+      <span class="row"><span><em>since fire.</em></span></span>
+    </h1>
+    <div class="sub">Twelve seats. One hearth. No electricity in the kitchen.</div>
+  </div>
+  <div class="fade"></div>
+</header>
+
+<section class="story" id="story">
+  <div class="fire-visual reveal"><span class="cap">The hearth — 04:30, first light</span></div>
+  <div class="txt reveal">
+    <div class="k">The Fire</div>
+    <h2>Everything you taste tonight <em>touched the flame.</em></h2>
+    <p>We light the hearth at half past four every morning with birch from a single forest in Jutland. By evening it has burned down to what we actually cook on: embers, ash, and smoke.</p>
+    <p>No gas. No induction. No shortcuts. Just heat that has to be read, coaxed, and respected — the way it was done for ten thousand years before menus existed.</p>
+    <div class="sig">Søren Lindqvist<small>Chef &amp; Keeper of the fire</small></div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="head reveal">
+    <div class="k">Tasting Menu — Autumn</div>
+    <h2>Twelve courses, <em>one element</em></h2>
+  </div>
+  <div class="courses">
+    <div class="course reveal"><span class="no">i.</span><div><h3>Oyster, birch ash</h3><p>Limfjord oyster warmed on the dying coals, brown-butter emulsion, oxalis.</p></div><span class="dots">···</span></div>
+    <div class="course reveal"><span class="no">ii.</span><div><h3>Bread &amp; embers</h3><p>48-hour sourdough baked in the ash pit, whipped smoked butter, flake salt.</p></div><span class="dots">···</span></div>
+    <div class="course reveal"><span class="no">iii.</span><div><h3>Celeriac, one year</h3><p>Whole celeriac buried in embers for nine hours, aged twelve months, truffle from Gotland.</p></div><span class="dots">···</span></div>
+    <div class="course reveal"><span class="no">iv.</span><div><h3>Langoustine, pine</h3><p>Skagen langoustine kissed by flame for eleven seconds, burnt pine oil, sea buckthorn.</p></div><span class="dots">···</span></div>
+    <div class="course reveal"><span class="no">v.</span><div><h3>Duck, cherrywood</h3><p>Aged 21 days, hung in the chimney, glazed with its own smoked garum. Served rare.</p></div><span class="dots">···</span></div>
+    <div class="course reveal"><span class="no">vi.</span><div><h3>Smoke, frozen</h3><p>Birch-smoke ice, warm ember caramel, wood sorrel — the fire, remembered cold.</p></div><span class="dots">···</span></div>
+  </div>
+  <div class="note reveal">Full journey — twelve courses, <b>1,450 DKK</b> · Fire-paired wines, <b>+950 DKK</b></div>
+</section>
+
+<section class="exp" id="exp">
+  <div class="e reveal"><span class="glyph">✦</span><h4>The Counter</h4><p>All twelve seats face the hearth. Dinner is the theatre; the fire is the stage.</p></div>
+  <div class="e reveal"><span class="glyph">❋</span><h4>One Seating</h4><p>19:00, six nights a week. The evening takes as long as the embers decide.</p></div>
+  <div class="e reveal"><span class="glyph">◆</span><h4>The Cellar</h4><p>Growers who farm with fire's patience — old vines, amphora, zero make-up.</p></div>
+</section>
+
+<section class="reserve" id="reserve">
+  <div class="glow"></div>
+  <div class="reveal">
+    <div class="k">Reservations</div>
+    <h2>Twelve seats.<br><em>One flame.</em></h2>
+    <p>Tables released on the first of each month, 10:00 CET.</p>
+    <a class="btn" href="#">Request a table</a>
+    <div class="hours">
+      <span><b>Tue — Sun</b>One seating, 19:00</span>
+      <span><b>Refshalevej 167A</b>Copenhagen K</span>
+      <span><b>+45 31 12 84 90</b>fire@emberandoak.dk</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Ember &amp; Oak © MMXXVI</span>
+  <span>A concept by <a href="https://kodastra.com">Kodastra</a></span>
+</footer>
+
+<script>
+/* intro */
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('intro').classList.add('done'),1500));
+
+/* rising embers */
+const cv=document.getElementById('embers'),ctx=cv.getContext('2d');
+let W,H,parts=[];
+function size(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio;}
+size();addEventListener('resize',size);
+function spawnEmber(initial){
+  const r=(Math.random()*2.2+.6)*devicePixelRatio;
+  parts.push({
+    x:Math.random()*W,
+    y:initial?Math.random()*H:H+r,
+    vy:-(Math.random()*.9+.35)*devicePixelRatio,
+    vx:(Math.random()-.5)*.4*devicePixelRatio,
+    r,life:1,decay:Math.random()*.003+.0012,
+    warm:Math.random()
+  });
+}
+for(let i=0;i<70;i++)spawnEmber(true);
+function frame(){
+  ctx.clearRect(0,0,W,H);
+  if(parts.length<110&&Math.random()<.5)spawnEmber(false);
+  parts=parts.filter(p=>p.life>0&&p.y>-20);
+  for(const p of parts){
+    p.x+=p.vx+Math.sin(p.y*.008+p.warm*7)*.35*devicePixelRatio;
+    p.y+=p.vy;
+    p.life-=p.decay;
+    const a=Math.max(p.life,0);
+    const col=p.warm>.5?`rgba(255,122,47,${a*.9})`:`rgba(255,180,94,${a*.9})`;
+    ctx.fillStyle=col;
+    ctx.shadowColor=col;ctx.shadowBlur=8*devicePixelRatio;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r*p.life,0,7);ctx.fill();
+  }
+  ctx.shadowBlur=0;
+  requestAnimationFrame(frame);
+}
+frame();
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+}),{threshold:.13});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
