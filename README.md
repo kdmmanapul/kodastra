@@ -20,6 +20,30 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## The /sprint outreach page
+
+`/sprint` is the page you send in DMs when capacity opens up. It's `noindex` and
+deliberately not in the site nav — it should arrive through a message, not a
+search. `/sprints`, `/slots` and `/slot` redirect to it.
+
+Give every DM its own tag — `kodastra.com/sprint?ref=john` — and the ref follows
+that person through every event, including a return visit with a bare URL.
+
+Everything that goes stale (the month, the number of open slots, prices,
+turnarounds) lives in `lib/sprint.ts`. Set `slotsLeft: 0` to flip the page into
+"fully booked" between rounds.
+
+Signals fan out to two places, neither of which can block the page:
+
+| Destination | What it's for | Env var |
+| --- | --- | --- |
+| Discord / Slack | the ping you act on | `KODASTRA_LEAD_WEBHOOK_URL`, `KODASTRA_WEBHOOK_URL` |
+| Google Sheet | the record you keep | `KODASTRA_SHEET_WEBHOOK_URL` |
+
+With none set, everything still lands in the server log as one JSON line
+(`sprint.lead` / `sprint.event`). See `.env.example` for the Discord steps and
+`scripts/sheet-endpoint.gs` for the Google Sheets one.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
