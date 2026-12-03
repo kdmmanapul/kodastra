@@ -1,5 +1,6 @@
 /**
- * The Kodastra index — single source of truth for the 12 concept projects.
+ * The Kodastra index — single source of truth for the work list: live client
+ * and product work first (entries with `links`), then the 12 concept projects.
  * Swap CONCEPT_BASE / APP_URLS for live domains when the portfolio deploys.
  */
 
@@ -31,13 +32,20 @@ export interface Project {
   full: string;
   tagline: string;
   tags: string[];
-  year: string;
+  /** Shown on concept case studies; live projects show their domains instead. */
+  year?: string;
   role: string;
   stack: string[];
   art: string;
   fg: string;
   summary: string;
   built: string[];
+  /** Live, shipped work: public domains. Absent on concept builds. */
+  links?: { label: string; href: string }[];
+}
+
+export function isLive(p: Project): boolean {
+  return Boolean(p.links?.length);
 }
 
 export function conceptUrl(p: Project): string {
@@ -49,6 +57,108 @@ export function appUrl(p: Project): string | null {
 }
 
 export const PROJECTS: Project[] = [
+  /* ---- live work ---- */
+  {
+    slug: "pemomo",
+    name: "Pemomo",
+    full: "Pemomo — Pet Care & Social Networking Platform",
+    tagline: "Pet care and pet community, in one place.",
+    tags: ["Pet care", "Social", "SaaS"],
+    role: "Technical Co-founder · Product · Engineering",
+    stack: ["Next.js"],
+    art: "radial-gradient(ellipse 60% 60% at 30% 35%,rgba(238,107,71,.7),transparent 60%),radial-gradient(ellipse 50% 50% at 75% 70%,rgba(245,181,63,.55),transparent 58%),linear-gradient(150deg,#fff6ef,#fff1e2)",
+    fg: "#1b2340",
+    summary:
+      "A consumer pet care and social platform for pet parents, with a separate management dashboard for the service providers who look after their pets — grooming salons, clinics and pet hotels. As technical co-founder, the work spans product planning through development.",
+    built: [
+      "Consumer platform that pairs pet care with a social network for pet parents",
+      "Pemomo for pet businesses — a dashboard for grooming salons, clinics and pet hotels",
+      "Booking links customers use without installing an app, with automatic reminders 24h and 2h before visits",
+      "Rebooking nudges, daily sales by service, staff and payment method, and owner / manager / staff roles",
+    ],
+    links: [
+      { label: "pemomo.com", href: "https://pemomo.com" },
+      { label: "admin.pemomo.com", href: "https://admin.pemomo.com" },
+    ],
+  },
+  {
+    slug: "hostd",
+    name: "Hostd",
+    full: "Hostd — CRM & Business Management",
+    tagline: "Hospitality runs better here.",
+    tags: ["CRM", "F&B", "Business Software"],
+    role: "Product · Engineering",
+    stack: ["Next.js"],
+    art: "radial-gradient(ellipse 60% 65% at 70% 30%,rgba(37,139,107,.55),transparent 60%),linear-gradient(150deg,#eee8e2,#e2d9cf)",
+    fg: "#201b18",
+    summary:
+      "Customer relationship and business management software for food and beverage businesses — a hospitality operating system that puts a restaurant's people, payroll and operations in one place, with less admin and a lot more clarity.",
+    built: [
+      "Shift scheduling with time & attendance tracking",
+      "Leave management and employee records in one system",
+      "Connected payroll — allowances, deductions and service charge, built around PH requirements (SSS, PhilHealth, Pag-IBIG, BIR)",
+    ],
+    links: [{ label: "hostd.ph", href: "https://hostd.ph" }],
+  },
+  {
+    slug: "alpha-intel",
+    name: "Alpha Intel",
+    full: "Alpha Intel — Digital Media Platform",
+    tagline: "Crypto, Web3, tech and AI — intelligence and insights.",
+    tags: ["Media", "Crypto", "Web3"],
+    role: "Product · Engineering",
+    stack: ["React", "Next.js"],
+    art: "radial-gradient(ellipse 60% 55% at 35% 40%,rgba(162,254,0,.45),transparent 60%),radial-gradient(ellipse 45% 45% at 75% 70%,rgba(221,255,226,.18),transparent 55%),#090b09",
+    fg: "#fff",
+    summary:
+      "A React-based media website covering cryptocurrency, Web3, technology and AI — news and analysis organised by category, with a newsletter, reader accounts and community features built around the content.",
+    built: [
+      "Category-driven publishing — Breaking News, Altcoins, Technology, Web3, Regulation, AI",
+      "Newsletter subscription and reader login / registration",
+      "Community hub: courses, giveaways, daily quests, live events, KOLs & partners",
+    ],
+    links: [{ label: "alphaintelmedia.com", href: "https://alphaintelmedia.com" }],
+  },
+  {
+    slug: "aquarena",
+    name: "Aquarena",
+    full: "Aquarena — Aquarium Browser Game",
+    tagline: "An aquarium you can play.",
+    tags: ["Game", "Browser", "Playable"],
+    role: "Game design · Engineering",
+    stack: ["Next.js"],
+    art: "radial-gradient(ellipse 65% 55% at 50% 20%,rgba(126,212,255,.5),transparent 62%),radial-gradient(circle at 70% 55%,rgba(245,166,35,.75),transparent 6%),radial-gradient(circle at 30% 45%,rgba(74,222,128,.55),transparent 5%),linear-gradient(180deg,#022c42 0 80%,#ffe2a8 80%)",
+    fg: "#fff",
+    summary:
+      "An aquarium-themed browser game that blends web development with interactive gameplay — playable instantly in the browser, no install required.",
+    built: [
+      "Interactive aquarium gameplay that runs entirely in the browser",
+      "Game UI and loop built with web technologies on a Next.js app",
+    ],
+    links: [{ label: "aquarena.fun", href: "https://aquarena.fun" }],
+  },
+  {
+    slug: "stroke-of-love",
+    name: "Stroke of Love",
+    full: "Stroke of Love — Community & Social Connection Platform",
+    tagline: "Love rebuilds life, stroke by stroke.",
+    tags: ["Community", "Mobile", "Social"],
+    role: "Mobile Engineering",
+    stack: ["React Native"],
+    art: "radial-gradient(ellipse 60% 60% at 35% 35%,rgba(222,80,82,.6),transparent 60%),radial-gradient(ellipse 50% 50% at 75% 70%,rgba(47,123,191,.35),transparent 58%),linear-gradient(150deg,#fff6f4,#fbe6e3)",
+    fg: "#3a1012",
+    summary:
+      "A community and mobile app for stroke survivors — a place to connect with others, share personal stories, find resources and support, build friendships and even match romantically. Mobile development in React Native.",
+    built: [
+      "React Native mobile app for the stroke-survivor community",
+      "Social connection — sharing personal stories and building friendships",
+      "Matchmaking for survivors looking for a romantic connection",
+      "Resources and support surfaced alongside the community",
+    ],
+    links: [{ label: "strokeoflove.net", href: "https://strokeoflove.net" }],
+  },
+
+  /* ---- concept builds ---- */
   {
     slug: "nova-ai",
     name: "NOVA",

@@ -1,9 +1,13 @@
+import Link from "next/link";
 import HeroOrb from "@/components/HeroOrb";
 import ParticleField from "@/components/ParticleField";
 import Preloader from "@/components/Preloader";
 import Reveal from "@/components/Reveal";
 import WorkIndex from "@/components/WorkIndex";
-import { PROJECTS } from "@/lib/projects";
+import { PROJECTS, isLive } from "@/lib/projects";
+
+const LIVE_COUNT = PROJECTS.filter(isLive).length;
+const CONCEPT_COUNT = PROJECTS.length - LIVE_COUNT;
 
 const SERVICES = [
   "AI Software",
@@ -86,9 +90,9 @@ export default function Home() {
             <b className="block text-[2.6rem] leading-[1.1] font-medium text-kvolt">
               {PROJECTS.length}
             </b>
-            concept projects
+            projects — {LIVE_COUNT} live,
             <br />
-            in this collection
+            {CONCEPT_COUNT} concept builds
           </div>
         </div>
       </header>
@@ -165,15 +169,15 @@ export default function Home() {
         </Reveal>
         <Reveal>
           <h2 className="text-[clamp(2.4rem,8.5vw,7.5rem)] leading-[0.96] font-semibold tracking-[-0.04em]">
-            Let&apos;s build it —{" "}
-            <a href="https://kodastra.com" className="sweep text-kvolt">
-              kodastra.com
-            </a>
+            {/* the whole line is one link — hovering anywhere sweeps the underline */}
+            <Link href="/sprint" className="group">
+              Let&apos;s build it — <span className="sweep text-kvolt">kodastra.com</span>
+            </Link>
           </h2>
         </Reveal>
         <Reveal>
           <div className="mt-[5vh] text-[0.88rem] tracking-[0.08em] text-kdim">
-            Every project above is a Kodastra concept build — fictional brands, real code.
+            Live products up top; concept builds below — fictional brands, real code.
           </div>
         </Reveal>
       </section>

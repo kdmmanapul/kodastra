@@ -77,6 +77,12 @@ export default function WorkIndex({ projects }: { projects: Project[] }) {
             <div className="border-t border-kline px-4 py-3.5">
               <div className="text-[0.88rem] font-semibold">{p.full}</div>
               <div className="mt-2 flex flex-wrap gap-1.5">
+                {p.links && (
+                  <span className="flex items-center gap-1.5 rounded-full border border-kvolt/40 px-2.5 py-0.5 font-mono text-[0.55rem] tracking-[0.08em] text-kvolt uppercase">
+                    <span className="h-1 w-1 rounded-full bg-kvolt" />
+                    Live
+                  </span>
+                )}
                 {p.tags.map((t) => (
                   <span
                     key={t}
@@ -144,6 +150,12 @@ export default function WorkIndex({ projects }: { projects: Project[] }) {
                   className="inline-block h-4 w-7 rounded-sm border border-kline lg:hidden"
                   style={{ background: p.art }}
                 />
+                {p.links && (
+                  <span className="flex items-center gap-1.5 rounded-full border border-kvolt/40 px-3 py-1 font-mono text-[0.58rem] tracking-[0.08em] text-kvolt uppercase">
+                    <span className="h-1.5 w-1.5 rounded-full bg-kvolt" />
+                    Live
+                  </span>
+                )}
                 {p.tags.map((t) => (
                   <span
                     key={t}

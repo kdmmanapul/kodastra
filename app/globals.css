@@ -152,7 +152,9 @@ body {
   transform-origin: right;
   transition: transform 0.5s cubic-bezier(0.87, 0, 0.13, 1);
 }
-.sweep:hover::after {
+.sweep:hover::after,
+.group:hover .sweep::after,
+.group:focus-visible .sweep::after {
   transform: scaleX(1);
   transform-origin: left;
 }

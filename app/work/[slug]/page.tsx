@@ -4,6 +4,11 @@ import { notFound } from "next/navigation";
 import Reveal from "@/components/Reveal";
 import { PROJECTS, appUrl, conceptUrl, getProject } from "@/lib/projects";
 
+const BTN_PRIMARY =
+  "rounded-full bg-kvolt px-6 py-3 text-[0.78rem] font-bold tracking-[0.1em] text-kbg uppercase transition hover:-translate-y-0.5";
+const BTN_GHOST =
+  "rounded-full border border-kline px-6 py-3 text-[0.78rem] font-bold tracking-[0.1em] uppercase transition hover:border-kvolt hover:text-kvolt";
+
 interface Props {
   params: Promise<{ slug: string }>;
 }
@@ -67,7 +72,9 @@ export default async function CaseStudy({ params }: Props) {
         <div className="grid grid-cols-2 gap-6 border-y border-kline py-8 sm:grid-cols-4">
           {(
             [
-              ["Year", p.year],
+              p.links
+                ? ["Live at", p.links.map((l) => l.label).join(" · ")]
+                : ["Year", p.year ?? "—"],
               ["Role", p.role],
               ["Stack", p.stack.join(" · ")],
               ["Type", p.tags.join(" · ")],
@@ -92,23 +99,30 @@ export default async function CaseStudy({ params }: Props) {
           <p className="text-[1.15rem] leading-[1.85] font-light text-kink">{p.summary}</p>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <a
-              href={conceptUrl(p)}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full bg-kvolt px-6 py-3 text-[0.78rem] font-bold tracking-[0.1em] text-kbg uppercase transition hover:-translate-y-0.5"
-            >
-              View concept site ↗
-            </a>
-            {app && (
-              <a
-                href={app}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-kline px-6 py-3 text-[0.78rem] font-bold tracking-[0.1em] uppercase transition hover:border-kvolt hover:text-kvolt"
-              >
-                Launch working app ↗
-              </a>
+            {p.links ? (
+              // live work: one button per public domain
+              p.links.map((l, i) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={i === 0 ? BTN_PRIMARY : BTN_GHOST}
+                >
+                  Visit {l.label} ↗
+                </a>
+              ))
+            ) : (
+              <>
+                <a href={conceptUrl(p)} target="_blank" rel="noreferrer" className={BTN_PRIMARY}>
+                  View concept site ↗
+                </a>
+                {app && (
+                  <a href={app} target="_blank" rel="noreferrer" className={BTN_GHOST}>
+                    Launch working app ↗
+                  </a>
+                )}
+              </>
             )}
           </div>
         </Reveal>
