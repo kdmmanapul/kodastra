@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
-import { PROJECTS, appUrl, conceptUrl, getProject } from "@/lib/projects";
+import { PROJECTS, appUrl, conceptUrl, getProject, isLive } from "@/lib/projects";
+import { caseStudy, graph } from "@/lib/schema";
+import { OG_BASE, clip } from "@/lib/site";
 
 const BTN_PRIMARY =
   "rounded-full bg-kvolt px-6 py-3 text-[0.78rem] font-bold tracking-[0.1em] text-kbg uppercase transition hover:-translate-y-0.5";
@@ -13,6 +16,9 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
+// every case study is prerendered; an unknown slug is a hard 404
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
 }
@@ -20,7 +26,24 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = getProject(slug);
-  return { title: p ? `${p.full} — KODASTRA` : "KODASTRA" };
+  if (!p) return {};
+
+  const path = `/work/${p.slug}`;
+  const kind = isLive(p) ? "Live product" : "Concept build";
+  const description = clip(p.summary);
+  return {
+    title: p.full,
+    description,
+    keywords: [p.name, ...p.tags, ...p.stack, kind],
+    alternates: { canonical: path },
+    openGraph: {
+      ...OG_BASE,
+      type: "article",
+      url: path,
+      title: `${p.full} — Kodastra`,
+      description,
+    },
+  };
 }
 
 export default async function CaseStudy({ params }: Props) {
@@ -34,6 +57,7 @@ export default async function CaseStudy({ params }: Props) {
 
   return (
     <main className="mx-auto max-w-[1200px] px-[4vw] pt-24 pb-[10vh] sm:pt-32">
+      <JsonLd data={graph(...caseStudy(p))} />
       {/* header */}
       <div className="mb-8 flex flex-wrap items-baseline justify-between gap-3">
         <Link

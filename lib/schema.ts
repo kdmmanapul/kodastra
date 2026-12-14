@@ -1,0 +1,113 @@
+/**
+ * JSON-LD (schema.org) builders. Entities share stable @ids, so the
+ * Organization and WebSite declared once in the root layout are referenced —
+ * not repeated — by every page's graph.
+ */
+import { PROJECTS, isLive, type Project } from "@/lib/projects";
+import { DISCIPLINES, FAQ, SITE, TECHNOLOGIES, absoluteUrl } from "@/lib/site";
+
+const ORG_ID = absoluteUrl("/#organization");
+const WEBSITE_ID = absoluteUrl("/#website");
+
+type Thing = Record<string, unknown>;
+
+export const graph = (...nodes: Thing[]) => ({
+  "@context": "https://schema.org",
+  "@graph": nodes,
+});
+
+export const organization = (): Thing => ({
+  "@type": "Organization",
+  "@id": ORG_ID,
+  name: SITE.name,
+  alternateName: "KODASTRA",
+  url: SITE.url,
+  logo: {
+    "@type": "ImageObject",
+    url: absoluteUrl("/icon-512.png"),
+    width: 512,
+    height: 512,
+  },
+  description: SITE.description,
+  knowsAbout: [...DISCIPLINES.map(([, title]) => title), ...TECHNOLOGIES],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Kodastra services",
+    itemListElement: DISCIPLINES.map(([, name, description]) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name, description, provider: { "@id": ORG_ID } },
+    })),
+  },
+});
+
+export const website = (): Thing => ({
+  "@type": "WebSite",
+  "@id": WEBSITE_ID,
+  url: SITE.url,
+  name: SITE.name,
+  description: SITE.description,
+  inLanguage: "en",
+  publisher: { "@id": ORG_ID },
+});
+
+/** Home: the work index as an ItemList, plus the FAQ. */
+export const homePage = (): Thing[] => [
+  {
+    "@type": "CollectionPage",
+    "@id": absoluteUrl("/#webpage"),
+    url: SITE.url,
+    name: SITE.title,
+    description: SITE.description,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
+    mainEntity: {
+      "@type": "ItemList",
+      name: "Selected work",
+      itemListElement: PROJECTS.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: absoluteUrl(`/work/${p.slug}`),
+        name: p.full,
+      })),
+    },
+  },
+  {
+    "@type": "FAQPage",
+    "@id": absoluteUrl("/#faq"),
+    mainEntity: FAQ.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  },
+];
+
+/** Case study: the project as a CreativeWork, plus breadcrumbs. */
+export const caseStudy = (p: Project): Thing[] => {
+  const url = absoluteUrl(`/work/${p.slug}`);
+  return [
+    {
+      "@type": "CreativeWork",
+      "@id": `${url}#work`,
+      name: p.full,
+      alternateName: p.name,
+      headline: p.tagline,
+      description: p.summary,
+      url,
+      image: `${url}/opengraph-image`,
+      keywords: [...p.tags, ...p.stack].join(", "),
+      creativeWorkStatus: isLive(p) ? "Live product" : "Concept build",
+      ...(p.year && { dateCreated: p.year }),
+      ...(p.links && { sameAs: p.links.map((l) => l.href) }),
+      creator: { "@id": ORG_ID },
+      isPartOf: { "@id": WEBSITE_ID },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Work", item: SITE.url },
+        { "@type": "ListItem", position: 2, name: p.full, item: url },
+      ],
+    },
+  ];
+};

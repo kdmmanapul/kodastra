@@ -51,5 +51,5 @@ export default function ParticleField({ className = "" }: { className?: string }
     };
   }, []);
 
-  return <canvas ref={ref} className={className} />;
+  return <canvas ref={ref} className={className} aria-hidden />;
 }

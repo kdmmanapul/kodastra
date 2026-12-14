@@ -1,63 +1,30 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import HeroOrb from "@/components/HeroOrb";
+import JsonLd from "@/components/JsonLd";
 import ParticleField from "@/components/ParticleField";
 import Preloader from "@/components/Preloader";
 import Reveal from "@/components/Reveal";
 import WorkIndex from "@/components/WorkIndex";
 import { PROJECTS, isLive } from "@/lib/projects";
+import { graph, homePage } from "@/lib/schema";
+import { DISCIPLINES as CAPS, FAQ, OG_BASE, SERVICES, SITE } from "@/lib/site";
 
 const LIVE_COUNT = PROJECTS.filter(isLive).length;
 const CONCEPT_COUNT = PROJECTS.length - LIVE_COUNT;
 
-const SERVICES = [
-  "AI Software",
-  "SaaS Platforms",
-  "Business Software",
-  "3D Websites",
-  "JavaScript Games",
-  "Commercial Software",
-  "Next.js",
-  "Vite",
-];
-
-const CAPS: [string, string, string][] = [
-  [
-    "/01",
-    "AI & Data Platforms",
-    "LLM products, analytics engines, voice agents — production AI, not demos.",
-  ],
-  [
-    "/02",
-    "SaaS & Business Software",
-    "From fintech suites to hospital dashboards: software companies run on.",
-  ],
-  [
-    "/03",
-    "E-commerce & Commercial Software",
-    "Storefronts, carts and checkout flows engineered to convert.",
-  ],
-  [
-    "/04",
-    "3D & Interactive Web",
-    "WebGL, Three.js, scroll-driven scenes and product configurators.",
-  ],
-  [
-    "/05",
-    "JavaScript Games & Playables",
-    "Browser games, gamified campaigns and playable brand pieces.",
-  ],
-  [
-    "/06",
-    "Design & Brand Experiences",
-    "Award-style art direction, motion and typography-first design systems.",
-  ],
-];
+export const metadata: Metadata = {
+  // title and description fall through from the layout's defaults
+  alternates: { canonical: "/" },
+  openGraph: { ...OG_BASE, url: "/", title: SITE.title, description: SITE.description },
+};
 
 export default function Home() {
   const marquee = SERVICES.map((s) => `◆ ${s}`).join("  ");
 
   return (
     <main>
+      <JsonLd data={graph(...homePage())} />
       <Preloader />
 
       {/* hero — ported from the Vite hub */}
@@ -156,6 +123,58 @@ export default function Home() {
                 {desc}
               </p>
             </div>
+          </Reveal>
+        ))}
+      </section>
+
+      {/* faq — answer-first copy for search & answer engines; mirrored as FAQPage JSON-LD */}
+      <section
+        id="faq"
+        aria-labelledby="faq-title"
+        className="mx-auto max-w-[1500px] px-[4vw] pb-[13vh]"
+      >
+        <div className="mb-[7vh] flex flex-wrap items-baseline justify-between gap-3">
+          <Reveal>
+            <div>
+              <div className="mb-4 flex items-center gap-[18px] text-[0.72rem] tracking-[0.3em] text-kdim uppercase">
+                <span className="h-px w-10 bg-kvolt" />
+                Straight answers
+              </div>
+              <h2
+                id="faq-title"
+                className="text-[clamp(2rem,5.4vw,4.2rem)] font-semibold tracking-[-0.03em]"
+              >
+                FAQ
+              </h2>
+            </div>
+          </Reveal>
+          <span className="font-mono text-[0.72rem] text-kdim">
+            ( {String(FAQ.length).padStart(2, "0")} QUESTIONS )
+          </span>
+        </div>
+        {FAQ.map(({ q, a }, i) => (
+          <Reveal key={q}>
+            <details
+              className={`group border-t border-kline ${i === FAQ.length - 1 ? "border-b" : ""}`}
+            >
+              <summary className="grid cursor-pointer list-none grid-cols-[auto_1fr_auto] items-center gap-x-[4vw] py-[4vh] transition-all duration-300 hover:pl-5 [&::-webkit-details-marker]:hidden">
+                <span className="font-mono text-[0.76rem] text-kvolt">
+                  /{String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="text-[clamp(1.15rem,2.4vw,1.9rem)] font-semibold tracking-[-0.02em]">
+                  {q}
+                </h3>
+                <span
+                  aria-hidden
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-kline text-lg transition-all duration-300 group-open:rotate-45 group-open:border-kvolt group-open:bg-kvolt group-open:text-kbg"
+                >
+                  +
+                </span>
+              </summary>
+              <p className="max-w-[68ch] pb-[4vh] pl-[calc(1.37rem+4vw)] text-[0.95rem] leading-[1.8] text-kdim">
+                {a}
+              </p>
+            </details>
           </Reveal>
         ))}
       </section>

@@ -3,13 +3,25 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import BriefForm from "@/components/sprint/BriefForm";
 import SprintTracker from "@/components/sprint/SprintTracker";
+import { OG_BASE } from "@/lib/site";
 import { CAPABILITIES, PACKAGES, RESCUE, SPRINT } from "@/lib/sprint";
 
+const description = `Priority engineering slots for ${SPRINT.window}. 48-hour to 14-day turnaround on features, fixes, integrations and MVPs.`;
+
 export const metadata: Metadata = {
-  title: "KODASTRA — Rapid Build Sprints",
-  description: `Priority engineering slots for ${SPRINT.window}. 48-hour to 14-day turnaround on features, fixes, integrations and MVPs.`,
+  title: "Rapid Build Sprints",
+  description,
+  alternates: { canonical: "/sprint" },
+  // the link preview people see when this page is pasted into a DM
+  openGraph: {
+    ...OG_BASE,
+    url: "/sprint",
+    title: "Rapid Build Sprints — Kodastra",
+    description,
+  },
   // Outreach-only page: it should reach people through a DM, not a search for
-  // "cheap developer". Drop this block if you ever want it indexed.
+  // "cheap developer". Drop this block if you ever want it indexed (and add
+  // /sprint to app/sitemap.ts).
   robots: { index: false, follow: false },
 };
 

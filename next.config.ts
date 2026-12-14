@@ -12,6 +12,18 @@ const nextConfig: NextConfig = {
       permanent: false,
     }));
   },
+
+  // The concept demo sites are fictional brands ("Maison Noir", "Nova"…).
+  // Keep them out of search results so nobody mistakes one for a real
+  // company — their case studies under /work/* are the indexable pages.
+  async headers() {
+    return [
+      {
+        source: "/concepts/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
