@@ -5,13 +5,11 @@ import JsonLd from "@/components/JsonLd";
 import ParticleField from "@/components/ParticleField";
 import Preloader from "@/components/Preloader";
 import Reveal from "@/components/Reveal";
+import SectionScroller from "@/components/SectionScroller";
 import WorkIndex from "@/components/WorkIndex";
-import { PROJECTS, isLive } from "@/lib/projects";
+import { PROJECTS } from "@/lib/projects";
 import { graph, homePage } from "@/lib/schema";
 import { DISCIPLINES as CAPS, FAQ, OG_BASE, SERVICES, SITE } from "@/lib/site";
-
-const LIVE_COUNT = PROJECTS.filter(isLive).length;
-const CONCEPT_COUNT = PROJECTS.length - LIVE_COUNT;
 
 export const metadata: Metadata = {
   // title and description fall through from the layout's defaults
@@ -25,6 +23,7 @@ export default function Home() {
   return (
     <main>
       <JsonLd data={graph(...homePage())} />
+      <SectionScroller />
       <Preloader />
 
       {/* hero — ported from the Vite hub */}
@@ -57,9 +56,9 @@ export default function Home() {
             <b className="block text-[2.6rem] leading-[1.1] font-medium text-kvolt">
               {PROJECTS.length}
             </b>
-            projects — {LIVE_COUNT} live,
+            projects you can open —
             <br />
-            {CONCEPT_COUNT} concept builds
+            <span className="text-kink">the rest are under NDA.</span>
           </div>
         </div>
       </header>
@@ -91,7 +90,7 @@ export default function Home() {
       </section>
 
       {/* services */}
-      <section id="caps" className="mx-auto max-w-[1500px] px-[4vw] pb-[13vh]">
+      <section id="services" className="mx-auto max-w-[1500px] scroll-mt-24 px-[4vw] pb-[13vh]">
         <div className="mb-[7vh] flex flex-wrap items-baseline justify-between gap-3">
           <Reveal>
             <div>
@@ -131,7 +130,7 @@ export default function Home() {
       <section
         id="faq"
         aria-labelledby="faq-title"
-        className="mx-auto max-w-[1500px] px-[4vw] pb-[13vh]"
+        className="mx-auto max-w-[1500px] scroll-mt-24 px-[4vw] pb-[13vh]"
       >
         <div className="mb-[7vh] flex flex-wrap items-baseline justify-between gap-3">
           <Reveal>

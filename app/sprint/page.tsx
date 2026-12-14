@@ -215,7 +215,7 @@ export default function Sprint() {
         <Reveal>
           <p className="mt-10 text-[0.76rem] leading-[1.7] text-kdim">
             Rather talk first? Message us wherever you found this link — or head back to the{" "}
-            <Link href="/#work" className="text-kvolt underline-offset-4 hover:underline">
+            <Link href="/work" scroll={false} className="text-kvolt underline-offset-4 hover:underline">
               work index
             </Link>{" "}
             to see what we&apos;ve shipped.

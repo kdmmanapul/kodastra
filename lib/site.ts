@@ -111,12 +111,16 @@ export const FAQ: { q: string; a: string }[] = [
     a: "Kodastra is a software agency. We design and engineer AI platforms, SaaS and business software, e-commerce, 3D websites and JavaScript games end-to-end — from product planning and design through to production code.",
   },
   {
+    q: "Who is behind Kodastra?",
+    a: "A small, founder-led studio. One builder at the core, with developers, UI/UX designers and QA brought in when a project needs more hands — so you talk to the person building it. Kodastra is always building something: client work, products of its own, and mobile apps and browser games built with AI-assisted workflows.",
+  },
+  {
     q: "Which technologies does Kodastra work with?",
     a: "Mostly Next.js, React, TypeScript and Vite on the web; React Native for mobile; Three.js, WebGL, Canvas and WebAudio for 3D and games; and LLM integrations for AI products. The stack follows the problem, not the other way round.",
   },
   {
     q: "Are the projects in the work index real?",
-    a: `${LIVE.length} are live products — ${list(LIVE.map((p) => p.name))}. The other ${CONCEPT_COUNT} are Kodastra concept builds: fictional brands with real, working code, each with a case study and a demo site you can open.`,
+    a: `${LIVE.length} are live products — ${list(LIVE.map((p) => p.name))}. The other ${CONCEPT_COUNT} are Kodastra concept builds: fictional brands with real, working code, each with a case study and a demo site you can open. It's a selection, not the full list — most client work is under NDA.`,
   },
   {
     q: "How quickly can Kodastra ship?",

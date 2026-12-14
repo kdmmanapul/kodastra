@@ -3,6 +3,27 @@
  * and product work first (entries with `links`), then the 12 concept projects.
  * Swap CONCEPT_BASE / APP_URLS for live domains when the portfolio deploys.
  */
+import type { StaticImageData } from "next/image";
+
+// Screenshots (assets/work). Live sites are captured from production — crop
+// out anything personal (signed-in emails, member names) before adding one.
+import alphaIntelShot from "@/assets/work/alpha-intel.webp";
+import aquarenaShot from "@/assets/work/aquarena.webp";
+import atelierFormShot from "@/assets/work/atelier-form.webp";
+import emberOakShot from "@/assets/work/ember-oak.webp";
+import flowstateShot from "@/assets/work/flowstate.webp";
+import hausOfSoundShot from "@/assets/work/haus-of-sound.webp";
+import hostdShot from "@/assets/work/hostd.webp";
+import ledgerlineShot from "@/assets/work/ledgerline.webp";
+import maisonNoirShot from "@/assets/work/maison-noir.webp";
+import neonDriftShot from "@/assets/work/neon-drift.webp";
+import novaAiShot from "@/assets/work/nova-ai.webp";
+import orbitalShot from "@/assets/work/orbital.webp";
+import pemomoShot from "@/assets/work/pemomo.webp";
+import pulseShot from "@/assets/work/pulse.webp";
+import sentraShot from "@/assets/work/sentra.webp";
+import strokeOfLoveShot from "@/assets/work/stroke-of-love.webp";
+import vantageShot from "@/assets/work/vantage.webp";
 
 /**
  * Concept sites are embedded in this app: the Vite portfolio's built output
@@ -42,6 +63,10 @@ export interface Project {
   built: string[];
   /** Live, shipped work: public domains. Absent on concept builds. */
   links?: { label: string; href: string }[];
+  /** Screenshot shown in previews and on the case study, over `art`. */
+  shot: StaticImageData;
+  /** "phone": a mobile screen, shown upright on the art instead of full-bleed. */
+  device?: "phone";
 }
 
 export function isLive(p: Project): boolean {
@@ -80,6 +105,8 @@ export const PROJECTS: Project[] = [
       { label: "pemomo.com", href: "https://pemomo.com" },
       { label: "admin.pemomo.com", href: "https://admin.pemomo.com" },
     ],
+    shot: pemomoShot,
+    device: "phone",
   },
   {
     slug: "hostd",
@@ -89,7 +116,7 @@ export const PROJECTS: Project[] = [
     tags: ["CRM", "F&B", "Business Software"],
     role: "Product · Engineering",
     stack: ["Next.js"],
-    art: "radial-gradient(ellipse 60% 65% at 70% 30%,rgba(37,139,107,.55),transparent 60%),linear-gradient(150deg,#eee8e2,#e2d9cf)",
+    art: "radial-gradient(ellipse 60% 65% at 72% 28%,rgba(255,79,31,.75),transparent 62%),radial-gradient(ellipse 45% 45% at 22% 78%,rgba(255,140,90,.4),transparent 60%),linear-gradient(150deg,#f7f0e7,#efe4d6)",
     fg: "#201b18",
     summary:
       "Customer relationship and business management software for food and beverage businesses — a hospitality operating system that puts a restaurant's people, payroll and operations in one place, with less admin and a lot more clarity.",
@@ -99,6 +126,7 @@ export const PROJECTS: Project[] = [
       "Connected payroll — allowances, deductions and service charge, built around PH requirements (SSS, PhilHealth, Pag-IBIG, BIR)",
     ],
     links: [{ label: "hostd.ph", href: "https://hostd.ph" }],
+    shot: hostdShot,
   },
   {
     slug: "alpha-intel",
@@ -118,6 +146,7 @@ export const PROJECTS: Project[] = [
       "Community hub: courses, giveaways, daily quests, live events, KOLs & partners",
     ],
     links: [{ label: "alphaintelmedia.com", href: "https://alphaintelmedia.com" }],
+    shot: alphaIntelShot,
   },
   {
     slug: "aquarena",
@@ -136,6 +165,7 @@ export const PROJECTS: Project[] = [
       "Game UI and loop built with web technologies on a Next.js app",
     ],
     links: [{ label: "aquarena.fun", href: "https://aquarena.fun" }],
+    shot: aquarenaShot,
   },
   {
     slug: "stroke-of-love",
@@ -156,6 +186,7 @@ export const PROJECTS: Project[] = [
       "Resources and support surfaced alongside the community",
     ],
     links: [{ label: "strokeoflove.net", href: "https://strokeoflove.net" }],
+    shot: strokeOfLoveShot,
   },
 
   /* ---- concept builds ---- */
@@ -178,6 +209,7 @@ export const PROJECTS: Project[] = [
       "“Ask Nova” — computed natural-language answers with a documented askLLM() swap point",
       "Validated colorblind-safe chart palette, crosshair tooltips, table view",
     ],
+    shot: novaAiShot,
   },
   {
     slug: "sentra",
@@ -198,6 +230,7 @@ export const PROJECTS: Project[] = [
       "AnalyserNode waveform visualization on the mic orb",
       "Typed React architecture converted from vanilla, strict TS",
     ],
+    shot: sentraShot,
   },
   {
     slug: "ledgerline",
@@ -217,6 +250,7 @@ export const PROJECTS: Project[] = [
       "Running-balance ledger and cashflow chart with validated CVD-safe palette (ΔE 33)",
       "Full CRUD with hydration-safe localStorage persistence and JSON backup",
     ],
+    shot: ledgerlineShot,
   },
   {
     slug: "maison-noir",
@@ -236,6 +270,7 @@ export const PROJECTS: Project[] = [
       "Cart context with drawer, quantity math, and order placement",
       "Three-step checkout with field validation and a demo card autofill",
     ],
+    shot: maisonNoirShot,
   },
   {
     slug: "orbital",
@@ -255,6 +290,7 @@ export const PROJECTS: Project[] = [
       "CanvasTexture engraving rendered live onto the model",
       "encodeBuild/decodeBuild URL codec — every build is a link",
     ],
+    shot: orbitalShot,
   },
   {
     slug: "neon-drift",
@@ -275,6 +311,7 @@ export const PROJECTS: Project[] = [
       "Power-ups, near-miss combo scoring, per-level palettes, particle system",
       "Top-10 leaderboard with 3-letter initials entry",
     ],
+    shot: neonDriftShot,
   },
   {
     slug: "flowstate",
@@ -294,6 +331,7 @@ export const PROJECTS: Project[] = [
       "Auto-standup: yesterday/today/blockers generated from board activity",
       "Focus timer, task modal, hydration-safe localStorage store",
     ],
+    shot: flowstateShot,
   },
   {
     slug: "atelier-form",
@@ -314,6 +352,7 @@ export const PROJECTS: Project[] = [
       "Commission brief builder: four steps, validation, AF-XXX reference codes",
       "Filed briefs persist locally with withdraw workflow",
     ],
+    shot: atelierFormShot,
   },
   {
     slug: "ember-oak",
@@ -334,6 +373,7 @@ export const PROJECTS: Project[] = [
       "Three-step booking flow with validation and confirmation codes",
       "My-reservations list with cancellation, persisted locally",
     ],
+    shot: emberOakShot,
   },
   {
     slug: "pulse",
@@ -354,6 +394,7 @@ export const PROJECTS: Project[] = [
       "Alert feed with acknowledge-and-intervene workflow that feeds back into the sim",
       "Per-bed sparklines and a trend drawer with four live canvas charts",
     ],
+    shot: pulseShot,
   },
   {
     slug: "vantage",
@@ -373,6 +414,7 @@ export const PROJECTS: Project[] = [
       "Canvas map with quadratic-curve routes and click-to-select shipments",
       "KPI computation, live feed, filterable fleet table",
     ],
+    shot: vantageShot,
   },
   {
     slug: "haus-of-sound",
@@ -393,6 +435,7 @@ export const PROJECTS: Project[] = [
       "Checkout with validation, test-card autofill, and per-unit ticket codes",
       "Barcode ticket wall rendered deterministically from each code",
     ],
+    shot: hausOfSoundShot,
   },
 ];
 

@@ -2,13 +2,14 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import ProjectShot from "@/components/ProjectShot";
 import type { Project } from "@/lib/projects";
 
 /**
  * Selected work — two layouts:
- * - mobile (< md): art-banner cards, tap targets the full card
+ * - mobile (< md): screenshot cards, tap targets the full card
  * - desktop (md+): the editorial index — full-width list rows; hovering a
- *   row floats a preview card that trails the cursor
+ *   row floats a screenshot preview that trails the cursor
  */
 export default function WorkIndex({ projects }: { projects: Project[] }) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -57,20 +58,12 @@ export default function WorkIndex({ projects }: { projects: Project[] }) {
             href={`/work/${p.slug}`}
             className="overflow-hidden rounded-2xl border border-kline bg-kpanel active:scale-[0.985] transition-transform"
           >
-            <div
-              className="relative flex h-44 items-center justify-center"
-              style={{ background: p.art }}
-            >
-              <span
-                className="px-4 text-center text-2xl font-bold tracking-wide"
-                style={{ color: p.fg, textShadow: "0 4px 30px rgba(0,0,0,.45)" }}
-              >
-                {p.name}
-              </span>
-              <span className="absolute top-3 left-3 rounded-full bg-black/35 px-2.5 py-1 font-mono text-[0.6rem] tracking-[0.12em] text-white/80 backdrop-blur-sm">
+            <div className="relative h-48 overflow-hidden" style={{ background: p.art }}>
+              <ProjectShot p={p} sizes="(max-width: 768px) 92vw, 400px" />
+              <span className="absolute top-3 left-3 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[0.6rem] tracking-[0.12em] text-white/85 backdrop-blur-sm">
                 /{String(i + 1).padStart(2, "0")}
               </span>
-              <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/35 text-xs text-white backdrop-blur-sm">
+              <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-xs text-white backdrop-blur-sm">
                 ↗
               </span>
             </div>
@@ -104,27 +97,30 @@ export default function WorkIndex({ projects }: { projects: Project[] }) {
         onMouseLeave={onLeave}
         className="relative hidden md:block"
       >
-        {/* floating preview card (desktop hover only) */}
+        {/* floating preview card (desktop hover only). Every screenshot is
+            stacked here and cross-faded, so they load with the list and a
+            hover never waits on the network. */}
         <div
           ref={cardRef}
           aria-hidden
-          className={`pointer-events-none absolute left-0 top-0 z-20 hidden h-[240px] w-[340px] overflow-hidden rounded-2xl border border-kline shadow-2xl transition-opacity duration-300 lg:block ${
+          className={`pointer-events-none absolute left-0 top-0 z-20 hidden h-[270px] w-[400px] overflow-hidden rounded-2xl border border-kline bg-kpanel shadow-2xl transition-opacity duration-300 lg:block ${
             active ? "opacity-100" : "opacity-0"
           }`}
         >
-          {active && (
-            <div className="relative h-full w-full" style={{ background: active.art }}>
-              <span
-                className="absolute inset-0 flex items-center justify-center text-3xl font-bold tracking-wide"
-                style={{ color: active.fg, textShadow: "0 4px 30px rgba(0,0,0,.45)" }}
-              >
-                {active.name}
-              </span>
-              <span className="absolute bottom-3 left-4 font-mono text-[0.6rem] tracking-[0.14em] text-white/80 uppercase">
-                {active.tagline}
+          {projects.map((p) => (
+            <div
+              key={p.slug}
+              className={`absolute inset-0 transition-opacity duration-300 ${
+                active?.slug === p.slug ? "opacity-100" : "opacity-0"
+              }`}
+              style={{ background: p.art }}
+            >
+              <ProjectShot p={p} sizes="400px" />
+              <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 via-black/40 to-transparent px-4 pt-10 pb-3 font-mono text-[0.6rem] tracking-[0.14em] text-white/90 uppercase">
+                {p.tagline}
               </span>
             </div>
-          )}
+          ))}
         </div>
 
         {projects.map((p, i) => (

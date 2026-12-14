@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import JsonLd from "@/components/JsonLd";
+import SectionLink from "@/components/SectionLink";
 import { DISCIPLINES, OG_BASE, SITE, TECHNOLOGIES } from "@/lib/site";
 import { graph, organization, website } from "@/lib/schema";
 import "./globals.css";
@@ -74,23 +75,23 @@ export default function RootLayout({
           aria-label="Primary"
           className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-[4vw] py-5 mix-blend-difference sm:py-6"
         >
-          <Link
+          <SectionLink
             href="/"
             aria-label="Kodastra — home"
             className="text-sm font-bold tracking-[0.24em] sm:text-base"
           >
             KODASTRA<b className="text-kvolt">.</b>
-          </Link>
+          </SectionLink>
           <div className="flex gap-4 text-[0.64rem] tracking-[0.14em] uppercase sm:gap-7 sm:text-[0.72rem] sm:tracking-[0.18em]">
-            <Link href="/#work" className="opacity-70 transition hover:opacity-100">
+            <SectionLink href="/work" className="opacity-70 transition hover:opacity-100">
               Work
-            </Link>
-            <Link href="/#caps" className="opacity-70 transition hover:opacity-100">
+            </SectionLink>
+            <SectionLink href="/services" className="opacity-70 transition hover:opacity-100">
               Services
-            </Link>
-            <Link href="/#contact" className="opacity-70 transition hover:opacity-100">
+            </SectionLink>
+            <SectionLink href="/contact" className="opacity-70 transition hover:opacity-100">
               Contact
-            </Link>
+            </SectionLink>
           </div>
         </nav>
 
@@ -98,12 +99,18 @@ export default function RootLayout({
 
         <footer className="flex flex-wrap justify-between gap-4 border-t border-kline px-[4vw] py-9 text-[0.7rem] tracking-[0.16em] text-kdim uppercase">
           <span>
-            © 2026 <b className="font-normal text-kvolt">KODASTRA</b> — All concepts designed
-            &amp; engineered in-house
+            © 2026 <b className="font-normal text-kvolt">KODASTRA</b> — A small studio with a
+            long build log
           </span>
-          <span>
-            Built with <b className="font-normal text-kvolt">Next.js 16</b> — App Router edition
-          </span>
+          <Link href="/sprint" className="group transition hover:text-kink">
+            Always building something —{" "}
+            <b className="font-normal text-kvolt">
+              let&apos;s build yours{" "}
+              <span className="inline-block transition-transform group-hover:translate-x-1">
+                →
+              </span>
+            </b>
+          </Link>
         </footer>
       </body>
     </html>

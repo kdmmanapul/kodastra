@@ -94,7 +94,7 @@ export const caseStudy = (p: Project): Thing[] => {
       headline: p.tagline,
       description: p.summary,
       url,
-      image: `${url}/opengraph-image`,
+      image: [`${url}/opengraph-image`, absoluteUrl(p.shot.src)],
       keywords: [...p.tags, ...p.stack].join(", "),
       creativeWorkStatus: isLive(p) ? "Live product" : "Concept build",
       ...(p.year && { dateCreated: p.year }),

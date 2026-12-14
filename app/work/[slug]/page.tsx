@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
+import ProjectShot from "@/components/ProjectShot";
 import Reveal from "@/components/Reveal";
 import { PROJECTS, appUrl, conceptUrl, getProject, isLive } from "@/lib/projects";
 import { caseStudy, graph } from "@/lib/schema";
@@ -54,6 +55,10 @@ export default async function CaseStudy({ params }: Props) {
   const idx = PROJECTS.findIndex((x) => x.slug === p.slug);
   const next = PROJECTS[(idx + 1) % PROJECTS.length];
   const app = appUrl(p);
+  const address = p.links?.[0]?.label ?? `kodastra.com/concepts/${p.slug}`;
+  const shotAlt = isLive(p)
+    ? `Screenshot of ${p.name} — ${address}`
+    : `Screenshot of the ${p.name} concept site`;
 
   return (
     <main className="mx-auto max-w-[1200px] px-[4vw] pt-24 pb-[10vh] sm:pt-32">
@@ -61,7 +66,8 @@ export default async function CaseStudy({ params }: Props) {
       {/* header */}
       <div className="mb-8 flex flex-wrap items-baseline justify-between gap-3">
         <Link
-          href="/#work"
+          href="/work"
+          scroll={false}
           className="font-mono text-[0.72rem] tracking-[0.14em] text-kdim uppercase transition hover:text-kvolt"
         >
           ← Index
@@ -76,18 +82,35 @@ export default async function CaseStudy({ params }: Props) {
       </h1>
       <p className="mt-4 max-w-xl text-lg font-light text-kdim">{p.tagline}</p>
 
-      {/* art band */}
+      {/* art band — the screenshot, in a browser window (or upright, for a
+          phone app) rising out of the project's art */}
       <Reveal className="mt-10">
         <div
-          className="relative flex h-[clamp(220px,42vw,460px)] items-center justify-center overflow-hidden rounded-3xl border border-kline"
+          className="relative h-[clamp(260px,52vw,600px)] overflow-hidden rounded-3xl border border-kline"
           style={{ background: p.art }}
         >
-          <span
-            className="text-[clamp(2rem,6vw,4.5rem)] font-bold tracking-wide"
-            style={{ color: p.fg, textShadow: "0 4px 40px rgba(0,0,0,.45)" }}
-          >
-            {p.name}
-          </span>
+          {p.device === "phone" ? (
+            <ProjectShot p={p} sizes="(min-width: 1200px) 480px, 40vw" alt={shotAlt} preload />
+          ) : (
+            <div className="absolute inset-x-[6%] top-[9%] bottom-0 overflow-hidden rounded-t-xl border border-b-0 border-white/15 bg-kpanel shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
+              <div className="flex h-7 items-center gap-1.5 border-b border-white/10 bg-[#16161a] px-3 sm:h-8">
+                <span className="h-2 w-2 rounded-full bg-white/20" />
+                <span className="h-2 w-2 rounded-full bg-white/20" />
+                <span className="h-2 w-2 rounded-full bg-white/20" />
+                <span className="mx-auto max-w-[60%] truncate rounded-md bg-white/[0.06] px-3 py-0.5 font-mono text-[0.58rem] tracking-[0.06em] text-white/55 sm:text-[0.62rem]">
+                  {address}
+                </span>
+              </div>
+              <div className="relative h-[calc(100%-1.75rem)] sm:h-[calc(100%-2rem)]">
+                <ProjectShot
+                  p={p}
+                  sizes="(min-width: 1200px) 1040px, 88vw"
+                  alt={shotAlt}
+                  preload
+                />
+              </div>
+            </div>
+          )}
         </div>
       </Reveal>
 
