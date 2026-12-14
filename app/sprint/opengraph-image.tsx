@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { C, Mono, OG_SIZE, Wordmark, ogFonts } from "@/lib/og";
 
 // What a /sprint link looks like when it's pasted into a DM.
-export const alt = "Kodastra rapid build sprints — ship the feature you've been putting off";
+export const alt = "Kodastra rapid build sprints: ship the feature you've been putting off";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
@@ -45,7 +45,7 @@ export default async function Image() {
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <Mono>48 HOURS – 14 DAYS · FIXED PRICE</Mono>
+          <Mono>48 HOURS TO 14 DAYS · FIXED PRICE</Mono>
           <Mono color={C.ink}>kodastra.com/sprint</Mono>
         </div>
       </div>

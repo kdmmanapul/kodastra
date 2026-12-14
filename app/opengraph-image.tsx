@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { C, Mono, OG_SIZE, Wordmark, ogFonts } from "@/lib/og";
 
 export const alt =
-  "Kodastra — We build digital things: AI platforms, SaaS, 3D websites and JavaScript games";
+  "Kodastra. We build digital things: AI integrations, software, apps, 3D websites and games";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
@@ -26,7 +26,7 @@ export default async function Image() {
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <Wordmark />
-          <Mono>SOFTWARE AGENCY — SELECTED WORK</Mono>
+          <Mono>SOFTWARE AGENCY</Mono>
         </div>
 
         <div
@@ -45,7 +45,7 @@ export default async function Image() {
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <Mono>AI · SAAS · 3D WEB · JAVASCRIPT GAMES</Mono>
+          <Mono>AI · SOFTWARE · APPS · 3D WEB · GAMES</Mono>
           <Mono color={C.ink}>kodastra.com</Mono>
         </div>
       </div>

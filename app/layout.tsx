@@ -3,7 +3,8 @@ import Link from "next/link";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import JsonLd from "@/components/JsonLd";
 import SectionLink from "@/components/SectionLink";
-import { DISCIPLINES, OG_BASE, SITE, TECHNOLOGIES } from "@/lib/site";
+import { SERVICE_LIST } from "@/lib/services";
+import { OG_BASE, SITE, TECHNOLOGIES } from "@/lib/site";
 import { graph, organization, website } from "@/lib/schema";
 import "./globals.css";
 
@@ -20,20 +21,20 @@ const jbmono = JetBrains_Mono({
 });
 
 /**
- * Site-wide defaults. Pages set their own canonical URL and openGraph —
+ * Site-wide defaults. Pages set their own canonical URL and openGraph -
  * nothing page-specific lives here, because children inherit whatever they
  * don't override. Icons, the OG image, robots.txt, sitemap.xml and the web
  * manifest come from file conventions in app/.
  */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: SITE.title, template: `%s — ${SITE.name}` },
+  title: { default: SITE.title, template: `%s | ${SITE.name}` },
   description: SITE.description,
   applicationName: SITE.name,
   keywords: [
     "software agency",
     "web development agency",
-    ...DISCIPLINES.map(([, title]) => title),
+    ...SERVICE_LIST.map((s) => s.title),
     ...TECHNOLOGIES,
   ],
   authors: [{ name: SITE.name, url: SITE.url }],
@@ -77,7 +78,7 @@ export default function RootLayout({
         >
           <SectionLink
             href="/"
-            aria-label="Kodastra — home"
+            aria-label="Kodastra home"
             className="text-sm font-bold tracking-[0.24em] sm:text-base"
           >
             KODASTRA<b className="text-kvolt">.</b>
@@ -99,13 +100,13 @@ export default function RootLayout({
 
         <footer className="flex flex-wrap justify-between gap-4 border-t border-kline px-[4vw] py-9 text-[0.7rem] tracking-[0.16em] text-kdim uppercase">
           <span>
-            © 2026 <b className="font-normal text-kvolt">KODASTRA</b> — A small studio with a
-            long build log
+            © 2026 <b className="font-normal text-kvolt">KODASTRA</b>. A studio with a long build
+            log.
           </span>
           <Link href="/sprint" className="group transition hover:text-kink">
-            Always building something —{" "}
-            <b className="font-normal text-kvolt">
-              let&apos;s build yours{" "}
+            Always building something.{" "}
+            <b className="font-normal whitespace-nowrap text-kvolt">
+              Let&apos;s build yours{" "}
               <span className="inline-block transition-transform group-hover:translate-x-1">
                 →
               </span>

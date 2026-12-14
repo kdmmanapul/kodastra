@@ -4,7 +4,7 @@
  * First-party outreach analytics for /sprint.
  *
  * Each DM carries its own ?ref= tag, so a page open can be traced back to the
- * person it was sent to. Identity is a random id in localStorage — no cookies,
+ * person it was sent to. Identity is a random id in localStorage - no cookies,
  * no third party, nothing personal until someone submits the brief form.
  */
 
@@ -17,7 +17,7 @@ function readStore(key: string): string | null {
   try {
     return window.localStorage.getItem(key);
   } catch {
-    return null; // private mode / storage disabled — degrade to anonymous
+    return null; // private mode / storage disabled - degrade to anonymous
   }
 }
 
@@ -51,7 +51,7 @@ export function currentRef(): string {
   return readStore(REF_KEY) ?? "direct";
 }
 
-/** Visit count for this browser — bumped once per page load by SprintTracker. */
+/** Visit count for this browser - bumped once per page load by SprintTracker. */
 export function bumpVisits(): number {
   const next = Number(readStore(VISITS_KEY) ?? "0") + 1;
   writeStore(VISITS_KEY, String(next));

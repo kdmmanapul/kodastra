@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ...OG_BASE,
       type: "article",
       url: path,
-      title: `${p.full} — Kodastra`,
+      title: `${p.full} | Kodastra`,
       description,
     },
   };
@@ -57,7 +57,7 @@ export default async function CaseStudy({ params }: Props) {
   const app = appUrl(p);
   const address = p.links?.[0]?.label ?? `kodastra.com/concepts/${p.slug}`;
   const shotAlt = isLive(p)
-    ? `Screenshot of ${p.name} — ${address}`
+    ? `Screenshot of ${p.name} at ${address}`
     : `Screenshot of the ${p.name} concept site`;
 
   return (
@@ -73,7 +73,7 @@ export default async function CaseStudy({ params }: Props) {
           ← Index
         </Link>
         <span className="font-mono text-[0.72rem] text-kvolt">
-          /{String(idx + 1).padStart(2, "0")} — {String(PROJECTS.length).padStart(2, "0")}
+          /{String(idx + 1).padStart(2, "0")} of {String(PROJECTS.length).padStart(2, "0")}
         </span>
       </div>
 
@@ -82,7 +82,7 @@ export default async function CaseStudy({ params }: Props) {
       </h1>
       <p className="mt-4 max-w-xl text-lg font-light text-kdim">{p.tagline}</p>
 
-      {/* art band — the screenshot, in a browser window (or upright, for a
+      {/* art band - the screenshot, in a browser window (or upright, for a
           phone app) rising out of the project's art */}
       <Reveal className="mt-10">
         <div
@@ -121,7 +121,7 @@ export default async function CaseStudy({ params }: Props) {
             [
               p.links
                 ? ["Live at", p.links.map((l) => l.label).join(" · ")]
-                : ["Year", p.year ?? "—"],
+                : ["Year", p.year ?? "n/a"],
               ["Role", p.role],
               ["Stack", p.stack.join(" · ")],
               ["Type", p.tags.join(" · ")],

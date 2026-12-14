@@ -112,7 +112,7 @@ body {
 .marquee-track {
   display: inline-block;
   white-space: nowrap;
-  animation: marquee 26s linear infinite;
+  animation: marquee 38s linear infinite;
 }
 
 /* scroll reveal */
@@ -157,4 +157,23 @@ body {
 .group:focus-visible .sweep::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+
+/* audio sample: bars that move while a clip plays */
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.eq-bar {
+  animation: eq 0.7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .eq-bar {
+    animation: none;
+  }
 }

@@ -1,10 +1,10 @@
 /**
- * Rasterise the KD. favicon (app/icon.svg — the source of truth) into the
+ * Rasterise the KD. favicon (app/icon.svg - the source of truth) into the
  * bitmap icons that can't be SVG:
  *
- *   public/favicon.ico   16/32/48 px — legacy browsers and crawlers that
+ *   public/favicon.ico   16/32/48 px - legacy browsers and crawlers that
  *                        request /favicon.ico without reading <link> tags
- *   app/apple-icon.png   180 px, full-bleed — iOS applies its own corner mask
+ *   app/apple-icon.png   180 px, full-bleed - iOS applies its own corner mask
  *   public/icon-192.png  web app manifest
  *   public/icon-512.png  web app manifest + Organization logo in JSON-LD
  *
@@ -16,7 +16,7 @@ import sharp from "sharp";
 
 const root = new URL("../", import.meta.url);
 const svg = await readFile(new URL("app/icon.svg", root), "utf8");
-// home-screen icons are masked by the OS — square the tile so no corners show
+// home-screen icons are masked by the OS - square the tile so no corners show
 const fullBleed = svg.replace(/<rect([^>]*?) rx="[\d.]+"/, "<rect$1");
 
 /** Render at 4× and downsample, so small sizes get clean anti-aliasing. */

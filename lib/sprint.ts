@@ -1,14 +1,28 @@
 /**
- * The /sprint offer — every number that goes stale lives here.
- * Reopening capacity next month? Edit WINDOW and slotsLeft, nothing else.
+ * The /sprint offer - every number that goes stale lives here.
+ * The month now looks after itself; slotsLeft is still yours to keep honest.
  */
 export const SPRINT = {
-  /** Shown in the eyebrow. Bump this whenever you reopen capacity. */
-  window: "August 2026",
+  /**
+   * The month shown on /sprint. "auto" follows the calendar, so the page can
+   * never sit on a past month again. To pin it (say you are only taking work
+   * for next month), write the label instead, e.g. "January 2027".
+   */
+  window: "auto" as string,
   /** Set to 0 to flip the page into "fully booked" mode. */
   slotsLeft: 3,
   deposit: "50%",
 } as const;
+
+/** The sprint window as shown on the page, e.g. "December 2026". */
+export function sprintWindow(now: Date = new Date()): string {
+  if (SPRINT.window !== "auto") return SPRINT.window;
+  return new Intl.DateTimeFormat("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(now);
+}
 
 export interface Package {
   id: string;
@@ -22,9 +36,9 @@ export const PACKAGES: Package[] = [
   {
     id: "quick-fix",
     name: "Quick Fix",
-    goodFor: "Bugs, deployment, small integrations",
+    goodFor: "Bugs, deployment, quick integrations",
     price: "from $250",
-    turnaround: "24–48 hours",
+    turnaround: "24-48 hours",
   },
   {
     id: "48-hour",
@@ -38,14 +52,14 @@ export const PACKAGES: Package[] = [
     name: "Build Sprint",
     goodFor: "Larger features, mini-products, rebuilds",
     price: "from $1,000",
-    turnaround: "3–5 days",
+    turnaround: "3-5 days",
   },
   {
     id: "mvp",
     name: "MVP Sprint",
     goodFor: "A functional MVP or a larger end-to-end build",
     price: "from $2,000",
-    turnaround: "7–14 days",
+    turnaround: "7-14 days",
   },
 ];
 
@@ -78,7 +92,7 @@ export const CAPABILITIES: Capability[] = [
   },
 ];
 
-/** The rescue niche — the reason most urgent DMs get answered. */
+/** The rescue niche - the reason most urgent DMs get answered. */
 export const RESCUE = [
   "Another developer disappeared mid-build?",
   "AI-generated codebase becoming unmanageable?",
@@ -87,4 +101,4 @@ export const RESCUE = [
 
 export const TIMELINES = ["48 hours", "This week", "This month", "Still scoping"] as const;
 
-export const BUDGETS = ["$250–500", "$500–1,000", "$1,000–2,500", "$2,500+"] as const;
+export const BUDGETS = ["$250-500", "$500-1,000", "$1,000-2,500", "$2,500+"] as const;

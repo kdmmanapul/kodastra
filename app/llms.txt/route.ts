@@ -1,10 +1,11 @@
 /**
- * /llms.txt — a plain-markdown briefing for LLMs and answer engines
+ * /llms.txt - a plain-markdown briefing for LLMs and answer engines
  * (https://llmstxt.org). Generated from the same data as the pages, so it
  * can't drift from the site. Prerendered at build time.
  */
 import { PROJECTS, isLive, type Project } from "@/lib/projects";
-import { DISCIPLINES, FAQ, SITE, TECHNOLOGIES, absoluteUrl } from "@/lib/site";
+import { SERVICE_LIST, startsAt } from "@/lib/services";
+import { FAQ, SITE, TECHNOLOGIES, absoluteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -21,11 +22,13 @@ export function GET() {
 
 > ${SITE.description}
 
-Kodastra is a software agency. Work is designed and engineered end-to-end, from product planning through production code. Technologies: ${TECHNOLOGIES.join(", ")}.
+Kodastra is a software agency. It builds AI integrations, software, apps, websites and games, and handles the SEO, AEO, marketing, design and branding around them, from product planning through to launch. Technologies: ${TECHNOLOGIES.join(", ")}.
 
 ## Services
 
-${DISCIPLINES.map(([, title, desc]) => `- ${title}: ${desc}`).join("\n")}
+Each service has its own page with a plain-language explanation, what is included and typical price ranges in USD.
+
+${SERVICE_LIST.map((s) => `- [${s.title}](${absoluteUrl(`/services/${s.slug}`)}): ${s.short} Typical projects start at ${startsAt(s)}.`).join("\n")}
 
 ## Live products
 
@@ -33,7 +36,7 @@ ${live.map(entry).join("\n")}
 
 ## Concept builds
 
-Fictional brands with real, working code — built to show range.
+Fictional brands with real, working code, built to show range.
 
 ${concepts.map(entry).join("\n")}
 
@@ -43,7 +46,7 @@ ${FAQ.map(({ q, a }) => `### ${q}\n\n${a}`).join("\n\n")}
 
 ## Contact
 
-- [Start a project — send a brief](${absoluteUrl("/sprint")})
+- [Start a project: send a brief](${absoluteUrl("/sprint")})
 - [Work index](${absoluteUrl("/")})
 `;
 

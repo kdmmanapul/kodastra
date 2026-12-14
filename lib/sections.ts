@@ -2,9 +2,9 @@
  * Clean URLs for the home page's sections: /work instead of /#work.
  *
  * next.config.ts rewrites each path to "/", so a direct visit serves the home
- * page (canonical stays "/" — no duplicate content), and SectionScroller
+ * page (canonical stays "/" - no duplicate content), and SectionScroller
  * scrolls to the section. On the home page itself, SectionLink swaps the URL
- * with history.pushState and scrolls — no navigation, no preloader replay.
+ * with history.pushState and scrolls - no navigation, no preloader replay.
  */
 export const SECTIONS: Record<string, string> = {
   "/work": "work",

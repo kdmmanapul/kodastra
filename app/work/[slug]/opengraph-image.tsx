@@ -43,7 +43,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         >
           <Wordmark size={24} />
           <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-            <Mono color={C.volt}>{`CASE STUDY /${n} — ${live ? "LIVE PRODUCT" : "CONCEPT BUILD"}`}</Mono>
+            <Mono color={C.volt}>{`CASE STUDY /${n} · ${live ? "LIVE PRODUCT" : "CONCEPT BUILD"}`}</Mono>
             <div
               style={{
                 display: "flex",

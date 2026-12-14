@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
 /**
- * The hero tech globe: volt wireframe icosahedron with the whole toolbox —
- * languages, frameworks, databases, devops — orbiting as text sprites.
+ * The hero tech globe: volt wireframe icosahedron with the whole toolbox -
+ * languages, frameworks, databases, devops - orbiting as text sprites.
  * Idle-spins, tilts toward the cursor, drag to throw it (inertia), click
  * for a kick. Sprites fade as they pass the far side of the sphere.
  */
@@ -145,7 +145,7 @@ export default function HeroOrb({ className = "" }: { className?: string }) {
     );
     spin.add(core);
 
-    // tech sprites on a fibonacci sphere — built once fonts are ready so the
+    // tech sprites on a fibonacci sphere - built once fonts are ready so the
     // labels render in JetBrains Mono, not the fallback
     const sprites: { s: THREE.Sprite; base: number }[] = [];
     const fontFamily =

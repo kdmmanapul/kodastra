@@ -4,29 +4,35 @@ import Reveal from "@/components/Reveal";
 import BriefForm from "@/components/sprint/BriefForm";
 import SprintTracker from "@/components/sprint/SprintTracker";
 import { OG_BASE } from "@/lib/site";
-import { CAPABILITIES, PACKAGES, RESCUE, SPRINT } from "@/lib/sprint";
+import { CAPABILITIES, PACKAGES, RESCUE, SPRINT, sprintWindow } from "@/lib/sprint";
 
-const description = `Priority engineering slots for ${SPRINT.window}. 48-hour to 14-day turnaround on features, fixes, integrations and MVPs.`;
+// The page names the current month, so re-render it at most once an hour
+// instead of freezing the month it was built in.
+export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: "Rapid Build Sprints",
-  description,
-  alternates: { canonical: "/sprint" },
-  // the link preview people see when this page is pasted into a DM
-  openGraph: {
-    ...OG_BASE,
-    url: "/sprint",
-    title: "Rapid Build Sprints — Kodastra",
+export function generateMetadata(): Metadata {
+  const description = `Priority engineering slots for ${sprintWindow()}. 48-hour to 14-day turnaround on features, fixes, integrations and MVPs.`;
+  return {
+    title: "Rapid Build Sprints",
     description,
-  },
-  // Outreach-only page: it should reach people through a DM, not a search for
-  // "cheap developer". Drop this block if you ever want it indexed (and add
-  // /sprint to app/sitemap.ts).
-  robots: { index: false, follow: false },
-};
+    alternates: { canonical: "/sprint" },
+    // the link preview people see when this page is pasted into a DM
+    openGraph: {
+      ...OG_BASE,
+      url: "/sprint",
+      title: "Rapid Build Sprints | Kodastra",
+      description,
+    },
+    // Outreach-only page: it should reach people through a DM, not a search for
+    // "cheap developer". Drop this block if you ever want it indexed (and add
+    // /sprint to app/sitemap.ts).
+    robots: { index: false, follow: false },
+  };
+}
 
 export default function Sprint() {
   const open = SPRINT.slotsLeft > 0;
+  const month = sprintWindow();
 
   return (
     <main>
@@ -39,8 +45,8 @@ export default function Sprint() {
           <div className="mb-[4vh] flex items-center gap-3 text-[0.6rem] tracking-[0.14em] whitespace-nowrap text-kdim uppercase sm:gap-[18px] sm:text-[0.74rem] sm:tracking-[0.3em]">
             <span className="h-px w-6 shrink-0 bg-kvolt sm:w-10" />
             {open
-              ? `Limited development slots — ${SPRINT.window}`
-              : `Fully booked — ${SPRINT.window}`}
+              ? `Limited development slots · ${month}`
+              : `Fully booked · ${month}`}
           </div>
 
           <h1 className="text-[clamp(2.6rem,9vw,8rem)] leading-[0.94] font-semibold tracking-[-0.04em]">
@@ -133,7 +139,7 @@ export default function Sprint() {
 
         <Reveal>
           <p className="mt-8 text-[0.86rem] leading-[1.7] text-kdim">
-            Fixed price agreed before we start — {SPRINT.deposit} to reserve the development slot,
+            Fixed price agreed before we start: {SPRINT.deposit}{" "}to reserve the development slot,
             the balance on delivery. If the scope doesn&apos;t fit a sprint, we&apos;ll say so
             instead of stretching it.
           </p>
@@ -189,7 +195,7 @@ export default function Sprint() {
         ))}
         <Reveal>
           <p className="mt-[5vh] text-[1.05rem] text-kdim">
-            We&apos;ll take a look — and tell you honestly whether it&apos;s a fix or a rebuild.
+            We&apos;ll take a look and tell you honestly whether it&apos;s a fix or a rebuild.
           </p>
         </Reveal>
       </section>
@@ -214,7 +220,7 @@ export default function Sprint() {
         </Reveal>
         <Reveal>
           <p className="mt-10 text-[0.76rem] leading-[1.7] text-kdim">
-            Rather talk first? Message us wherever you found this link — or head back to the{" "}
+            Rather talk first? Message us wherever you found this link, or head back to the{" "}
             <Link href="/work" scroll={false} className="text-kvolt underline-offset-4 hover:underline">
               work index
             </Link>{" "}

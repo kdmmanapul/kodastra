@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
 
-  // /sprint gets pasted into DMs by hand — catch the near-misses.
+  // /sprint gets pasted into DMs by hand - catch the near-misses.
   // Query strings (?ref=…) are carried over automatically.
   async redirects() {
     return ["/sprints", "/slots", "/slot"].map((source) => ({
@@ -24,7 +24,7 @@ const nextConfig: NextConfig = {
 
   // The concept demo sites are fictional brands ("Maison Noir", "Nova"…).
   // Keep them out of search results so nobody mistakes one for a real
-  // company — their case studies under /work/* are the indexable pages.
+  // company - their case studies under /work/* are the indexable pages.
   async headers() {
     return [
       {

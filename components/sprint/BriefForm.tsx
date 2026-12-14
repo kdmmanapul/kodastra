@@ -53,7 +53,7 @@ export default function BriefForm() {
       <input type="hidden" name="ref" defaultValue="" />
       <input type="hidden" name="vid" defaultValue="" />
       <input type="hidden" name="visit" defaultValue="1" />
-      {/* honeypot — hidden from people, irresistible to bots */}
+      {/* honeypot - hidden from people, irresistible to bots */}
       <div aria-hidden className="hidden">
         <label htmlFor="company">Company</label>
         <input id="company" name="company" tabIndex={-1} autoComplete="off" />
@@ -127,7 +127,7 @@ export default function BriefForm() {
   );
 }
 
-/** Radio styled as a pill — the input itself stays real for keyboard and a11y. */
+/** Radio styled as a pill - the input itself stays real for keyboard and a11y. */
 function Choice({ name, value }: { name: string; value: string }) {
   return (
     <label className="cursor-pointer">

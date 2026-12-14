@@ -13,7 +13,7 @@
  * edit → Version: New version, or the live URL keeps running the old code.
  *
  * The two tabs are created on first write. Status and Notes are left blank on
- * purpose — they're yours to fill in, which is what turns the Leads tab into a
+ * purpose - they're yours to fill in, which is what turns the Leads tab into a
  * pipeline instead of a log.
  */
 

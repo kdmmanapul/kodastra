@@ -1,15 +1,18 @@
 /**
  * JSON-LD (schema.org) builders. Entities share stable @ids, so the
- * Organization and WebSite declared once in the root layout are referenced —
- * not repeated — by every page's graph.
+ * Organization and WebSite declared once in the root layout are referenced -
+ * not repeated - by every page's graph.
  */
 import { PROJECTS, isLive, type Project } from "@/lib/projects";
-import { DISCIPLINES, FAQ, SITE, TECHNOLOGIES, absoluteUrl } from "@/lib/site";
+import { SERVICE_LIST, lowestPrice, type Service } from "@/lib/services";
+import { FAQ, SITE, TECHNOLOGIES, absoluteUrl } from "@/lib/site";
 
 const ORG_ID = absoluteUrl("/#organization");
 const WEBSITE_ID = absoluteUrl("/#website");
 
 type Thing = Record<string, unknown>;
+
+const serviceId = (s: Service) => `${absoluteUrl(`/services/${s.slug}`)}#service`;
 
 export const graph = (...nodes: Thing[]) => ({
   "@context": "https://schema.org",
@@ -29,13 +32,20 @@ export const organization = (): Thing => ({
     height: 512,
   },
   description: SITE.description,
-  knowsAbout: [...DISCIPLINES.map(([, title]) => title), ...TECHNOLOGIES],
+  knowsAbout: [...SERVICE_LIST.map((s) => s.title), ...TECHNOLOGIES],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Kodastra services",
-    itemListElement: DISCIPLINES.map(([, name, description]) => ({
+    itemListElement: SERVICE_LIST.map((s) => ({
       "@type": "Offer",
-      itemOffered: { "@type": "Service", name, description, provider: { "@id": ORG_ID } },
+      itemOffered: {
+        "@type": "Service",
+        "@id": serviceId(s),
+        name: s.title,
+        description: s.short,
+        url: absoluteUrl(`/services/${s.slug}`),
+        provider: { "@id": ORG_ID },
+      },
     })),
   },
 });
@@ -108,6 +118,56 @@ export const caseStudy = (p: Project): Thing[] => {
         { "@type": "ListItem", position: 1, name: "Work", item: SITE.url },
         { "@type": "ListItem", position: 2, name: p.full, item: url },
       ],
+    },
+  ];
+};
+
+/** Service page: the service with its price tiers, breadcrumbs and its FAQ. */
+export const servicePage = (s: Service): Thing[] => {
+  const url = absoluteUrl(`/services/${s.slug}`);
+  return [
+    {
+      "@type": "Service",
+      "@id": serviceId(s),
+      name: s.title,
+      serviceType: s.title,
+      description: s.intro,
+      url,
+      provider: { "@id": ORG_ID },
+      isPartOf: { "@id": WEBSITE_ID },
+      offers: {
+        "@type": "AggregateOffer",
+        priceCurrency: "USD",
+        lowPrice: lowestPrice(s),
+        offerCount: s.tiers.length,
+        offers: s.tiers.map((t) => ({
+          "@type": "Offer",
+          name: t.name,
+          description: t.includes,
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            priceCurrency: "USD",
+            minPrice: t.from,
+            ...(t.to && { maxPrice: t.to }),
+          },
+        })),
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Services", item: absoluteUrl("/services") },
+        { "@type": "ListItem", position: 2, name: s.title, item: url },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      mainEntity: s.faq.map(({ q, a }) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
     },
   ];
 };

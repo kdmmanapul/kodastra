@@ -17,7 +17,7 @@ function field(data: FormData, name: string, max: number): string {
 
 export async function submitBrief(_prev: BriefState, data: FormData): Promise<BriefState> {
   // Honeypot: a real person never fills a hidden field. Answer as if it worked.
-  if (field(data, "company", 100)) return { ok: true, message: "Got it — we'll reply shortly." };
+  if (field(data, "company", 100)) return { ok: true, message: "Got it. We'll reply shortly." };
 
   const scope = field(data, "scope", MAX_SCOPE);
   const contact = field(data, "contact", 200);
@@ -42,7 +42,7 @@ export async function submitBrief(_prev: BriefState, data: FormData): Promise<Br
   await notify(
     "lead",
     [
-      `🔥🔥🔥 New sprint brief — \`${ref}\``,
+      `🔥🔥🔥 New sprint brief: \`${ref}\``,
       `**Needs:** ${scope}`,
       `**When:** ${timeline || "unspecified"}  ·  **Budget:** ${budget || "unspecified"}`,
       `**Contact:** ${contact}`,

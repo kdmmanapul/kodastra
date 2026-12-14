@@ -6,9 +6,9 @@ import ProjectShot from "@/components/ProjectShot";
 import type { Project } from "@/lib/projects";
 
 /**
- * Selected work — two layouts:
+ * Selected work - two layouts:
  * - mobile (< md): screenshot cards, tap targets the full card
- * - desktop (md+): the editorial index — full-width list rows; hovering a
+ * - desktop (md+): the editorial index - full-width list rows; hovering a
  *   row floats a screenshot preview that trails the cursor
  */
 export default function WorkIndex({ projects }: { projects: Project[] }) {

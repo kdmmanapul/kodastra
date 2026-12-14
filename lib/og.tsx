@@ -34,7 +34,7 @@ export async function ogFonts() {
 
 /**
  * Satori fades `transparent` through transparent *black*, which leaves grey
- * halos on light art. Browsers don't, so the site's art strings are fine —
+ * halos on light art. Browsers don't, so the site's art strings are fine -
  * for OG only, fade each stop to its own colour at zero alpha instead.
  */
 export function ogArt(art: string): string {
@@ -45,7 +45,7 @@ export function ogArt(art: string): string {
     .replace(/(#[0-9a-f]{6}),transparent/gi, (_, hex) => `${hex},${hex}00`);
 }
 
-/** KODASTRA. — the nav wordmark. */
+/** KODASTRA. - the nav wordmark. */
 export function Wordmark({ size = 26 }: { size?: number }) {
   return (
     <div
@@ -63,7 +63,7 @@ export function Wordmark({ size = 26 }: { size?: number }) {
   );
 }
 
-/** Small mono caps label. */
+/** Compact mono caps label. */
 export function Mono({ children, color = C.dim }: { children: string; color?: string }) {
   return (
     <span

@@ -8,7 +8,7 @@ type Props = Omit<ComponentProps<typeof Link>, "href"> & { href: string };
 
 /**
  * A link to a home-page section by its clean URL (/work, /services, …).
- * Already on the home page: update the address bar and scroll — no
+ * Already on the home page: update the address bar and scroll - no
  * navigation. Anywhere else: an ordinary navigation, and SectionScroller
  * takes it from there when the home page mounts.
  */

@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 import { notify } from "@/lib/notify";
 
-/** Events the page is allowed to report — anything else is dropped. */
+/** Events the page is allowed to report - anything else is dropped. */
 const EVENTS = new Set(["view", "section", "cta", "lead_start"]);
 
 const MAX_BODY = 2_000;
@@ -56,6 +56,6 @@ function eventLine(event: string, ref: string, visit: number, detail: string): s
     case "lead_start":
       return `✍️ ${who} started filling the brief`;
     default:
-      return `${who} — ${event}`;
+      return `${who}: ${event}`;
   }
 }
