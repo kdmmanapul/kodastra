@@ -3,6 +3,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import BriefForm from "@/components/sprint/BriefForm";
 import SprintTracker from "@/components/sprint/SprintTracker";
+import { PAYMENT_RULE } from "@/lib/services";
 import { OG_BASE } from "@/lib/site";
 import { CAPABILITIES, PACKAGES, RESCUE, SPRINT, sprintWindow } from "@/lib/sprint";
 
@@ -109,7 +110,7 @@ export default function Sprint() {
               The sprints
             </h2>
             <span className="font-mono text-[0.72rem] text-kdim">
-              ( {SPRINT.deposit.toUpperCase()} RESERVES THE SLOT )
+              ( FIXED PRICE, AGREED BEFORE WE START )
             </span>
           </div>
         </Reveal>
@@ -139,9 +140,19 @@ export default function Sprint() {
 
         <Reveal>
           <p className="mt-8 text-[0.86rem] leading-[1.7] text-kdim">
-            Fixed price agreed before we start: {SPRINT.deposit}{" "}to reserve the development slot,
-            the balance on delivery. If the scope doesn&apos;t fit a sprint, we&apos;ll say so
-            instead of stretching it.
+            Fixed price agreed before we start. {PAYMENT_RULE}{" "}
+            If the scope doesn&apos;t fit a sprint, we&apos;ll say so instead of stretching it.
+          </p>
+          <p className="mt-4 text-[0.86rem] leading-[1.7] text-kdim">
+            Planning a whole product or platform?{" "}
+            <Link
+              href="/start"
+              data-track-cta="Start a project (from sprint page)"
+              className="text-kvolt underline-offset-4 hover:underline"
+            >
+              Start a project
+            </Link>{" "}
+            instead. Full builds are scoped and priced on their own.
           </p>
         </Reveal>
       </section>

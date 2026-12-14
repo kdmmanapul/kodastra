@@ -13,10 +13,10 @@ const nextConfig: NextConfig = {
     }));
   },
 
-  // Clean section URLs (/work, /services…) serve the home page; the client
+  // Clean section URLs (/work, /faq…) serve the home page; the client
   // scrolls to the section. See lib/sections.ts.
   async rewrites() {
-    return ["/work", "/services", "/faq", "/contact"].map((source) => ({
+    return ["/work", "/faq", "/contact"].map((source) => ({
       source,
       destination: "/",
     }));

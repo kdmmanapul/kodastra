@@ -3,7 +3,7 @@
  * JSON-LD structured data, /llms.txt and the on-page FAQ, so search engines,
  * answer engines and visitors all read the same facts.
  */
-import { PROJECTS, isLive } from "@/lib/projects";
+import { SERVICE_LIST, lowestPrice } from "@/lib/services";
 import { PACKAGES } from "@/lib/sprint";
 
 export const SITE = {
@@ -69,13 +69,23 @@ export const TECHNOLOGIES = [
 const list = (items: string[]) =>
   new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(items);
 
-const LIVE = PROJECTS.filter(isLive);
-const CONCEPT_COUNT = PROJECTS.length - LIVE.length;
+/**
+ * Projects built to date. This is higher than the work index on purpose: most
+ * client work is under NDA and can't be shown. Set by hand, so bump it when
+ * another project ships.
+ */
+export const PROJECTS_BUILT = 34;
+
+const STARTS = SERVICE_LIST.map(lowestPrice);
+const dollars = (n: number) => `$${n.toLocaleString("en-US")}`;
+/** Where the largest builds begin: the highest open-ended tier across all services. */
+const TOP_TIER = Math.max(...SERVICE_LIST.map((s) => s.tiers[s.tiers.length - 1].from));
 
 /**
  * Answer-first Q&A. Rendered visibly on the home page AND emitted as FAQPage
- * JSON-LD, because structured data must match what's on the page. Sprint
- * prices stay off this list on purpose: /sprint is outreach-only and noindexed.
+ * JSON-LD, because structured data must match what's on the page. Service
+ * prices come from lib/services.ts; the sprint packages' own prices stay off
+ * this list on purpose, because /sprint is outreach-only and noindexed.
  */
 export const FAQ: { q: string; a: string }[] = [
   {
@@ -99,12 +109,12 @@ export const FAQ: { q: string; a: string }[] = [
     a: "Mostly Next.js, React, TypeScript and Vite on the web; React Native for mobile; Three.js, WebGL, Canvas and WebAudio for 3D and games; and LLM integrations for AI products. The stack follows the problem, not the other way round.",
   },
   {
-    q: "Are the projects in the work index real?",
-    a: `${LIVE.length} are live products you can visit today: ${list(LIVE.map((p) => p.name))}. The other ${CONCEPT_COUNT} are Kodastra concept builds, fictional brands with real, working code, each with a case study and a demo site you can open. It's a selection, not the full list. Most client work is under NDA.`,
+    q: "How quickly can Kodastra ship?",
+    a: `Single features and first versions ship as fixed-price sprints: ${list(PACKAGES.map((p) => `${p.name} (${p.turnaround})`))}. Whole products run as staged projects over a few weeks to a few months, with a working build to review at each stage.`,
   },
   {
-    q: "How quickly can Kodastra ship?",
-    a: `Through fixed-price build sprints: ${list(PACKAGES.map((p) => `${p.name} (${p.turnaround})`))}. If the scope doesn't fit a sprint, we'll say so instead of stretching it.`,
+    q: "How much does a project with Kodastra cost?",
+    a: `It depends on the service and the size of the build. Lighter jobs start at ${dollars(Math.min(...STARTS))}. Complete business software and mobile apps start at ${dollars(Math.max(...STARTS))}, and that is a starting point, not a ceiling: larger platforms run ${dollars(TOP_TIER)} and up. Every service page at kodastra.com/services lists its typical ranges, and you always get one fixed price before any work starts.`,
   },
   {
     q: "Can Kodastra rescue a stalled or messy project?",
@@ -112,6 +122,6 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "How do I start a project with Kodastra?",
-    a: "Send a short brief at kodastra.com/sprint. It takes four fields. If it fits one of the open slots, we'll reply with a price and a start date.",
+    a: "Tell us what you need at kodastra.com/start. It takes a few fields, and we reply with a scope, a fixed price and a start date. For a single feature or a fix, kodastra.com/sprint is the fast lane.",
   },
 ];

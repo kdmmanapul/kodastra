@@ -1,5 +1,6 @@
 /**
  * Clean URLs for the home page's sections: /work instead of /#work.
+ * (/services is not one of them: it is a page of its own.)
  *
  * next.config.ts rewrites each path to "/", so a direct visit serves the home
  * page (canonical stays "/" - no duplicate content), and SectionScroller
@@ -8,7 +9,6 @@
  */
 export const SECTIONS: Record<string, string> = {
   "/work": "work",
-  "/services": "services",
   "/faq": "faq",
   "/contact": "contact",
 };

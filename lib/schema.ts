@@ -4,7 +4,13 @@
  * not repeated - by every page's graph.
  */
 import { PROJECTS, isLive, type Project } from "@/lib/projects";
-import { SERVICE_LIST, lowestPrice, type Service } from "@/lib/services";
+import {
+  SERVICE_LIST,
+  lowestOffer,
+  packagePrice,
+  startersOf,
+  type Service,
+} from "@/lib/services";
 import { FAQ, SITE, TECHNOLOGIES, absoluteUrl } from "@/lib/site";
 
 const ORG_ID = absoluteUrl("/#organization");
@@ -138,19 +144,32 @@ export const servicePage = (s: Service): Thing[] => {
       offers: {
         "@type": "AggregateOffer",
         priceCurrency: "USD",
-        lowPrice: lowestPrice(s),
-        offerCount: s.tiers.length,
-        offers: s.tiers.map((t) => ({
-          "@type": "Offer",
-          name: t.name,
-          description: t.includes,
-          priceSpecification: {
-            "@type": "PriceSpecification",
-            priceCurrency: "USD",
-            minPrice: t.from,
-            ...(t.to && { maxPrice: t.to }),
-          },
-        })),
+        // the cheapest thing on the page, which may be a sprint
+        lowPrice: lowestOffer(s),
+        offerCount: s.tiers.length + startersOf(s).length,
+        offers: [
+          ...s.tiers.map((t) => ({
+            "@type": "Offer",
+            name: t.name,
+            description: t.includes,
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              priceCurrency: "USD",
+              minPrice: t.from,
+              ...(t.to && { maxPrice: t.to }),
+            },
+          })),
+          ...startersOf(s).map(({ pkg, text }) => ({
+            "@type": "Offer",
+            name: pkg.name,
+            description: text,
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              priceCurrency: "USD",
+              minPrice: packagePrice(pkg),
+            },
+          })),
+        ],
       },
     },
     {
@@ -171,3 +190,32 @@ export const servicePage = (s: Service): Thing[] => {
     },
   ];
 };
+
+/** /services: every service as an ordered list, each pointing at its own page. */
+export const servicesIndex = (): Thing[] => [
+  {
+    "@type": "CollectionPage",
+    "@id": absoluteUrl("/services#webpage"),
+    url: absoluteUrl("/services"),
+    name: "Services and pricing",
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
+    mainEntity: {
+      "@type": "ItemList",
+      name: "Kodastra services",
+      itemListElement: SERVICE_LIST.map((s, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: absoluteUrl(`/services/${s.slug}`),
+        name: s.title,
+      })),
+    },
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+      { "@type": "ListItem", position: 2, name: "Services", item: absoluteUrl("/services") },
+    ],
+  },
+];

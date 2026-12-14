@@ -3,11 +3,28 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AudioSample from "@/components/AudioSample";
 import JsonLd from "@/components/JsonLd";
+import PageTracker from "@/components/PageTracker";
 import ProjectShot from "@/components/ProjectShot";
 import Reveal from "@/components/Reveal";
 import { getProject } from "@/lib/projects";
 import { graph, servicePage } from "@/lib/schema";
-import { PROCESS, SERVICE_LIST, getService, priceLabel, startsAt } from "@/lib/services";
+import {
+  CARE_PLANS,
+  PAYMENT_RULE,
+  PROCESS,
+  SERVICE_LIST,
+  STAGES,
+  carePrice,
+  getService,
+  hasCare,
+  paymentTerms,
+  priceLabel,
+  priceSummary,
+  stagedFrom,
+  starterFloor,
+  startersOf,
+  startsAt,
+} from "@/lib/services";
 import { OG_BASE, clip } from "@/lib/site";
 import { SPRINT } from "@/lib/sprint";
 
@@ -36,9 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const path = `/services/${s.slug}`;
   const title = `${s.title}: What You Get and Pricing`;
-  const description = clip(
-    `${s.short} Typical projects start at ${startsAt(s)}, with one fixed price agreed before we begin.`,
-  );
+  const description = clip(`${s.short} ${priceSummary(s)} One fixed price before work starts.`);
   return {
     title,
     description,
@@ -60,16 +75,21 @@ export default async function ServicePage({ params }: Props) {
     const p = getProject(workSlug);
     return p ? [{ p, why }] : [];
   });
+  const starters = startersOf(s);
+  const sprintFrom = starterFloor(s);
+  const pay = paymentTerms(s);
+  // the enquiry form opens with this service already chosen
+  const startHref = `/start?service=${s.slug}`;
 
   return (
     <main className="mx-auto max-w-[1200px] px-[4vw] pt-24 pb-[10vh] sm:pt-32">
       <JsonLd data={graph(...servicePage(s))} />
+      <PageTracker label={`service:${s.slug}`} />
 
       {/* header */}
       <div className="mb-8 flex flex-wrap items-baseline justify-between gap-3">
         <Link
           href="/services"
-          scroll={false}
           className="font-mono text-[0.72rem] tracking-[0.14em] text-kdim uppercase transition hover:text-kvolt"
         >
           ← Services
@@ -87,7 +107,11 @@ export default async function ServicePage({ params }: Props) {
         {s.intro}
       </p>
       <div className="mt-9 flex flex-wrap gap-3">
-        <Link href="/sprint" className={BTN_PRIMARY}>
+        <Link
+          href={startHref}
+          data-track-cta={`Get a fixed price: ${s.title}`}
+          className={BTN_PRIMARY}
+        >
           Get a fixed price →
         </Link>
         <a href="#pricing" className={BTN_GHOST}>
@@ -100,17 +124,24 @@ export default async function ServicePage({ params }: Props) {
         <div className="grid grid-cols-2 gap-6 border-y border-kline py-8 sm:grid-cols-4">
           {(
             [
-              ["Starts at", startsAt(s)],
-              ["Typical timeline", s.timeline],
-              ["Payment", `${SPRINT.deposit} to start, balance on delivery`],
-              ["Built with", s.tools.join(" · ")],
+              [
+                sprintFrom === null ? "Starts at" : "Full builds from",
+                startsAt(s),
+                sprintFrom === null
+                  ? null
+                  : `or start with a sprint from $${sprintFrom.toLocaleString("en-US")}`,
+              ],
+              ["Typical timeline", s.timeline, null],
+              ["Payment", pay.short, null],
+              ["Built with", s.tools.join(" · "), null],
             ] as const
-          ).map(([k, v]) => (
+          ).map(([k, v, sub]) => (
             <div key={k}>
               <div className="font-mono text-[0.62rem] tracking-[0.2em] text-kdim uppercase">
                 {k}
               </div>
               <div className="mt-2 text-sm leading-relaxed font-medium">{v}</div>
+              {sub && <div className="mt-1 text-[0.78rem] leading-relaxed text-kvolt">{sub}</div>}
             </div>
           ))}
         </div>
@@ -194,12 +225,56 @@ export default async function ServicePage({ params }: Props) {
           </Reveal>
         ))}
 
+        {/* the affordable way in: the same sprints, at the same prices, as /sprint */}
+        {starters.length > 0 && (
+          <Reveal className="mt-10">
+            <div className="rounded-3xl border border-kvolt/30 bg-kpanel px-6 py-8 sm:px-10">
+              <div className="text-[0.72rem] tracking-[0.3em] text-kvolt uppercase">
+                Not ready for the full build?
+              </div>
+              <h3 className="mt-3 text-[clamp(1.4rem,3vw,2rem)] font-semibold tracking-[-0.02em]">
+                Start with a sprint
+              </h3>
+              <div className="mt-6">
+                {starters.map(({ pkg, text }) => (
+                  <div
+                    key={pkg.id}
+                    className="grid grid-cols-1 items-baseline gap-x-[4vw] gap-y-2 border-t border-kline py-5 sm:grid-cols-[1fr_1.4fr_auto]"
+                  >
+                    <div>
+                      <div className="text-[1.15rem] font-semibold tracking-[-0.01em]">
+                        {pkg.name}
+                      </div>
+                      <div className="mt-1.5 font-mono text-[0.68rem] tracking-[0.18em] text-kvolt uppercase">
+                        {pkg.turnaround}
+                      </div>
+                    </div>
+                    <p className="max-w-[46ch] text-[0.9rem] leading-[1.7] text-kdim">{text}</p>
+                    <div className="font-mono text-[1.1rem] font-medium whitespace-nowrap sm:text-right">
+                      {pkg.price}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <Link
+                href="/sprint"
+                data-track-cta={`See the sprints: ${s.title}`}
+                className="mt-6 inline-block font-mono text-[0.76rem] tracking-[0.08em] text-kvolt underline-offset-4 hover:underline"
+              >
+                See all sprints →
+              </Link>
+            </div>
+          </Reveal>
+        )}
+
         <Reveal>
           <p className="mt-8 max-w-3xl text-[0.86rem] leading-[1.7] text-kdim">
-            These are typical ranges, not a quote. You get one fixed price before any work starts:{" "}
-            {SPRINT.deposit}{" "}to reserve the slot, the balance on delivery. Timelines count from
-            the day we have your deposit, content and access. If your project sits outside these
-            ranges, we&apos;ll say so up front.
+            These are typical ranges, not a quote. You get one fixed price before any work starts.{" "}
+            {pay.staged
+              ? `Full builds are paid in three stages: ${STAGES.join(", ")}, each tied to a build you can review. A sprint under ${stagedFrom} takes a ${SPRINT.deposit} down payment, with the balance on delivery.`
+              : PAYMENT_RULE}{" "}
+            Timelines count from the day we have your deposit, content and access. If your project
+            sits outside these ranges, we&apos;ll say so up front.
           </p>
           <p className="mt-4 max-w-3xl text-[0.86rem] leading-[1.7] text-kdim">
             <b className="font-medium text-kink">Good to know.</b> {s.note}
@@ -228,6 +303,35 @@ export default async function ServicePage({ params }: Props) {
           ))}
         </div>
       </section>
+
+      {/* after launch: the monthly care plan */}
+      {hasCare(s) && (
+        <section className="mt-[12vh]">
+          <Reveal>
+            <div className="mb-[5vh] flex flex-wrap items-baseline justify-between gap-3">
+              <h2 className={H2}>After launch</h2>
+              <span className="font-mono text-[0.72rem] text-kdim">
+                ( OPTIONAL MONTHLY CARE PLANS )
+              </span>
+            </div>
+          </Reveal>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {CARE_PLANS.map((plan) => (
+              <Reveal key={plan.name}>
+                <div className="h-full rounded-3xl border border-kline bg-kpanel p-8">
+                  <div className="flex flex-wrap items-baseline justify-between gap-3">
+                    <h3 className="text-[1.6rem] font-semibold tracking-[-0.02em]">{plan.name}</h3>
+                    <div className="font-mono text-[1.15rem] font-medium text-kvolt">
+                      {carePrice(plan)}
+                    </div>
+                  </div>
+                  <p className="mt-4 text-[0.95rem] leading-[1.8] text-kdim">{plan.includes}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* proof that is not a portfolio project, e.g. this site itself */}
       {s.proof && (
@@ -365,10 +469,14 @@ export default async function ServicePage({ params }: Props) {
             Let&apos;s build <span className="text-kvolt">yours.</span>
           </div>
           <p className="mx-auto mt-5 max-w-xl text-[0.95rem] leading-[1.8] text-kdim">
-            Send a short brief. Get a straight answer, a fixed price and a start date.
+            Tell us what you need. Get a scope, a fixed price and a start date.
           </p>
-          <Link href="/sprint" className={`${BTN_PRIMARY} mt-8 inline-block`}>
-            Start a brief →
+          <Link
+            href={startHref}
+            data-track-cta={`Start a project: ${s.title}`}
+            className={`${BTN_PRIMARY} mt-8 inline-block`}
+          >
+            Start a project →
           </Link>
         </div>
       </Reveal>

@@ -4,15 +4,29 @@
  * AI leads, then what we build, how it gets found, and the craft that makes
  * it memorable.
  *
- * PRICING: every range sits on the sprint ladder in lib/sprint.ts (starting
- * points of $250, $500, $1,000 and $2,000). Each tier is scoped to what that
- * money buys, and the top tier is open-ended on purpose. Change a tier here
- * and the page and its structured data follow.
+ * PRICING: the lowest tier of each service is its "starts at" price. Five of
+ * them were set by the owner in December 2026: SaaS and Mobile Apps at $5,000
+ * (whole systems, not single features), E-commerce at $750, SEO at $300 and
+ * Digital Marketing at $700. The rest sit on the sprint ladder in
+ * lib/sprint.ts. The higher tiers scale up from each start and the top tier
+ * is open-ended on purpose. Change a tier here and the page and its
+ * structured data follow.
+ *
+ * AFFORDABLE START: SaaS and Mobile Apps start at $5,000 for a full build, so
+ * their pages also offer sprints from lib/sprint.ts (`starter`) as a cheaper
+ * first step. Keep that door open when changing prices.
+ *
+ * PAYMENT (set by the owner, December 2026): anything under $1,500 takes a
+ * 50% down payment with the balance on delivery. From $1,500 up, payment is
+ * split 30 / 40 / 30. See STAGED_FROM and PAYMENT_RULE below; every page that
+ * states the terms reads them from there.
  *
  * FACTS: figures quoted in the copy (store review times, Google's SEO
  * guidance, the Ipsos and Baymard numbers, llms.txt usage) were checked in
  * December 2026. Re-check them when you next revise this file.
  */
+
+import { PACKAGES, SPRINT, type Package } from "@/lib/sprint";
 
 export interface Tier {
   name: string;
@@ -48,6 +62,8 @@ export interface Service {
   faq: { q: string; a: string }[];
   /** Related projects from lib/projects.ts, each with the reason it is here. */
   work: { slug: string; why: string }[];
+  /** Sprints, by package id in lib/sprint.ts, offered as a cheaper first step. */
+  starter?: { packageId: string; text: string }[];
   /** Evidence that is not a portfolio project, such as this site itself. */
   proof?: {
     title: string;
@@ -97,19 +113,19 @@ const LIST: Omit<Service, "n">[] = [
         name: "Custom agent",
         includes:
           "An agent connected to your data and one or two of your tools, with guardrails and human handover.",
-        timeline: "1-2 weeks",
+        timeline: "1-3 weeks",
         from: 1000,
-        to: 2000,
+        to: 3000,
       },
       {
         name: "AI product",
         includes:
           "A multi-step or voice system with an admin view, logging and testing against real cases.",
-        timeline: "2-4 weeks",
-        from: 2000,
+        timeline: "3-6 weeks",
+        from: 3000,
       },
     ],
-    timeline: "2 days to 4 weeks",
+    timeline: "2 days to 6 weeks",
     note: "AI model usage is billed by the provider and depends on volume. We estimate it before we start.",
     tools: ["LLM APIs", "Retrieval over your data", "Tool calling", "Voice", "Next.js"],
     faq: [
@@ -242,35 +258,46 @@ const LIST: Omit<Service, "n">[] = [
     ],
     tiers: [
       {
-        name: "Feature or module",
-        includes: "A new feature, dashboard or integration in an existing product.",
-        timeline: "2-5 days",
-        from: 500,
-        to: 1000,
+        name: "Business tool",
+        includes:
+          "A complete tool for one team, built around one core workflow: a CRM, a booking system or an admin portal.",
+        timeline: "3-5 weeks",
+        from: 5000,
+        to: 10000,
       },
       {
-        name: "Internal tool",
+        name: "Business platform",
         includes:
-          "A focused tool for one team, built around one core workflow: a CRM, a booking system or an admin portal.",
-        timeline: "1-2 weeks",
-        from: 1000,
-        to: 2000,
+          "Several connected modules with roles, reporting and integrations, such as operations, scheduling and payroll in one system.",
+        timeline: "6-10 weeks",
+        from: 10000,
+        to: 20000,
       },
       {
-        name: "Product MVP",
+        name: "SaaS product",
         includes:
-          "A first version built around one core flow, with accounts, a simple data model and deployment.",
-        timeline: "1-4 weeks",
-        from: 2000,
+          "A multi-tenant product with subscriptions, billing and onboarding, ready for paying customers.",
+        timeline: "from 10 weeks",
+        from: 20000,
       },
     ],
-    timeline: "2 days to 4 weeks",
+    timeline: "3 weeks to 3 months and up",
+    starter: [
+      {
+        packageId: "mvp",
+        text: "A working first version of your core flow, to test the idea with real users before committing to the full build.",
+      },
+      {
+        packageId: "48-hour",
+        text: "One feature, dashboard or integration added to software you already run.",
+      },
+    ],
     note: "Hosting, domains and third-party services run on your accounts at their normal rates.",
     tools: ["Next.js", "React", "TypeScript", "SQL databases", "Payments"],
     faq: [
       {
         q: "Can you work with our existing codebase?",
-        a: "Yes. We add features to existing products, and if a codebase has become hard to maintain we'll tell you honestly whether it's a fix or a rebuild.",
+        a: "Yes. We add features to existing products, and if a codebase has become hard to maintain we'll tell you honestly whether it's a fix or a rebuild. Single features and fixes are quoted separately, as short sprints.",
       },
       {
         q: "What do you build with?",
@@ -278,7 +305,7 @@ const LIST: Omit<Service, "n">[] = [
       },
       {
         q: "What happens after launch?",
-        a: "You get a handover and documentation. New features and support can continue as further sprints whenever you need them.",
+        a: "You get a handover and documentation. From there a monthly care plan covers monitoring, updates and fixes, and new features run as further sprints whenever you need them.",
       },
     ],
     work: [
@@ -322,28 +349,40 @@ const LIST: Omit<Service, "n">[] = [
     ],
     tiers: [
       {
-        name: "Feature or fix",
-        includes: "New screens, a round of fixes or a store release for an existing app.",
-        timeline: "2-5 days",
-        from: 500,
-        to: 1000,
-      },
-      {
-        name: "App module",
-        includes: "A larger feature set such as chat, bookings or payments.",
-        timeline: "1-2 weeks",
-        from: 1000,
-        to: 2000,
-      },
-      {
         name: "App MVP",
         includes:
           "A first version for both platforms built around one core flow, with accounts and store submission.",
-        timeline: "3-6 weeks",
-        from: 2500,
+        timeline: "4-6 weeks",
+        from: 5000,
+        to: 10000,
+      },
+      {
+        name: "Full app",
+        includes:
+          "A complete app with several feature sets such as chat, bookings or payments, plus the backend behind it.",
+        timeline: "8-12 weeks",
+        from: 10000,
+        to: 20000,
+      },
+      {
+        name: "App platform",
+        includes:
+          "An app with a web dashboard for your team, or separate apps for customers and staff.",
+        timeline: "from 12 weeks",
+        from: 20000,
       },
     ],
-    timeline: "2 days to 6 weeks",
+    timeline: "4 weeks to 3 months and up",
+    starter: [
+      {
+        packageId: "mvp",
+        text: "A working first version of one core flow, on one platform or as a web app, to test the idea before the full store build.",
+      },
+      {
+        packageId: "48-hour",
+        text: "New screens, a round of fixes or a store release for an app you already have.",
+      },
+    ],
     note: "Apple and Google developer account fees are paid by you. Store review, and Google's 14-day closed test for new personal accounts, sit outside the build time.",
     tools: ["React Native", "TypeScript", "Push notifications", "App Store", "Google Play"],
     faq: [
@@ -361,7 +400,7 @@ const LIST: Omit<Service, "n">[] = [
       },
       {
         q: "Can you take over an app someone else started?",
-        a: "Yes. We review the code first and tell you honestly whether it's a fix or a rebuild.",
+        a: "Yes. We review the code first and tell you honestly whether it's a fix or a rebuild. Features and fixes on an existing app are quoted separately, as short sprints.",
       },
     ],
     work: [
@@ -403,26 +442,26 @@ const LIST: Omit<Service, "n">[] = [
       {
         name: "Landing or product page",
         includes: "One page built to convert, with checkout or an enquiry form.",
-        timeline: "2-4 days",
-        from: 250,
-        to: 500,
+        timeline: "3-5 days",
+        from: 750,
+        to: 1500,
       },
       {
         name: "CMS website",
         includes: "A site of up to five pages that your team can edit, with SEO set up.",
-        timeline: "about 1 week",
-        from: 500,
-        to: 1000,
+        timeline: "1-2 weeks",
+        from: 1500,
+        to: 3000,
       },
       {
         name: "Online store",
         includes:
           "A storefront with catalogue, cart, checkout and order emails, on the platform that fits how you sell.",
-        timeline: "2-3 weeks",
-        from: 1000,
+        timeline: "2-4 weeks",
+        from: 3000,
       },
     ],
-    timeline: "2 days to 3 weeks",
+    timeline: "3 days to 4 weeks",
     note: "Platform subscriptions, payment processing fees, domains and paid apps are billed to you by those providers.",
     tools: ["Next.js", "Headless CMS", "Payments", "Transactional email", "Analytics"],
     faq: [
@@ -486,7 +525,7 @@ const LIST: Omit<Service, "n">[] = [
         includes:
           "An SEO and AEO review of a site up to about 20 pages, with a prioritised fix list.",
         timeline: "2-3 days",
-        from: 250,
+        from: 300,
         to: 500,
       },
       {
@@ -583,26 +622,26 @@ const LIST: Omit<Service, "n">[] = [
         name: "Audio logo",
         includes:
           "A signature sound of two to five seconds, with options to choose from and versions for video, app and ads.",
-        timeline: "3-5 days",
-        from: 250,
-        to: 500,
+        timeline: "about 1 week",
+        from: 700,
+        to: 1500,
       },
       {
         name: "Campaign kit",
         includes: "A concept, one landing page, the copy and a set of visuals or short videos.",
-        timeline: "about 1 week",
-        from: 500,
-        to: 1000,
+        timeline: "1-2 weeks",
+        from: 1500,
+        to: 3000,
       },
       {
         name: "Launch campaign",
         includes:
           "A full campaign with landing page, content set, sonic identity and tracking.",
-        timeline: "2-3 weeks",
-        from: 1000,
+        timeline: "3-4 weeks",
+        from: 3000,
       },
     ],
-    timeline: "3 days to 3 weeks",
+    timeline: "1 to 4 weeks",
     note: "Ad spend goes to the platforms directly. Voice talent, music licences and stock footage are extra when you want them.",
     tools: ["Landing pages", "Short-form video", "AI voice and music", "Motion", "Analytics"],
     faq: [
@@ -783,18 +822,18 @@ const LIST: Omit<Service, "n">[] = [
         name: "Product configurator",
         includes:
           "A 3D viewer for one product with colour or material options and shareable links, built on your existing model.",
-        timeline: "1-2 weeks",
+        timeline: "1-3 weeks",
         from: 1000,
-        to: 2000,
+        to: 3000,
       },
       {
         name: "Immersive site",
         includes: "A full scroll-driven or 3D website.",
-        timeline: "2-4 weeks",
-        from: 2000,
+        timeline: "3-5 weeks",
+        from: 3000,
       },
     ],
-    timeline: "3 days to 4 weeks",
+    timeline: "3 days to 5 weeks",
     note: "3D modelling is scoped separately when you don't have models. Licensed models and textures are billed at cost.",
     tools: ["Three.js", "WebGL", "Canvas", "Scroll animation", "TypeScript"],
     faq: [
@@ -859,13 +898,13 @@ const LIST: Omit<Service, "n">[] = [
         includes: "A polished game with leaderboard, rewards and lead capture.",
         timeline: "2-4 weeks",
         from: 1000,
-        to: 2000,
+        to: 3000,
       },
       {
         name: "Full game",
         includes: "A complete browser or mobile game with multiple levels or modes.",
         timeline: "from 4 weeks",
-        from: 2000,
+        from: 3000,
       },
     ],
     timeline: "1 week to 4 weeks and up",
@@ -918,11 +957,93 @@ export const lowestPrice = (s: Service) => Math.min(...s.tiers.map((t) => t.from
 /** The lowest starting price across a service's tiers, e.g. "$500". */
 export const startsAt = (s: Service) => `$${usd(lowestPrice(s))}`;
 
+/* ------------------------------------------------- the affordable first step */
+
+export interface Starter {
+  pkg: Package;
+  text: string;
+}
+
+/** The sprints a service offers as a cheaper way in, with live sprint prices. */
+export function startersOf(s: Service): Starter[] {
+  return (s.starter ?? []).flatMap(({ packageId, text }) => {
+    const pkg = PACKAGES.find((p) => p.id === packageId);
+    return pkg ? [{ pkg, text }] : [];
+  });
+}
+
+/** "from $500" as a number. */
+export const packagePrice = (pkg: Package) => Number(pkg.price.replace(/[^\d]/g, "")) || 0;
+
+/** The cheapest sprint offered on a service's page, or null when it has none. */
+export function starterFloor(s: Service): number | null {
+  const prices = startersOf(s).map(({ pkg }) => packagePrice(pkg));
+  return prices.length ? Math.min(...prices) : null;
+}
+
+/** The lowest price shown anywhere on a service's page. */
+export const lowestOffer = (s: Service) => Math.min(lowestPrice(s), starterFloor(s) ?? Infinity);
+
+/** One sentence on where prices start, for search snippets and /llms.txt. */
+export function priceSummary(s: Service): string {
+  const floor = starterFloor(s);
+  return floor === null
+    ? `Typical projects start at ${startsAt(s)}.`
+    : `Full builds start at ${startsAt(s)}, with sprints from $${usd(floor)}.`;
+}
+
+/* ------------------------------------------------------------------- payment */
+
+/**
+ * Under this amount a project takes a 50% down payment (SPRINT.deposit) and
+ * the balance on delivery. From it up, payment is split into the three stages.
+ */
+export const STAGED_FROM = 1500;
+export const STAGES = ["30% to start", "40% at the midpoint review", "30% on delivery"];
+export const stagedFrom = `$${usd(STAGED_FROM)}`;
+
+/** Both halves of the rule, for anywhere the terms are spelled out. */
+export const PAYMENT_RULE = `Projects under ${stagedFrom} take a ${SPRINT.deposit} down payment, with the balance on delivery. From ${stagedFrom} up, payment is split in three: ${STAGES.join(", ")}.`;
+
+export function paymentTerms(s: Service): { staged: boolean; short: string } {
+  // true when even the service's lowest tier is at or above the split
+  const staged = lowestPrice(s) >= STAGED_FROM;
+  return {
+    staged,
+    short: staged
+      ? "30% to start, 40% midway, 30% on delivery"
+      : `${SPRINT.deposit} down under ${stagedFrom}. From ${stagedFrom} up: 30 / 40 / 30`,
+  };
+}
+
+/* ---------------------------------------------------------------- care plans */
+
+/** What happens after launch, at a fixed monthly price (USD). */
+export const CARE_PLANS: { name: string; price: number; includes: string }[] = [
+  {
+    name: "Care",
+    price: 150,
+    includes:
+      "Uptime and error monitoring, security and dependency updates, backups, and fixes for anything we built.",
+  },
+  {
+    name: "Care plus",
+    price: 400,
+    includes: "Everything in Care, plus up to six hours of changes and new requests each month.",
+  },
+];
+
+export const carePrice = (plan: { price: number }) => `$${usd(plan.price)} a month`;
+
+// Software and websites need looking after; identity, campaigns and SEO rounds don't.
+const NO_CARE = new Set(["seo-aeo", "digital-marketing", "design-branding"]);
+export const hasCare = (s: Service) => !NO_CARE.has(s.slug);
+
 /** The same four steps whatever the service. */
 export const PROCESS: { title: string; text: string }[] = [
   {
     title: "Send a brief",
-    text: "Four fields, and rough is fine. Tell us what you need and when you need it.",
+    text: "A few fields, and rough is fine. Tell us what you need and when you need it.",
   },
   {
     title: "Get a fixed price",

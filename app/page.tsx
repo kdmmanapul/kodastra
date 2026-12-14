@@ -10,7 +10,7 @@ import WorkIndex from "@/components/WorkIndex";
 import { PROJECTS } from "@/lib/projects";
 import { graph, homePage } from "@/lib/schema";
 import { SERVICE_LIST } from "@/lib/services";
-import { FAQ, OG_BASE, SERVICES, SITE } from "@/lib/site";
+import { FAQ, OG_BASE, PROJECTS_BUILT, SERVICES, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   // title and description fall through from the layout's defaults
@@ -58,11 +58,11 @@ export default function Home() {
           </p>
           <div className="font-mono text-[0.76rem] text-kdim sm:text-right">
             <b className="block text-[2.6rem] leading-[1.1] font-medium text-kvolt">
-              {PROJECTS.length}
+              {PROJECTS_BUILT}
             </b>
-            projects on show, and counting.
+            projects built, and counting.
             <br />
-            <span className="text-kink">Yours could be number {PROJECTS.length + 1}.</span>
+            <span className="text-kink">Yours could be number {PROJECTS_BUILT + 1}.</span>
           </div>
         </div>
       </header>
@@ -140,6 +140,14 @@ export default function Home() {
             </Link>
           </Reveal>
         ))}
+        <Reveal>
+          <Link
+            href="/services"
+            className="mt-[5vh] inline-block font-mono text-[0.76rem] tracking-[0.08em] text-kvolt underline-offset-4 hover:underline"
+          >
+            See all services with prices →
+          </Link>
+        </Reveal>
       </section>
 
       {/* faq: answer-first copy for search & answer engines; mirrored as FAQPage JSON-LD */}

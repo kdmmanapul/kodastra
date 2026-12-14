@@ -87,9 +87,9 @@ export default function RootLayout({
             <SectionLink href="/work" className="opacity-70 transition hover:opacity-100">
               Work
             </SectionLink>
-            <SectionLink href="/services" className="opacity-70 transition hover:opacity-100">
+            <Link href="/services" className="opacity-70 transition hover:opacity-100">
               Services
-            </SectionLink>
+            </Link>
             <SectionLink href="/contact" className="opacity-70 transition hover:opacity-100">
               Contact
             </SectionLink>

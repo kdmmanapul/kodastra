@@ -67,6 +67,14 @@ export interface Project {
   shot: StaticImageData;
   /** "phone": a mobile screen, shown upright on the art instead of full-bleed. */
   device?: "phone";
+  /** The product broken into its parts, for case studies that go deeper. */
+  modules?: { title: string; text: string }[];
+  /** How long the build took, e.g. "4 months". Shown when set. */
+  duration?: string;
+  /** Measured outcomes. Only real numbers belong here. */
+  results?: { value: string; label: string }[];
+  /** A client's own words. Only a real, approved quote belongs here. */
+  quote?: { text: string; name: string; role: string };
 }
 
 export function isLive(p: Project): boolean {
@@ -107,6 +115,32 @@ export const PROJECTS: Project[] = [
     ],
     shot: pemomoShot,
     device: "phone",
+    modules: [
+      {
+        title: "Care bookings",
+        text: "Pet parents book groomers and vets from real-time slots offered by verified partners nearby, with reminders included.",
+      },
+      {
+        title: "Health records",
+        text: "Each pet's records in one place, with vaccine reminders so nothing is missed.",
+      },
+      {
+        title: "Community",
+        text: "Sharing moments, joining local packs and meeting pet parents nearby.",
+      },
+      {
+        title: "Walks",
+        text: "Recorded routes, streaks and milestones that turn the daily walk into a habit.",
+      },
+      {
+        title: "Business dashboard",
+        text: "A separate dashboard where grooming salons, clinics and pet hotels manage bookings and customers.",
+      },
+      {
+        title: "Reminders and reporting",
+        text: "Automatic reminders 24 hours and 2 hours before a visit, rebooking nudges, daily sales by service, staff and payment method, and owner, manager and staff roles.",
+      },
+    ],
   },
   {
     slug: "hostd",
@@ -127,6 +161,32 @@ export const PROJECTS: Project[] = [
     ],
     links: [{ label: "hostd.ph", href: "https://hostd.ph" }],
     shot: hostdShot,
+    modules: [
+      {
+        title: "Scheduling",
+        text: "Conflict-free rosters built in minutes, with one clear view of shifts, swaps and changes for every team member.",
+      },
+      {
+        title: "Time and attendance",
+        text: "Clock-ins become accurate timecards, with late arrivals, overtime and missed punches caught before payroll day.",
+      },
+      {
+        title: "Leave management",
+        text: "Requests, approvals and balances in one place, visible to managers and employees alike.",
+      },
+      {
+        title: "Connected payroll",
+        text: "Approved hours flow into payroll outputs, with allowances, deductions and service charge handled along the way.",
+      },
+      {
+        title: "Employee records",
+        text: "Contracts, roles, documents and employment history, organised across every property and department.",
+      },
+      {
+        title: "Operational clarity",
+        text: "Labour, attendance and team trends at a glance, across more than one property.",
+      },
+    ],
   },
   {
     slug: "alpha-intel",

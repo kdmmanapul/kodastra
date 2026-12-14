@@ -4,7 +4,7 @@
  * can't drift from the site. Prerendered at build time.
  */
 import { PROJECTS, isLive, type Project } from "@/lib/projects";
-import { SERVICE_LIST, startsAt } from "@/lib/services";
+import { CARE_PLANS, PAYMENT_RULE, SERVICE_LIST, carePrice, priceSummary } from "@/lib/services";
 import { FAQ, SITE, TECHNOLOGIES, absoluteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -26,9 +26,15 @@ Kodastra is a software agency. It builds AI integrations, software, apps, websit
 
 ## Services
 
-Each service has its own page with a plain-language explanation, what is included and typical price ranges in USD.
+Each service has its own page with a plain-language explanation, what is included and typical price ranges in USD. All of them are listed at ${absoluteUrl("/services")}.
 
-${SERVICE_LIST.map((s) => `- [${s.title}](${absoluteUrl(`/services/${s.slug}`)}): ${s.short} Typical projects start at ${startsAt(s)}.`).join("\n")}
+${SERVICE_LIST.map((s) => `- [${s.title}](${absoluteUrl(`/services/${s.slug}`)}): ${s.short} ${priceSummary(s)}`).join("\n")}
+
+## Pricing and terms
+
+- Every project gets one fixed price before work starts.
+- ${PAYMENT_RULE}
+- After launch, a monthly care plan is available: ${CARE_PLANS.map((p) => `${p.name} at ${carePrice(p)}`).join(", ")}.
 
 ## Live products
 
@@ -46,7 +52,8 @@ ${FAQ.map(({ q, a }) => `### ${q}\n\n${a}`).join("\n\n")}
 
 ## Contact
 
-- [Start a project: send a brief](${absoluteUrl("/sprint")})
+- [Start a project](${absoluteUrl("/start")})
+- [Rapid build sprints for single features and fixes](${absoluteUrl("/sprint")})
 - [Work index](${absoluteUrl("/")})
 `;
 

@@ -2,8 +2,9 @@
  * Server-only - imported from route handlers and Server Actions, never a
  * Client Component: these URLs must not reach the browser bundle.
  *
- * Every /sprint signal fans out to two kinds of destination, in parallel, and
- * neither can break the page or block the other:
+ * Every signal from the site (sprint and project enquiries, page events) fans
+ * out to two kinds of destination, in parallel, and neither can break the page
+ * or block the other:
  *
  *   Chat   - the ping you act on.   Discord/Slack incoming webhook, { content }.
  *   Sheet  - the record you keep.   Google Apps Script endpoint, raw JSON.
@@ -20,6 +21,9 @@ export async function notify(
   channel: "event" | "lead",
   summary: string,
   payload: Record<string, unknown>,
+  // chat: false keeps a signal out of the chat channel: it is still logged and
+  // still written to the sheet. Used for routine page views on public pages.
+  options: { chat?: boolean } = {},
 ) {
   console.log(JSON.stringify({ kind: `sprint.${channel}`, ...payload }));
 
@@ -34,7 +38,9 @@ export async function notify(
   const sends: Promise<void>[] = [];
   // `content` is Discord's field, `text` is Slack's - sending both means one
   // URL swap moves you between them with no code change.
-  if (chat) sends.push(post("chat", chat, { content: summary, text: summary }));
+  if (chat && options.chat !== false) {
+    sends.push(post("chat", chat, { content: summary, text: summary }));
+  }
   if (sheet) sends.push(post("sheet", sheet, { kind: channel, summary, ...payload }));
 
   await Promise.allSettled(sends);

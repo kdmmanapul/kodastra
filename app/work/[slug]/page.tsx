@@ -122,6 +122,7 @@ export default async function CaseStudy({ params }: Props) {
               p.links
                 ? ["Live at", p.links.map((l) => l.label).join(" · ")]
                 : ["Year", p.year ?? "n/a"],
+              ...(p.duration ? ([["Built in", p.duration]] as const) : []),
               ["Role", p.role],
               ["Stack", p.stack.join(" · ")],
               ["Type", p.tags.join(" · ")],
@@ -193,6 +194,61 @@ export default async function CaseStudy({ params }: Props) {
           </ul>
         </Reveal>
       </div>
+
+      {/* results: only ever real, measured numbers */}
+      {p.results && p.results.length > 0 && (
+        <Reveal className="mt-[10vh]">
+          <h2 className="mb-5 text-[0.72rem] tracking-[0.3em] text-kvolt uppercase">Results</h2>
+          <div className="grid grid-cols-1 gap-6 border-y border-kline py-8 sm:grid-cols-3">
+            {p.results.map((r) => (
+              <div key={r.label}>
+                <div className="font-mono text-[2.2rem] leading-none font-medium text-kvolt">
+                  {r.value}
+                </div>
+                <div className="mt-3 text-[0.9rem] leading-relaxed text-kdim">{r.label}</div>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      )}
+
+      {/* the product, part by part */}
+      {p.modules && p.modules.length > 0 && (
+        <section className="mt-[10vh]">
+          <Reveal>
+            <h2 className="mb-5 text-[0.72rem] tracking-[0.3em] text-kvolt uppercase">
+              Inside the product
+            </h2>
+          </Reveal>
+          <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+            {p.modules.map((m, i) => (
+              <Reveal key={m.title}>
+                <div className="h-full border-t border-kline py-7">
+                  <div className="font-mono text-[0.72rem] text-kvolt">
+                    /{String(i + 1).padStart(2, "0")}
+                  </div>
+                  <h3 className="mt-4 text-[1.2rem] font-semibold tracking-[-0.01em]">{m.title}</h3>
+                  <p className="mt-3 text-[0.9rem] leading-[1.7] text-kdim">{m.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* the client's own words */}
+      {p.quote && (
+        <Reveal className="mt-[10vh]">
+          <figure className="rounded-3xl border border-kline bg-kpanel px-[5vw] py-[6vh] sm:px-12">
+            <blockquote className="text-[clamp(1.2rem,2.6vw,1.9rem)] leading-[1.45] font-light tracking-[-0.01em]">
+              “{p.quote.text}”
+            </blockquote>
+            <figcaption className="mt-6 font-mono text-[0.72rem] tracking-[0.14em] text-kdim uppercase">
+              <span className="text-kvolt">{p.quote.name}</span> · {p.quote.role}
+            </figcaption>
+          </figure>
+        </Reveal>
+      )}
 
       {/* next project */}
       <Reveal className="mt-[12vh]">

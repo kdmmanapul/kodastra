@@ -57,7 +57,7 @@ export const PACKAGES: Package[] = [
   {
     id: "mvp",
     name: "MVP Sprint",
-    goodFor: "A functional MVP or a larger end-to-end build",
+    goodFor: "A working first version built around one core flow",
     price: "from $2,000",
     turnaround: "7-14 days",
   },
